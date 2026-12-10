@@ -42,11 +42,10 @@
   - **Walking Skeleton**: For skeleton demo, U2 RoomUnit calls are **mocked** (in-memory room data). Full U2 integration in later increment.
 
 ### U5: AuditUnit (`u5-audit`)
-- **Depends on**:
-  - U1 AuthUnit (admin token validation for audit queries)
-  - U4 BookingUnit (source of audit events — same DB transaction)
-- **Dependents**: none
+- **Depends on**: U1 AuthUnit (admin token validation for audit queries)
+- **Dependents**: U4 BookingUnit (calls `AuditComponent.logEvent()`)
 - **Integration**: Sync in-process call from U4: `AuditComponent.logEvent(event)` within same DB transaction
+- **Event Types**: Defined in U5 (public API); U4 imports and uses them
 
 ---
 
@@ -56,21 +55,24 @@ Units with **no dependency between them** can be developed in parallel (each in 
 
 | Parallel Set | Units | Reason |
 |--------------|-------|--------|
-| **Set 1** | U1 AuthUnit, U2 RoomUnit, U3 SchedulingUnit | No mutual dependencies; U2 depends on U1 but U1 can be built first, then U2 in parallel with U3 |
-| **Set 2** | After U1+U2+U3 done → U4 BookingUnit, U5 AuditUnit | U4 depends on U1,U2,U3,U5; U5 depends on U1,U4. **Cycle: U4 ↔ U5** (see below) |
+| **Set 1** | U1 AuthUnit, U3 SchedulingUnit | No dependencies; can start immediately |
+| **Set 2** | After U1 done → U2 RoomUnit | Depends only on U1 |
+| **Set 3** | After U1+U5 done → U4 BookingUnit | Depends on U1, U2, U3, U5 |
+| **Set 4** | After U1 done → U5 AuditUnit | Depends only on U1 |
+
+**No cycles** — DAG is acyclic. U5 defines AuditEvent types; U4 imports them and calls `logEvent()`.
 
 ---
 
-## ⚠️ Deliberate Cycle: U4 BookingUnit ↔ U5 AuditUnit
+## ⚠️ Cycle Resolved: U5 Defines Event Types
 
-**Cycle**: U4 calls U5 (audit logging) **and** U5 depends on U4 (audit events originate from U4's booking operations).
+**Original concern**: U4 calls U5 (audit logging) **and** U5 receives events from U4.
 
-**Resolution**: This is a **transactional coupling**, not a build-time cycle.
-- At **build time**: U5 can be built with a stub/mock of U4's event types
-- At **runtime**: Both units exist in the monolith; the call `AuditComponent.logEvent()` happens within U4's transaction
-- **Not a topological build blocker**: U5's code compiles without U4; U4's code compiles with U5's interface
+**Resolution**: **U5 defines `AuditEvent` types as its public API**. U4 imports these types and calls `U5.logEvent(event)`. U5 has **no dependency on U4** — it only depends on U1 (for admin auth on queries).
 
-**Alternative considered**: Make AuditUnit a library (like SchedulingUnit) — rejected because AuditUnit has runtime persistence (AuditLog entity) and admin query endpoints.
+- **Build time**: Acyclic (U5 → types; U4 → U5)
+- **Runtime**: U4 calls U5 within same transaction (monolith, in-process)
+- **Not a topological blocker**: U5 compiles without U4; U4 compiles with U5's interface
 
 ---
 
@@ -81,7 +83,7 @@ Units with **no dependency between them** can be developed in parallel (each in 
 | U4 → U1 | Sync call | `validateToken(token): {user_id, role} \| Error` | Every protected endpoint |
 | U4 → U2 | Sync call | `getRooms(): Room[]`, `getBookings(roomId, start, end): Booking[]` | Availability + overlap check |
 | U4 → U3 | Build-time link | Pure functions (see U3 deliverables) | No runtime call |
-| U4 → U5 | Sync call (same TX) | `logEvent(event): void` | Audit in booking transaction |
+| U4 → U5 | Sync call (same TX) | `logEvent(event): void` — `AuditEvent` types defined in U5 | Audit in booking transaction |
 | U2 → U1 | Sync call | `validateToken(token)` | Admin writes only |
 | U5 → U1 | Sync call | `validateToken(token)` | Admin audit queries only |
 
@@ -125,7 +127,7 @@ units:
     depends_on: [u1-auth, u2-room, u3-scheduling, u5-audit]
   - name: u5-audit
     kind: service
-    depends_on: [u1-auth, u4-booking]
+    depends_on: [u1-auth]
 ```
 
 **Notes on edge block**:

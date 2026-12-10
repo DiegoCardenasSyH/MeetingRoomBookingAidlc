@@ -1,6 +1,6 @@
 # Units Generation Questions — Meeting Room Booking System
 
-> **Instructions**: Answer by editing the `[Answer]:` tags or discuss with the conductor.
+> **Instructions**: Answer by editing the answer tags or discuss with the conductor.
 > **Source**: Domain Design (7 components), User Stories (21 stories), Refined Mockups (14 screens), Requirements
 > **Scope**: Group components into implementable Units of Work (UoW) with dependency DAG
 
@@ -33,7 +33,7 @@ E. Five Units: "AuthUnit" (Auth), "RoomUnit" (Room), "SchedulingUnit" (Schedulin
 F. Custom — describe your decomposition
 ```
 
-[Answer]: E. Five Units: "AuthUnit" (Auth), "RoomUnit" (Room), "SchedulingUnit" (SchedulingKernel), "BookingUnit" (Booking, Availability, Config), "AuditUnit" (Audit) — SchedulingKernel as shared library unit
+**Answer**: E. Five Units: "AuthUnit" (Auth), "RoomUnit" (Room), "SchedulingUnit" (SchedulingKernel), "BookingUnit" (Booking, Availability, Config), "AuditUnit" (Audit) — SchedulingKernel as shared library unit
 
 **Question B**: If you chose C, D, or E — should SchedulingKernel be a separate **library** unit or embedded in BookingUnit?
 
@@ -44,7 +44,7 @@ C. Embedded in AvailabilityUnit — similar to B
 D. Custom — describe
 ```
 
-[Answer]: A. Separate "SchedulingUnit" (library kind) — both BookingUnit and AvailabilityUnit depend on it
+**Answer**: A. Separate "SchedulingUnit" (library kind) — both BookingUnit and AvailabilityUnit depend on it
 
 ---
 
@@ -59,7 +59,7 @@ C. Hybrid — Auth and CoreBooking deployed together, Audit separate (for compli
 D. Custom — describe
 ```
 
-[Answer]: A. Monolithic deployment — single deployable artifact (single Unit or all units deployed together)
+**Answer**: A. Monolithic deployment — single deployable artifact (single Unit or all units deployed together)
 
 **Question B**: For the walking skeleton (room availability → create booking → cancel booking), which components must be in the **first Unit**?
 
@@ -70,7 +70,7 @@ C. BookingComponent + AvailabilityComponent + RoomComponent + SchedulingKernel (
 D. Custom — describe
 ```
 
-[Answer]: B. Just BookingComponent + SchedulingKernel (mock Room/Availability)
+**Answer**: B. Just BookingComponent + SchedulingKernel (mock Room/Availability)
 
 ---
 
@@ -85,7 +85,7 @@ Unit definitions will be filled after Question 1 is answered. For each Unit, spe
 ...
 ```
 
-[Answer]: U1 (Core Booking Flow): kind = service
+**Answer**: U1 (Core Booking Flow): kind = service
 
 ---
 
@@ -100,7 +100,7 @@ C. All sync REST; shared DB for cross-Unit queries; no events
 D. Custom — describe
 ```
 
-[Answer]: A. REST APIs between service Units; shared DB for library Units; library Units consumed at build time
+**Answer**: A. REST APIs between service Units; shared DB for library Units; library Units consumed at build time
 
 **Question B**: Parallel development — which Units can be built simultaneously (no dependency between them)?
 
@@ -110,7 +110,7 @@ B. All Units independent except dependencies shown in DAG
 C. Custom — describe
 ```
 
-[Answer]: B. All Units independent except dependencies shown in DAG
+**Answer**: B. All Units independent except dependencies shown in DAG
 
 ---
 
@@ -129,7 +129,7 @@ C. Custom — describe
 
 **Question**: Does this mapping look correct? Any story should map to a different Unit?
 
-[Answer]: Yes
+**Answer**: Yes
 
 ---
 
@@ -140,4 +140,4 @@ C. Custom — describe
 - Looks correct
 - Request changes
 
-[Answer]: A. Looks correct
+[Answer]: 

@@ -36,7 +36,7 @@
 ## Execution Plan Summary
 - **Total Stages**: 25
 - **Completed**: 7
-- **In Progress**: units-generation
+- **In Progress**: contract-design
 
 ## Runtime State
 - **Revision Count**: 1
@@ -77,8 +77,8 @@
 - [x] user-stories — EXECUTE
 - [x] refined-mockups — EXECUTE
 - [S] domain-design — EXECUTE
-- [-] units-generation — EXECUTE
-- [ ] contract-design — EXECUTE
+- [S] units-generation — EXECUTE
+- [-] contract-design — EXECUTE
 - [ ] delivery-planning — EXECUTE
 
 ### CONSTRUCTION PHASE
@@ -101,12 +101,12 @@
 
 ## Current Status
 - **Lifecycle Phase**: INCEPTION
-- **Current Stage**: units-generation
-- **Next Stage**: contract-design
+- **Current Stage**: contract-design
+- **Next Stage**: delivery-planning
 - **Status**: Running
-- **Last Updated**: 2026-12-10T20:27:07Z
+- **Last Updated**: 2026-12-10T20:49:39Z
 
 ## Session Resume Point
 - **Last Completed Stage**: refined-mockups
-- **Next Action**: Execute Units Generation
+- **Next Action**: Execute Contract Design
 - **Pending Artifacts**: none

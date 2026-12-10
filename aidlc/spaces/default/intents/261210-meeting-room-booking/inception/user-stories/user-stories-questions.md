@@ -212,11 +212,11 @@ E. Custom — describe
 
 ---
 
-## Summary Confirmation
+## Consolidated Summary Confirmation
 
 **Does this story plan look correct before I generate personas and stories?**
 
 - Looks correct
 - Request changes
 
-[Answer]: A. Looks correct
+[Answer]: Looks correct

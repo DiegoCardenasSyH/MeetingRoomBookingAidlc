@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horario laboral — Administración</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A03B00',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#7D2D00',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#FFEDE7',
+        'on-primary-container': '#591D00',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-secondary': '#F6F7F9',
+        'on-surface-secondary': '#1E293B',
+        'surface-container': '#EFF1F5',
+        'on-surface-container': '#334155',
+        'on-surface-muted': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F7ED',
+        'on-success-container': '#003916',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra lateral compacta (Administrador) -->
+    <aside class="w-60 shrink-0 bg-surface-secondary border-r border-outline-variant min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="px-gutter-md py-5 border-b border-outline-variant flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">meeting_room</span>
+          </div>
+          <div>
+            <p class="font-title text-title-md text-on-surface leading-tight">Reserva de Salas</p>
+            <p class="font-label text-label-sm text-on-surface-muted">Administración</p>
+          </div>
+        </div>
+
+        <nav aria-label="Navegación de administrador" class="p-3 flex flex-col gap-1">
+          <a href="../06-gestion-salas/GestionSalas.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            <span>Gestión de salas</span>
+          </a>
+          <a href="../07-todas-reservas/TodasReservas.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span>Todas las reservas</span>
+          </a>
+          <a href="../08-auditoria/Auditoria.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span>Auditoría</span>
+          </a>
+          <a href="../09-horario-laboral/HorarioLaboral.html" aria-current="page" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span>Horario laboral</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-container flex items-center justify-center font-label text-label-md">CN</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate">Carlos Navarro</p>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums">ADM-0018</p>
+          </div>
+        </div>
+        <a href="../01-iniciar-sesion/IniciarSesion.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          <span>Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 min-w-0 bg-surface p-gutter-xl">
+      <div class="max-w-2xl mx-auto flex flex-col gap-gutter-lg">
+
+        <header class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Horario laboral</h1>
+            <p class="font-body text-body-md text-on-surface-muted mt-1">Define los días, horas habilitadas y zona horaria oficial para reservas.</p>
+          </div>
+          <div class="bg-surface-secondary border border-outline-variant rounded-md p-1.5 flex gap-1">
+            <button type="button" onclick="setScheduleState(&#39;default&#39;)" id="hl-default" class="px-2.5 py-1 rounded text-label-sm font-label bg-primary text-on-primary">Normal</button>
+            <button type="button" onclick="setScheduleState(&#39;saved&#39;)" id="hl-saved" class="px-2.5 py-1 rounded text-label-sm font-label text-on-surface-muted hover:bg-surface">Guardado</button>
+            <button type="button" onclick="setScheduleState(&#39;tz-error&#39;)" id="hl-tz-error" class="px-2.5 py-1 rounded text-label-sm font-label text-on-surface-muted hover:bg-surface">Error zona horaria</button>
+          </div>
+        </header>
+
+        <!-- Confirmación de guardado -->
+        <div id="hl-toast" role="status" class="hidden p-3 rounded-md bg-success-container border border-success/20 flex items-center gap-2 text-on-success-container font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+          <span>Cambios guardados. El nuevo horario laboral ya aplica a las búsquedas.</span>
+        </div>
+
+        <!-- Formulario -->
+        <form onsubmit="event.preventDefault(); setScheduleState(&#39;saved&#39;);" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <div>
+            <span class="font-label text-label-md text-on-surface block mb-2">Días de la semana habilitados</span>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <label class="flex items-center gap-2 p-2.5 rounded border border-outline-variant bg-surface-secondary/50 font-body text-body-md">
+                <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                <span>Lunes</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded border border-outline-variant bg-surface-secondary/50 font-body text-body-md">
+                <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                <span>Martes</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded border border-outline-variant bg-surface-secondary/50 font-body text-body-md">
+                <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                <span>Miércoles</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded border border-outline-variant bg-surface-secondary/50 font-body text-body-md">
+                <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                <span>Jueves</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded border border-outline-variant bg-surface-secondary/50 font-body text-body-md">
+                <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                <span>Viernes</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded border border-outline-variant font-body text-body-md text-on-surface-muted">
+                <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+                <span>Sábado</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded border border-outline-variant font-body text-body-md text-on-surface-muted">
+                <input type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+                <span>Domingo</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Hora de apertura</span>
+              <input type="time" value="08:00" class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Hora de cierre</span>
+              <input type="time" value="18:00" class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Zona horaria de la empresa</span>
+            <select id="hl-tz" class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option value="America/Mexico_City" selected>America/Mexico_City (GMT-6)</option>
+              <option value="America/Bogota">America/Bogota (GMT-5)</option>
+              <option value="America/Madrid">Europe/Madrid (GMT+1)</option>
+              <option value="invalid">Zona no válida</option>
+            </select>
+            <span id="hl-tz-msg" class="hidden font-body text-body-sm text-error flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+              <span>Selecciona una zona horaria IANA válida para guardar la configuración.</span>
+            </span>
+          </label>
+
+          <div class="flex justify-end pt-gutter-md border-t border-outline-variant">
+            <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Guardar cambios
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function setScheduleState(state) {
+      ['default', 'saved', 'tz-error'].forEach(t => {
+        const btn = document.getElementById('hl-' + t);
+        btn.className = t === state
+          ? 'px-2.5 py-1 rounded text-label-sm font-label bg-primary text-on-primary'
+          : 'px-2.5 py-1 rounded text-label-sm font-label text-on-surface-muted hover:bg-surface';
+      });
+      document.getElementById('hl-toast').classList.toggle('hidden', state !== 'saved');
+      const tzMsg = document.getElementById('hl-tz-msg');
+      const tzSel = document.getElementById('hl-tz');
+      tzMsg.classList.toggle('hidden', state !== 'tz-error');
+      tzSel.classList.toggle('border-error', state === 'tz-error');
+      if (state === 'tz-error') tzSel.value = 'invalid';
+      else tzSel.value = 'America/Mexico_City';
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de salas — Administración</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A03B00',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#7D2D00',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#FFEDE7',
+        'on-primary-container': '#591D00',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-secondary': '#F6F7F9',
+        'on-surface-secondary': '#1E293B',
+        'surface-container': '#EFF1F5',
+        'on-surface-container': '#334155',
+        'on-surface-muted': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F7ED',
+        'on-success-container': '#003916',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra lateral compacta (Administrador) -->
+    <aside class="w-60 shrink-0 bg-surface-secondary border-r border-outline-variant min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="px-gutter-md py-5 border-b border-outline-variant flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">meeting_room</span>
+          </div>
+          <div>
+            <p class="font-title text-title-md text-on-surface leading-tight">Reserva de Salas</p>
+            <p class="font-label text-label-sm text-on-surface-muted">Administración</p>
+          </div>
+        </div>
+
+        <nav aria-label="Navegación de administrador" class="p-3 flex flex-col gap-1">
+          <a href="../06-gestion-salas/GestionSalas.html" aria-current="page" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            <span>Gestión de salas</span>
+          </a>
+          <a href="../07-todas-reservas/TodasReservas.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span>Todas las reservas</span>
+          </a>
+          <a href="../08-auditoria/Auditoria.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span>Auditoría</span>
+          </a>
+          <a href="../09-horario-laboral/HorarioLaboral.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span>Horario laboral</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-container flex items-center justify-center font-label text-label-md">CN</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate">Carlos Navarro</p>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums">ADM-0018</p>
+          </div>
+        </div>
+        <a href="../01-iniciar-sesion/IniciarSesion.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          <span>Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 min-w-0 bg-surface p-gutter-xl">
+      <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Gestión de salas</h1>
+            <p class="font-body text-body-md text-on-surface-muted mt-1">Crea, edita o desactiva salas de reuniones del directorio corporativo.</p>
+          </div>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openRoomModal(&#39;create&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 min-h-[40px] rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Nueva sala</span>
+          </button>
+        </header>
+
+        <!-- Tabla de salas -->
+        <div class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-secondary border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-muted">Nombre</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-muted">Capacidad</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-muted">Ubicación</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-muted">Estado</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-muted text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-secondary/50">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Sala Roble</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">8 personas</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-muted">Piso 3 · Ala Norte</td>
+                <td class="px-gutter-md py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span>Activa</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-3.5 text-right">
+                  <div class="inline-flex items-center gap-3">
+                    <button type="button" onclick="openRoomModal(&#39;edit&#39;,&#39;Sala Roble&#39;,&#39;8&#39;,&#39;Piso 3 · Ala Norte&#39;)" class="font-label text-label-md text-primary hover:underline">Editar</button>
+                    <button type="button" onclick="openDeactivateDialog(&#39;Sala Roble&#39;, true)" class="font-label text-label-md text-error hover:underline">Desactivar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-secondary/50">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Sala Cedro</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">12 personas</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-muted">Piso 3 · Ala Sur</td>
+                <td class="px-gutter-md py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span>Activa</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-3.5 text-right">
+                  <div class="inline-flex items-center gap-3">
+                    <button type="button" onclick="openRoomModal(&#39;edit&#39;,&#39;Sala Cedro&#39;,&#39;12&#39;,&#39;Piso 3 · Ala Sur&#39;)" class="font-label text-label-md text-primary hover:underline">Editar</button>
+                    <button type="button" onclick="openDeactivateDialog(&#39;Sala Cedro&#39;, false)" class="font-label text-label-md text-error hover:underline">Desactivar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-secondary/50">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Sala Pino</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">4 personas</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-muted">Piso 2 · Ala Este</td>
+                <td class="px-gutter-md py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span>Activa</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-3.5 text-right">
+                  <div class="inline-flex items-center gap-3">
+                    <button type="button" onclick="openRoomModal(&#39;edit&#39;,&#39;Sala Pino&#39;,&#39;4&#39;,&#39;Piso 2 · Ala Este&#39;)" class="font-label text-label-md text-primary hover:underline">Editar</button>
+                    <button type="button" onclick="openDeactivateDialog(&#39;Sala Pino&#39;, true)" class="font-label text-label-md text-error hover:underline">Desactivar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-secondary/50">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Sala Sauce</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">10 personas</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-muted">Piso 1 · Recepción</td>
+                <td class="px-gutter-md py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">pause_circle</span>
+                    <span>Inactiva</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-3.5 text-right">
+                  <div class="inline-flex items-center gap-3">
+                    <button type="button" onclick="openRoomModal(&#39;edit&#39;,&#39;Sala Sauce&#39;,&#39;10&#39;,&#39;Piso 1 · Recepción&#39;)" class="font-label text-label-md text-primary hover:underline">Editar</button>
+                    <span class="font-label text-label-md text-on-surface-muted">Inactiva</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Accesos rápidos del prototipo para probar modales -->
+        <div class="bg-surface-secondary border border-outline-variant rounded-md p-3 flex flex-wrap items-center gap-2">
+          <span class="font-label text-label-sm text-on-surface-muted">Probar diálogos:</span>
+          <button type="button" onclick="openRoomModal(&#39;duplicate&#39;)" class="px-2.5 py-1 rounded border border-outline bg-surface font-label text-label-sm text-on-surface hover:bg-surface-container">Error nombre duplicado</button>
+          <button type="button" onclick="openDeactivateDialog(&#39;Sala Roble&#39;, true)" class="px-2.5 py-1 rounded border border-outline bg-surface font-label text-label-sm text-on-surface hover:bg-surface-container">Desactivar bloqueada (con reservas)</button>
+          <button type="button" onclick="openDeactivateDialog(&#39;Sala Cedro&#39;, false)" class="px-2.5 py-1 rounded border border-outline bg-surface font-label text-label-sm text-on-surface hover:bg-surface-container">Desactivar permitida (sin reservas)</button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal Crear / Editar sala -->
+  <dialog id="room-modal" aria-labelledby="rm-title" class="rounded-lg border border-outline-variant bg-surface p-0 shadow-lg max-w-md w-full backdrop:bg-on-surface/40">
+    <form onsubmit="submitRoomForm(event)">
+      <div class="px-gutter-lg pt-gutter-lg pb-gutter-md border-b border-outline-variant flex items-start justify-between">
+        <h2 id="rm-title" class="font-title text-title-lg text-on-surface">Nueva sala</h2>
+        <button type="button" onclick="document.getElementById(&#39;room-modal&#39;).close()" aria-label="Cerrar" class="text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Nombre *</span>
+          <input id="rm-name" type="text" required placeholder="Ej. Sala Fresno" class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          <span id="rm-dup-err" class="hidden font-body text-body-sm text-error flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+            <span>Ya existe una sala con este nombre. Elige uno diferente.</span>
+          </span>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Capacidad (personas) *</span>
+          <input id="rm-cap" type="number" min="1" required placeholder="Ej. 8" class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Ubicación *</span>
+          <input id="rm-loc" type="text" required placeholder="Ej. Piso 3 · Ala Norte" class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+        </label>
+      </div>
+      <div class="px-gutter-lg py-gutter-md bg-surface-secondary border-t border-outline-variant flex justify-end gap-2">
+        <button type="button" onclick="document.getElementById(&#39;room-modal&#39;).close()" class="px-gutter-md py-2 rounded bg-surface border border-outline font-label text-label-lg text-on-surface hover:bg-surface-container">Cancelar</button>
+        <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">Guardar sala</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal Desactivar sala -->
+  <dialog id="deactivate-modal" aria-labelledby="dm-title" class="rounded-lg border border-outline-variant bg-surface p-0 shadow-lg max-w-md w-full backdrop:bg-on-surface/40">
+    <div class="px-gutter-lg pt-gutter-lg pb-gutter-md border-b border-outline-variant flex items-start justify-between">
+      <div>
+        <h2 id="dm-title" class="font-title text-title-lg text-on-surface">Desactivar sala</h2>
+        <p id="dm-subtitle" class="font-body text-body-sm text-on-surface-muted mt-1">Sala Roble</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;deactivate-modal&#39;).close()" aria-label="Cerrar" class="text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="px-gutter-lg py-gutter-md flex flex-col gap-3">
+      <p class="font-body text-body-md text-on-surface">
+        Al desactivar esta sala dejará de aparecer en búsquedas y nuevas reservas, pero <strong>se conservará todo el historial</strong> de reservas pasadas y auditoría.
+      </p>
+      <div id="dm-blocking" class="hidden p-3 rounded bg-error-container border border-error/20 flex flex-col gap-2">
+        <p class="font-label text-label-md text-on-error-container flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px] text-error" aria-hidden="true">block</span>
+          <span>No se puede desactivar mientras existan reservas activas o futuras:</span>
+        </p>
+        <ul class="text-body-sm text-on-error-container list-disc pl-5 tabular-nums">
+          <li>14 dic 2026 · 10:00 – 11:30 (Laura Méndez)</li>
+          <li>15 dic 2026 · 14:00 – 15:00 (Diego Vargas)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="px-gutter-lg py-gutter-md bg-surface-secondary border-t border-outline-variant flex justify-end gap-2">
+      <button type="button" onclick="document.getElementById(&#39;deactivate-modal&#39;).close()" class="px-gutter-md py-2 rounded bg-surface border border-outline font-label text-label-lg text-on-surface hover:bg-surface-container">Cerrar</button>
+      <button id="dm-confirm" type="button" onclick="document.getElementById(&#39;deactivate-modal&#39;).close()" class="px-gutter-md py-2 rounded bg-error text-on-error font-label text-label-lg hover:opacity-90">Desactivar sala</button>
+    </div>
+  </dialog>
+
+  <script>
+    function openRoomModal(mode, name = '', cap = '', loc = '') {
+      const title = document.getElementById('rm-title');
+      const nameInput = document.getElementById('rm-name');
+      const capInput = document.getElementById('rm-cap');
+      const locInput = document.getElementById('rm-loc');
+      const dupErr = document.getElementById('rm-dup-err');
+
+      dupErr.classList.add('hidden');
+      nameInput.classList.remove('border-error');
+
+      if (mode === 'edit') {
+        title.textContent = 'Editar sala';
+        nameInput.value = name;
+        capInput.value = cap;
+        locInput.value = loc;
+      } else if (mode === 'duplicate') {
+        title.textContent = 'Nueva sala';
+        nameInput.value = 'Sala Roble';
+        capInput.value = '8';
+        locInput.value = 'Piso 3 · Ala Norte';
+        dupErr.classList.remove('hidden');
+        nameInput.classList.add('border-error');
+      } else {
+        title.textContent = 'Nueva sala';
+        nameInput.value = '';
+        capInput.value = '';
+        locInput.value = '';
+      }
+      document.getElementById('room-modal').showModal();
+    }
+
+    function submitRoomForm(e) {
+      e.preventDefault();
+      document.getElementById('room-modal').close();
+    }
+
+    function openDeactivateDialog(roomName, blocked) {
+      document.getElementById('dm-subtitle').textContent = roomName;
+      document.getElementById('dm-blocking').classList.toggle('hidden', !blocked);
+      document.getElementById('dm-confirm').classList.toggle('hidden', blocked);
+      document.getElementById('deactivate-modal').showModal();
+    }
+  </script>
+
+
+</body></html>

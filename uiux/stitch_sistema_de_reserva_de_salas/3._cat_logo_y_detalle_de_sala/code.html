@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo y detalle de sala — Reserva de Salas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A03B00',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#7D2D00',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#FFEDE7',
+        'on-primary-container': '#591D00',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-secondary': '#F6F7F9',
+        'on-surface-secondary': '#1E293B',
+        'surface-container': '#EFF1F5',
+        'on-surface-container': '#334155',
+        'on-surface-muted': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F7ED',
+        'on-success-container': '#003916',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra lateral compacta (Empleado) -->
+    <aside class="w-60 shrink-0 bg-surface-secondary border-r border-outline-variant min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="px-gutter-md py-5 border-b border-outline-variant flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">meeting_room</span>
+          </div>
+          <div>
+            <p class="font-title text-title-md text-on-surface leading-tight">Reserva de Salas</p>
+            <p class="font-label text-label-sm text-on-surface-muted">Portal de empleado</p>
+          </div>
+        </div>
+
+        <nav aria-label="Navegación de empleado" class="p-3 flex flex-col gap-1">
+          <a href="../02-buscar-disponibilidad/BuscarDisponibilidad.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+            <span>Buscar disponibilidad</span>
+          </a>
+          <a href="../03-catalogo-salas/CatalogoSalas.html" aria-current="page" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            <span>Salas</span>
+          </a>
+          <a href="../05-mis-reservas/MisReservas.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_note</span>
+            <span>Mis reservas</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-container flex items-center justify-center font-label text-label-md">LM</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate">Laura Méndez</p>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums">EMP-1042</p>
+          </div>
+        </div>
+        <a href="../01-iniciar-sesion/IniciarSesion.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          <span>Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 min-w-0 bg-surface p-gutter-xl">
+      <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+
+        <header class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Salas activas</h1>
+            <p class="font-body text-body-md text-on-surface-muted mt-1">Consulta el catálogo de salas disponibles y revisa su detalle antes de buscar horario.</p>
+          </div>
+          <div class="bg-surface-secondary border border-outline-variant rounded-md p-1.5 flex flex-wrap gap-1">
+            <button type="button" onclick="setCatalogState(&#39;list&#39;)" id="cat-list" class="px-2.5 py-1 rounded text-label-sm font-label bg-primary text-on-primary">Catálogo y detalle</button>
+            <button type="button" onclick="setCatalogState(&#39;empty&#39;)" id="cat-empty" class="px-2.5 py-1 rounded text-label-sm font-label text-on-surface-muted hover:bg-surface">Catálogo vacío</button>
+            <button type="button" onclick="setCatalogState(&#39;notfound&#39;)" id="cat-notfound" class="px-2.5 py-1 rounded text-label-sm font-label text-on-surface-muted hover:bg-surface">Sala no encontrada</button>
+          </div>
+        </header>
+
+        <!-- Vista Catálogo + Detalle lateral -->
+        <div id="view-list" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+          <div class="lg:col-span-2 bg-surface border border-outline-variant rounded-md overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-secondary border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-muted">Nombre</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-muted">Capacidad</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-muted">Ubicación</th>
+                  <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-muted text-right">Detalle</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="bg-primary-container/40">
+                  <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Sala Roble</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">8 personas</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-muted">Piso 3 · Ala Norte</td>
+                  <td class="px-gutter-md py-3.5 text-right">
+                    <button type="button" onclick="selectRoom(&#39;Sala Roble&#39;,&#39;8 personas&#39;,&#39;Piso 3 · Ala Norte&#39;)" class="font-label text-label-md text-primary hover:underline">Ver detalle</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-secondary/50">
+                  <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Sala Cedro</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">12 personas</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-muted">Piso 3 · Ala Sur</td>
+                  <td class="px-gutter-md py-3.5 text-right">
+                    <button type="button" onclick="selectRoom(&#39;Sala Cedro&#39;,&#39;12 personas&#39;,&#39;Piso 3 · Ala Sur&#39;)" class="font-label text-label-md text-primary hover:underline">Ver detalle</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-secondary/50">
+                  <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Sala Pino</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">4 personas</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-muted">Piso 2 · Ala Este</td>
+                  <td class="px-gutter-md py-3.5 text-right">
+                    <button type="button" onclick="selectRoom(&#39;Sala Pino&#39;,&#39;4 personas&#39;,&#39;Piso 2 · Ala Este&#39;)" class="font-label text-label-md text-primary hover:underline">Ver detalle</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-secondary/50">
+                  <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Sala Álamo</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">16 personas</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-muted">Piso 4 · Dirección</td>
+                  <td class="px-gutter-md py-3.5 text-right">
+                    <button type="button" onclick="selectRoom(&#39;Sala Álamo&#39;,&#39;16 personas&#39;,&#39;Piso 4 · Dirección&#39;)" class="font-label text-label-md text-primary hover:underline">Ver detalle</button>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-secondary/50">
+                  <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Sala Nogal</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">6 personas</td>
+                  <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-muted">Piso 2 · Ala Oeste</td>
+                  <td class="px-gutter-md py-3.5 text-right">
+                    <button type="button" onclick="selectRoom(&#39;Sala Nogal&#39;,&#39;6 personas&#39;,&#39;Piso 2 · Ala Oeste&#39;)" class="font-label text-label-md text-primary hover:underline">Ver detalle</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Panel de detalle de sala -->
+          <aside class="bg-surface-secondary border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Detalle de sala</span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                <span>Activa</span>
+              </span>
+            </div>
+
+            <h2 id="detail-name" class="font-headline text-headline-md text-on-surface">Sala Roble</h2>
+
+            <dl class="flex flex-col gap-3 border-t border-outline-variant pt-gutter-md">
+              <div class="flex items-center justify-between">
+                <dt class="font-body text-body-sm text-on-surface-muted flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">group</span>
+                  <span>Capacidad</span>
+                </dt>
+                <dd id="detail-cap" class="font-label text-label-md text-on-surface tabular-nums">8 personas</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="font-body text-body-sm text-on-surface-muted flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                  <span>Ubicación</span>
+                </dt>
+                <dd id="detail-loc" class="font-label text-label-md text-on-surface">Piso 3 · Ala Norte</dd>
+              </div>
+            </dl>
+
+            <a data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="../02-buscar-disponibilidad/BuscarDisponibilidad.html" class="mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+              <span data-design-text-token="label-lg">Consultar disponibilidad</span>
+            </a>
+          </aside>
+        </div>
+
+        <!-- Estado: Catálogo vacío -->
+        <div id="view-empty" class="hidden bg-surface-secondary border border-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-3">
+          <span class="material-symbols-outlined text-[32px] text-on-surface-muted" aria-hidden="true">domain_disabled</span>
+          <h2 class="font-title text-title-lg text-on-surface">No hay salas activas disponibles</h2>
+          <p class="font-body text-body-md text-on-surface-muted max-w-md">
+            En este momento no existen salas habilitadas en el catálogo. Contacta al equipo de administración si necesitas habilitar un espacio.
+          </p>
+        </div>
+
+        <!-- Estado: Sala no encontrada -->
+        <div id="view-notfound" class="hidden bg-surface-secondary border border-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-3">
+          <span class="material-symbols-outlined text-[32px] text-error" aria-hidden="true">search_off</span>
+          <h2 class="font-title text-title-lg text-on-surface">Sala no encontrada</h2>
+          <p class="font-body text-body-md text-on-surface-muted max-w-md">
+            La sala que intentas consultar no existe o fue desactivada por un administrador.
+          </p>
+          <button type="button" onclick="setCatalogState(&#39;list&#39;)" class="mt-2 inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">
+            <span>Volver al catálogo</span>
+          </button>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function selectRoom(name, cap, loc) {
+      document.getElementById('detail-name').textContent = name;
+      document.getElementById('detail-cap').textContent = cap;
+      document.getElementById('detail-loc').textContent = loc;
+    }
+
+    function setCatalogState(state) {
+      ['list', 'empty', 'notfound'].forEach(t => {
+        const btn = document.getElementById('cat-' + t);
+        btn.className = t === state
+          ? 'px-2.5 py-1 rounded text-label-sm font-label bg-primary text-on-primary'
+          : 'px-2.5 py-1 rounded text-label-sm font-label text-on-surface-muted hover:bg-surface';
+      });
+      document.getElementById('view-list').classList.toggle('hidden', state !== 'list');
+      document.getElementById('view-empty').classList.toggle('hidden', state !== 'empty');
+      document.getElementById('view-notfound').classList.toggle('hidden', state !== 'notfound');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmar reserva — Reserva de Salas</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A03B00',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#7D2D00',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#FFEDE7',
+        'on-primary-container': '#591D00',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-secondary': '#F6F7F9',
+        'on-surface-secondary': '#1E293B',
+        'surface-container': '#EFF1F5',
+        'on-surface-container': '#334155',
+        'on-surface-muted': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F7ED',
+        'on-success-container': '#003916',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra lateral compacta (Empleado) -->
+    <aside class="w-60 shrink-0 bg-surface-secondary border-r border-outline-variant min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="px-gutter-md py-5 border-b border-outline-variant flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">meeting_room</span>
+          </div>
+          <div>
+            <p class="font-title text-title-md text-on-surface leading-tight">Reserva de Salas</p>
+            <p class="font-label text-label-sm text-on-surface-muted">Portal de empleado</p>
+          </div>
+        </div>
+
+        <nav aria-label="Navegación de empleado" class="p-3 flex flex-col gap-1">
+          <a href="../02-buscar-disponibilidad/BuscarDisponibilidad.html" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+            <span>Buscar disponibilidad</span>
+          </a>
+          <a href="../03-catalogo-salas/CatalogoSalas.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            <span>Salas</span>
+          </a>
+          <a href="../05-mis-reservas/MisReservas.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_note</span>
+            <span>Mis reservas</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-container flex items-center justify-center font-label text-label-md">LM</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate">Laura Méndez</p>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums">EMP-1042</p>
+          </div>
+        </div>
+        <a href="../01-iniciar-sesion/IniciarSesion.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          <span>Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 min-w-0 bg-surface p-gutter-xl">
+      <div class="max-w-2xl mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Selector de estados del prototipo -->
+        <div class="bg-surface-secondary border border-outline-variant rounded-md p-1.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-label text-label-sm text-on-surface-muted px-2">Estado:</span>
+          <div class="flex flex-wrap gap-1">
+            <button type="button" onclick="setBookingState(&#39;summary&#39;)" id="bk-summary" class="px-2.5 py-1 rounded text-label-sm font-label bg-primary text-on-primary">Resumen</button>
+            <button type="button" onclick="setBookingState(&#39;submitting&#39;)" id="bk-submitting" class="px-2.5 py-1 rounded text-label-sm font-label text-on-surface-muted hover:bg-surface">Enviando</button>
+            <button type="button" onclick="setBookingState(&#39;confirmed&#39;)" id="bk-confirmed" class="px-2.5 py-1 rounded text-label-sm font-label text-on-surface-muted hover:bg-surface">Confirmada</button>
+            <button type="button" onclick="setBookingState(&#39;conflict-slots&#39;)" id="bk-conflict-slots" class="px-2.5 py-1 rounded text-label-sm font-label text-on-surface-muted hover:bg-surface">Conflicto + horarios</button>
+            <button type="button" onclick="setBookingState(&#39;conflict-rooms&#39;)" id="bk-conflict-rooms" class="px-2.5 py-1 rounded text-label-sm font-label text-on-surface-muted hover:bg-surface">Conflicto + otras salas</button>
+          </div>
+        </div>
+
+        <header class="flex items-center gap-3">
+          <a href="../02-buscar-disponibilidad/BuscarDisponibilidad.html" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline bg-surface text-on-surface hover:bg-surface-secondary" aria-label="Volver a búsqueda">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Confirmar reserva</h1>
+            <p class="font-body text-body-sm text-on-surface-muted">Revisa los datos antes de confirmar tu espacio.</p>
+          </div>
+        </header>
+
+        <!-- Alerta de conflicto -->
+        <div id="alert-conflict" role="alert" class="hidden p-gutter-md rounded-md bg-error-container border border-error/20 flex items-start gap-3">
+          <span class="material-symbols-outlined text-[20px] text-error shrink-0 mt-0.5" aria-hidden="true">event_busy</span>
+          <div class="font-body text-body-md text-on-error-container">
+            <p class="font-label text-label-lg">La sala ya está ocupada en ese horario</p>
+            <p class="text-body-sm mt-0.5">Otro usuario confirmó este espacio antes de completar tu solicitud. Tu rango original (<span class="tabular-nums font-label">10:00 – 11:30</span>) permanece visible abajo.</p>
+          </div>
+        </div>
+
+        <!-- Alerta de confirmación exitosa -->
+        <div id="alert-confirmed" role="status" class="hidden p-gutter-lg rounded-md bg-success-container border border-success/20 flex flex-col gap-3">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[24px] text-success shrink-0" aria-hidden="true">check_circle</span>
+            <div>
+              <h2 class="font-title text-title-lg text-on-success-container">Reserva confirmada</h2>
+              <p class="font-body text-body-md text-on-success-container mt-0.5">Tu reserva para <strong>Sala Roble</strong> el 14 dic 2026 de 10:00 a 11:30 quedó registrada.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="../05-mis-reservas/MisReservas.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">
+              <span>Ver mi reserva</span>
+            </a>
+            <a href="../02-buscar-disponibilidad/BuscarDisponibilidad.html" class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-surface border border-outline font-label text-label-lg text-on-surface hover:bg-surface-secondary">
+              <span>Nueva búsqueda</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tarjeta resumen de reserva -->
+        <section id="summary-card" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-md text-on-surface border-b border-outline-variant pb-3">Resumen de la solicitud</h2>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div>
+              <dt class="font-label text-label-sm text-on-surface-muted">Sala</dt>
+              <dd class="font-label text-label-lg text-on-surface mt-0.5">Sala Roble</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-on-surface-muted">Ubicación</dt>
+              <dd class="font-body text-body-md text-on-surface mt-0.5">Piso 3 · Ala Norte</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-on-surface-muted">Fecha</dt>
+              <dd class="font-body text-body-md text-on-surface tabular-nums mt-0.5">14 dic 2026</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-on-surface-muted">Rango horario</dt>
+              <dd id="summary-time" class="font-label text-label-lg text-on-surface tabular-nums mt-0.5">10:00 – 11:30 (GMT-6)</dd>
+            </div>
+          </dl>
+
+          <div id="summary-actions" class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+            <a href="../02-buscar-disponibilidad/BuscarDisponibilidad.html" class="px-gutter-md py-2 rounded bg-surface border border-outline font-label text-label-lg text-on-surface hover:bg-surface-secondary">
+              Volver
+            </a>
+            <button type="button" onclick="setBookingState(&#39;confirmed&#39;)" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Confirmar reserva
+            </button>
+          </div>
+
+          <div id="submitting-actions" class="hidden flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+            <button type="button" disabled class="px-gutter-md py-2 rounded bg-surface border border-outline font-label text-label-lg text-on-surface-muted opacity-50 cursor-not-allowed">
+              Volver
+            </button>
+            <button type="button" disabled class="inline-flex items-center gap-2 px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg opacity-80 cursor-wait">
+              <span class="material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span>
+              <span>Confirmando reserva…</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Sugerencias: hasta 3 horarios cercanos para la misma sala -->
+        <section id="suggestions-slots" class="hidden bg-surface-secondary border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-3">
+          <h2 class="font-title text-title-md text-on-surface">Horarios cercanos disponibles en Sala Roble (14 dic 2026)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button type="button" onclick="setBookingState(&#39;confirmed&#39;)" class="p-3 rounded bg-surface border border-outline hover:border-primary text-left flex flex-col gap-1 transition-colors">
+              <span class="font-label text-label-lg text-on-surface tabular-nums">11:30 – 13:00</span>
+              <span class="font-label text-label-sm text-primary">Seleccionar y reservar</span>
+            </button>
+            <button type="button" onclick="setBookingState(&#39;confirmed&#39;)" class="p-3 rounded bg-surface border border-outline hover:border-primary text-left flex flex-col gap-1 transition-colors">
+              <span class="font-label text-label-lg text-on-surface tabular-nums">13:30 – 15:00</span>
+              <span class="font-label text-label-sm text-primary">Seleccionar y reservar</span>
+            </button>
+            <button type="button" onclick="setBookingState(&#39;confirmed&#39;)" class="p-3 rounded bg-surface border border-outline hover:border-primary text-left flex flex-col gap-1 transition-colors">
+              <span class="font-label text-label-lg text-on-surface tabular-nums">15:30 – 17:00</span>
+              <span class="font-label text-label-sm text-primary">Seleccionar y reservar</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Alternativas: otras salas disponibles a la misma hora -->
+        <section id="suggestions-rooms" class="hidden bg-surface-secondary border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-3">
+          <h2 class="font-title text-title-md text-on-surface">No hay horarios cercanos en Sala Roble. Otras salas disponibles de 10:00 a 11:30:</h2>
+          <div class="flex flex-col gap-2">
+            <div class="p-3 rounded bg-surface border border-outline-variant flex items-center justify-between">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">Sala Pino</p>
+                <p class="font-body text-body-sm text-on-surface-muted">4 personas · Piso 2 · Ala Este</p>
+              </div>
+              <button type="button" onclick="setBookingState(&#39;confirmed&#39;)" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover">Reservar esta sala</button>
+            </div>
+            <div class="p-3 rounded bg-surface border border-outline-variant flex items-center justify-between">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">Sala Nogal</p>
+                <p class="font-body text-body-sm text-on-surface-muted">6 personas · Piso 2 · Ala Oeste</p>
+              </div>
+              <button type="button" onclick="setBookingState(&#39;confirmed&#39;)" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover">Reservar esta sala</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function setBookingState(state) {
+      ['summary', 'submitting', 'confirmed', 'conflict-slots', 'conflict-rooms'].forEach(t => {
+        const btn = document.getElementById('bk-' + t);
+        btn.className = t === state
+          ? 'px-2.5 py-1 rounded text-label-sm font-label bg-primary text-on-primary'
+          : 'px-2.5 py-1 rounded text-label-sm font-label text-on-surface-muted hover:bg-surface';
+      });
+
+      document.getElementById('alert-conflict').classList.toggle('hidden', !state.startsWith('conflict'));
+      document.getElementById('alert-confirmed').classList.toggle('hidden', state !== 'confirmed');
+      document.getElementById('summary-card').classList.toggle('hidden', state === 'confirmed');
+      document.getElementById('summary-actions').classList.toggle('hidden', state !== 'summary' && !state.startsWith('conflict'));
+      document.getElementById('submitting-actions').classList.toggle('hidden', state !== 'submitting');
+      document.getElementById('suggestions-slots').classList.toggle('hidden', state !== 'conflict-slots');
+      document.getElementById('suggestions-rooms').classList.toggle('hidden', state !== 'conflict-rooms');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todas las reservas — Administración</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#A03B00',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#7D2D00',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#FFEDE7',
+        'on-primary-container': '#591D00',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E293B',
+        'surface-secondary': '#F6F7F9',
+        'on-surface-secondary': '#1E293B',
+        'surface-container': '#EFF1F5',
+        'on-surface-container': '#334155',
+        'on-surface-muted': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F7ED',
+        'on-success-container': '#003916',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra lateral compacta (Administrador) -->
+    <aside class="w-60 shrink-0 bg-surface-secondary border-r border-outline-variant min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="px-gutter-md py-5 border-b border-outline-variant flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">meeting_room</span>
+          </div>
+          <div>
+            <p class="font-title text-title-md text-on-surface leading-tight">Reserva de Salas</p>
+            <p class="font-label text-label-sm text-on-surface-muted">Administración</p>
+          </div>
+        </div>
+
+        <nav aria-label="Navegación de administrador" class="p-3 flex flex-col gap-1">
+          <a href="../06-gestion-salas/GestionSalas.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+            <span>Gestión de salas</span>
+          </a>
+          <a href="../07-todas-reservas/TodasReservas.html" aria-current="page" class="flex items-center gap-2.5 px-3 py-2 rounded bg-primary-container text-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_month</span>
+            <span>Todas las reservas</span>
+          </a>
+          <a href="../08-auditoria/Auditoria.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+            <span>Auditoría</span>
+          </a>
+          <a href="../09-horario-laboral/HorarioLaboral.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span>Horario laboral</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-8 h-8 rounded-full bg-surface-container text-on-surface-container flex items-center justify-center font-label text-label-md">CN</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate">Carlos Navarro</p>
+            <p class="font-body text-body-sm text-on-surface-muted tabular-nums">ADM-0018</p>
+          </div>
+        </div>
+        <a href="../01-iniciar-sesion/IniciarSesion.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          <span>Cerrar sesión</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 min-w-0 bg-surface p-gutter-xl">
+      <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
+
+        <header class="flex flex-wrap items-end justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Todas las reservas</h1>
+            <p class="font-body text-body-md text-on-surface-muted mt-1">Supervisa y cancela reservas de cualquier empleado, incluidas las que están en curso.</p>
+          </div>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1 w-full sm:w-72">
+            <span class="font-label text-label-sm text-on-surface-muted">Filtrar por empleado</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="filter-emp" type="search" oninput="filterRows()" placeholder="Nombre o ID de empleado" class="w-full rounded border border-outline bg-surface pl-9 pr-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </div>
+          </label>
+        </header>
+
+        <!-- Tabla paginada -->
+        <div class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-secondary border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-muted">Empleado</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-muted">Sala</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-muted">Fecha</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-muted">Horario</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-muted">Estado</th>
+                <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-muted text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="admin-res-body" class="divide-y divide-outline-variant">
+              <tr data-emp="laura mendez emp-1042" class="hover:bg-surface-secondary/50">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Laura Méndez</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">Sala Pino</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">10 dic 2026</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">11:00 – 12:00</td>
+                <td class="px-gutter-md py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                    <span>En curso</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-3.5 text-right">
+                  <button type="button" onclick="openAdminCancel(&#39;Laura Méndez&#39;,&#39;Sala Pino&#39;,&#39;10 dic 2026 · 11:00 – 12:00 (En curso)&#39;)" class="font-label text-label-md text-error hover:underline">Cancelar (Admin)</button>
+                </td>
+              </tr>
+              <tr data-emp="diego vargas emp-1089" class="hover:bg-surface-secondary/50">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Diego Vargas</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">Sala Roble</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">14 dic 2026</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">14:00 – 15:00</td>
+                <td class="px-gutter-md py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span>Confirmada</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-3.5 text-right">
+                  <button type="button" onclick="openAdminCancel(&#39;Diego Vargas&#39;,&#39;Sala Roble&#39;,&#39;14 dic 2026 · 14:00 – 15:00&#39;)" class="font-label text-label-md text-error hover:underline">Cancelar (Admin)</button>
+                </td>
+              </tr>
+              <tr data-emp="sofia ortiz emp-1104" class="hover:bg-surface-secondary/50">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Sofía Ortiz</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">Sala Álamo</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">15 dic 2026</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">09:00 – 11:00</td>
+                <td class="px-gutter-md py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span>Confirmada</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-3.5 text-right">
+                  <button type="button" onclick="openAdminCancel(&#39;Sofía Ortiz&#39;,&#39;Sala Álamo&#39;,&#39;15 dic 2026 · 09:00 – 11:00&#39;)" class="font-label text-label-md text-error hover:underline">Cancelar (Admin)</button>
+                </td>
+              </tr>
+              <tr data-emp="laura mendez emp-1042" class="hover:bg-surface-secondary/50">
+                <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Laura Méndez</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">Sala Cedro</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">04 dic 2026</td>
+                <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface tabular-nums">15:00 – 16:00</td>
+                <td class="px-gutter-md py-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">cancel</span>
+                    <span>Cancelada</span>
+                  </span>
+                </td>
+                <td class="px-gutter-md py-3.5 text-right font-body text-body-sm text-on-surface-muted">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex items-center justify-between px-1">
+          <span class="font-body text-body-sm text-on-surface-muted tabular-nums">Mostrando 1–4 de 28 reservas · Página 1 de 7</span>
+          <div class="flex items-center gap-1">
+            <button type="button" disabled class="px-2.5 py-1 rounded border border-outline-variant font-label text-label-sm text-on-surface-muted opacity-50">Anterior</button>
+            <button type="button" class="px-2.5 py-1 rounded border border-outline bg-surface font-label text-label-sm text-on-surface hover:bg-surface-secondary">Siguiente</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Diálogo de cancelación administrativa -->
+  <dialog id="admin-cancel-dialog" aria-labelledby="acd-title" class="rounded-lg border border-outline-variant bg-surface p-0 shadow-lg max-w-md w-full backdrop:bg-on-surface/40">
+    <div class="px-gutter-lg pt-gutter-lg pb-gutter-md border-b border-outline-variant flex items-start justify-between">
+      <div>
+        <h2 id="acd-title" class="font-title text-title-lg text-on-surface">Cancelación administrativa</h2>
+        <p class="font-body text-body-sm text-on-surface-muted mt-1">Se registrará en auditoría con tu usuario, incluso si la reserva está en curso.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;admin-cancel-dialog&#39;).close()" aria-label="Cerrar" class="text-on-surface-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="px-gutter-lg py-gutter-md flex flex-col gap-3">
+      <div class="p-3 rounded bg-surface-secondary border border-outline-variant text-body-sm">
+        <p id="acd-info" class="font-label text-on-surface">Laura Méndez · Sala Pino</p>
+        <p id="acd-time" class="text-on-surface-muted tabular-nums mt-0.5">10 dic 2026 · 11:00 – 12:00 (En curso)</p>
+      </div>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">Motivo de cancelación (opcional)</span>
+        <textarea rows="2" placeholder="Ej. Mantenimiento de equipo audiovisual en la sala" class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+      </label>
+    </div>
+    <div class="px-gutter-lg py-gutter-md bg-surface-secondary border-t border-outline-variant flex justify-end gap-2">
+      <button type="button" onclick="document.getElementById(&#39;admin-cancel-dialog&#39;).close()" class="px-gutter-md py-2 rounded bg-surface border border-outline font-label text-label-lg text-on-surface hover:bg-surface-container">Volver</button>
+      <button type="button" onclick="document.getElementById(&#39;admin-cancel-dialog&#39;).close()" class="px-gutter-md py-2 rounded bg-error text-on-error font-label text-label-lg hover:opacity-90">Confirmar cancelación</button>
+    </div>
+  </dialog>
+
+  <script>
+    function filterRows() {
+      const q = document.getElementById('filter-emp').value.toLowerCase();
+      document.querySelectorAll('#admin-res-body tr').forEach(tr => {
+        tr.classList.toggle('hidden', !tr.dataset.emp.includes(q));
+      });
+    }
+
+    function openAdminCancel(emp, room, time) {
+      document.getElementById('acd-info').textContent = emp + ' · ' + room;
+      document.getElementById('acd-time').textContent = time;
+      document.getElementById('admin-cancel-dialog').showModal();
+    }
+  </script>
+
+
+</body></html>

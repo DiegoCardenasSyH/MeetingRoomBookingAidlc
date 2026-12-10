@@ -208,3 +208,12 @@ Please fill in your answers by replacing `[Answer]:` with your response. Use the
 ```
 
 For multiple choice questions, you can write the letter(s) or the full text. For open questions, provide your decision.
+
+---
+
+## Consolidated Summary Confirmation
+
+- Looks correct
+- Request changes
+
+[Answer]: Looks correct

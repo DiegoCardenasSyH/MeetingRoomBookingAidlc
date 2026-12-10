@@ -41,9 +41,9 @@ type AuthError = 'INVALID_TOKEN' | 'EXPIRED_TOKEN' | 'REVOKED_TOKEN' | 'MALFORME
 
 **Contract Rules**:
 - Called on every protected endpoint in BookingUnit
-- No explicit timeout — relies on framework defaults
-- No retries — fail fast, caller handles
+- **Timeout**: 5 seconds (caller should enforce via context deadline); no retry — fail fast, caller handles
 - Errors returned as RFC 7807 Problem Details (see Contract 7)
+- **Framework defaults**: When using standard HTTP client (e.g., fetch, axios), configure 5s timeout; no automatic retries
 
 ---
 
@@ -80,6 +80,7 @@ interface Booking {
 - `getRooms()` returns only active rooms
 - `getBookings()` returns confirmed bookings overlapping the time range
 - Used by BookingUnit for availability enrichment and overlap check
+- **Error behavior**: `getBookings(roomId, start, end)` returns empty array if roomId not found; `getRooms()` never fails (returns empty array if no rooms)
 - Errors as RFC 7807 Problem Details
 
 ---
@@ -91,9 +92,18 @@ interface Booking {
 ```typescript
 // SchedulingKernelV1.ts
 interface SchedulingKernelV1 {
-  checkOverlap(roomId: string, start: Date, end: Date): Promise<Conflict | null>;
-  computeAvailability(roomIds: string[], start: Date, end: Date): Promise<RoomAvailability[]>;
-  validateBusinessHours(start: Date, end: Date): ValidationResult;
+  checkOverlap(roomId: string, start: Date, end: Date, existingBookings: Booking[]): Conflict | null;
+  computeAvailability(roomIds: string[], start: Date, end: Date, existingBookings: Booking[]): RoomAvailability[];
+  validateBusinessHours(start: Date, end: Date, config: BusinessHoursConfig): ValidationResult;
+}
+
+interface Booking {
+  bookingId: string;
+  roomId: string;
+  userId: string;
+  startTime: Date;
+  endTime: Date;
+  status: 'confirmed' | 'cancelled';
 }
 
 interface Conflict {
@@ -109,15 +119,22 @@ interface RoomAvailability {
   conflictingBooking?: Conflict;
 }
 
+interface BusinessHoursConfig {
+  days: string[];  // e.g., ['monday', 'tuesday', 'wednesday', 'thursday', 'friday']
+  startTime: string;  // HH:MM format
+  endTime: string;    // HH:MM format
+  timezone: string;   // IANA timezone
+}
+
 type ValidationResult = { valid: true } | { valid: false; reason: 'OUTSIDE_HOURS' | 'INVALID_RANGE' };
 ```
 
 **Contract Rules**:
-- **Pure functions** — no side effects, no DB calls in the interface
-- Implementation **abstracts DB-specific features** (PostgreSQL exclusion constraint used internally for `checkOverlap`, not exposed in contract)
+- **Pure functions** — no side effects, no DB calls, no external dependencies
+- All data passed as parameters (`existingBookings`, `config`)
+- Implementation **abstracts DB-specific features** (PostgreSQL exclusion constraint used internally by BookingUnit, not in SchedulingKernel)
 - `checkOverlap` called by BookingUnit before insert; DB constraint is second line of defense
-- `validateBusinessHours` reads config from ConfigComponent (separate call)
-- No retries, no timeouts (in-process, synchronous)
+- No retries, no timeouts (in-process, synchronous, pure)
 - Versioned independently — consumers pin `SchedulingKernelV1`, `V2`, etc.
 
 ---
@@ -141,6 +158,7 @@ type AuditEvent =
 - Called **within same DB transaction** as booking create/cancel (strong consistency)
 - `eventType` field added for programmatic discrimination (resolved from follow-up)
 - Minimal envelope — no timestamp/metadata in contract (persistence layer adds audit_id, timestamp)
+- **idempotencyKey**: Included in `BookingCreated` event for correlation; persisted in AuditLog for traceability (added to AuditLog entity in Components.md)
 - Errors as RFC 7807 Problem Details; failure rolls back booking transaction
 
 ---
@@ -157,6 +175,7 @@ type AuditEvent =
 **Contract Rules**:
 - Only invoked for admin operations
 - Returns 403 if role !== 'admin'
+- **Timeout/retry**: Same as Contract 1 (5s timeout, no retries)
 
 ---
 
@@ -172,6 +191,7 @@ type AuditEvent =
 **Contract Rules**:
 - Only invoked for admin operations
 - Returns 403 if role !== 'admin'
+- **Timeout/retry**: Same as Contract 1 (5s timeout, no retries)
 
 ---
 
@@ -181,7 +201,7 @@ type AuditEvent =
 
 **Authentication**: Bearer JWT (`Authorization: Bearer <token>`)
 
-**Rate Limit Headers** (on booking endpoints):
+**Rate Limit Headers** (on all booking endpoints — POST, GET, DELETE):
 - `X-RateLimit-Limit: 10`
 - `X-RateLimit-Remaining: <remaining>`
 - `X-RateLimit-Reset: <unix-timestamp>`
@@ -208,6 +228,10 @@ properties:
     format: uri
     example: "/v1/bookings"
 ```
+
+**Scope Notes** (aligned with Requirements FR2.4):
+- Room CRUD (POST/PUT/DELETE /rooms) is **deferred to future versions** — only GET /rooms and GET /rooms/{id} are included in v1
+- Admin room management will be added in a subsequent release
 
 ---
 
@@ -659,28 +683,6 @@ paths:
                   $ref: '#/components/schemas/Room'
         '401':
           $ref: '#/components/responses/Unauthorized'
-    post:
-      summary: Create room (admin)
-      operationId: createRoom
-      security:
-        - bearerAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/RoomCreateRequest'
-      responses:
-        '201':
-          description: Room created
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Room'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
 
   /rooms/{roomId}:
     get:
@@ -705,58 +707,6 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '404':
           description: Room not found
-    put:
-      summary: Update room (admin)
-      operationId: updateRoom
-      security:
-        - bearerAuth: []
-      parameters:
-        - name: roomId
-          in: path
-          required: true
-          schema:
-            type: string
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/RoomUpdateRequest'
-      responses:
-        '200':
-          description: Room updated
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Room'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '404':
-          description: Room not found
-    delete:
-      summary: Deactivate room (admin)
-      operationId: deactivateRoom
-      security:
-        - bearerAuth: []
-      parameters:
-        - name: roomId
-          in: path
-          required: true
-          schema:
-            type: string
-      responses:
-        '204':
-          description: Room deactivated
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-        '404':
-          description: Room not found
-        '409':
-          description: Room has active/future bookings
 
   /rooms/availability:
     get:
@@ -828,6 +778,16 @@ paths:
           $ref: '#/components/responses/Conflict'
         '429':
           $ref: '#/components/responses/TooManyRequests'
+          headers:
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            X-RateLimit-Reset:
+              schema:
+                type: integer
     get:
       summary: List bookings (my bookings or all for admin)
       operationId: listBookings
@@ -853,6 +813,18 @@ paths:
                 $ref: '#/components/schemas/BookingListResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+          headers:
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            X-RateLimit-Reset:
+              schema:
+                type: integer
 
   /bookings/{bookingId}:
     get:
@@ -879,6 +851,18 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           description: Booking not found
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+          headers:
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            X-RateLimit-Reset:
+              schema:
+                type: integer
     delete:
       summary: Cancel booking
       operationId: cancelBooking
@@ -901,6 +885,18 @@ paths:
           description: Booking not found
         '409':
           description: Cannot cancel (meeting already started)
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+          headers:
+            X-RateLimit-Limit:
+              schema:
+                type: integer
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+            X-RateLimit-Reset:
+              schema:
+                type: integer
 
   /config/business-hours:
     get:
@@ -955,6 +951,91 @@ paths:
                 $ref: '#/components/schemas/HolidayListResponse'
         '401':
           $ref: '#/components/responses/Unauthorized'
+    post:
+      summary: Add holiday (admin)
+      operationId: createHoliday
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [date, name]
+              properties:
+                date:
+                  type: string
+                  format: date
+                name:
+                  type: string
+      responses:
+        '201':
+          description: Holiday added
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidayListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    put:
+      summary: Update holiday (admin)
+      operationId: updateHoliday
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+      responses:
+        '200':
+          description: Holiday updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HolidayListResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Holiday not found
+    delete:
+      summary: Delete holiday (admin)
+      operationId: deleteHoliday
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+      responses:
+        '204':
+          description: Holiday deleted
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          description: Holiday not found
 
   /config/rate-limit:
     get:
@@ -971,6 +1052,28 @@ paths:
                 $ref: '#/components/schemas/RateLimitConfig'
         '401':
           $ref: '#/components/responses/Unauthorized'
+    put:
+      summary: Update rate limit configuration (admin)
+      operationId: updateRateLimit
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RateLimitConfig'
+      responses:
+        '200':
+          description: Rate limit config updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RateLimitConfig'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
 
   /audit:
     get:
@@ -1053,6 +1156,23 @@ security:
 | 3 | Semantic versioning in monolith | Interface versions in code (`AuthServiceV1`, `AuthServiceV2`); single deployable |
 | 4 | Rate limiting in OpenAPI | Response headers only (`X-RateLimit-*`); no spec extension |
 | 5 | Holiday calendar operations | ConfigComponent owns it (admin CRUD, domain reads); same as business hours |
+| 6 | SchedulingUnit runtime dependency on ConfigComponent | Made `validateBusinessHours` pure by passing `BusinessHoursConfig` parameter; removed U3→U4 runtime dependency |
+| 7 | SchedulingKernel pure function interface | Added `existingBookings: Booking[]` parameter to `checkOverlap` and `computeAvailability`; all data passed explicitly |
+| 8 | Room CRUD endpoints scope | Removed POST/PUT/DELETE /rooms from v1 public API per FR2.4; only GET /rooms and GET /rooms/{id} included |
+| 9 | Rate limiting on all booking endpoints | Added `X-RateLimit-*` headers and 429 responses to GET /bookings, GET /bookings/{id}, DELETE /bookings/{id} |
+
+---
+
+## Traceability
+
+This contract summary derives from the following upstream artifacts:
+
+- **unit-of-work** (`aidlc/spaces/default/intents/261210-meeting-room-booking/inception/units-generation/unit-of-work.md`) — Unit definitions, responsibilities, and deployment model
+- **unit-of-work-dependency** (`aidlc/spaces/default/intents/261210-meeting-room-booking/inception/units-generation/unit-of-work-dependency.md`) — Dependency DAG and integration points
+- **components** (`aidlc/spaces/default/intents/261210-meeting-room-booking/inception/domain-design/components.md`) — Component catalogue with entities and interactions
+- **requirements** (`aidlc/spaces/default/intents/261210-meeting-room-booking/inception/requirements-analysis/requirements.md`) — Functional and non-functional requirements
+
+Each contract in the Contracts Table maps to integration points defined in the unit-of-work-dependency DAG and component interactions.
 
 ---
 
@@ -1060,7 +1180,16 @@ security:
 
 :handshake: **Contract Design complete**
 
-**Summary**: 7 contracts defined (6 inter-unit + 1 public API), all with formal specs. Inter-unit contracts use in-process sync calls with interface versioning in code. Public API uses OpenAPI 3.1 with URL versioning, Bearer JWT auth, RFC 7807 errors, and standard rate limit headers.
+**Summary**: 7 contracts defined (6 inter-unit + 1 public API), all with formal specs. Inter-unit contracts use in-process sync calls with interface versioning in code. Public API uses OpenAPI 3.1 with URL versioning, Bearer JWT auth, RFC 7807 errors, and standard rate limit headers on all booking endpoints.
+
+**Key fixes applied from review**:
+- SchedulingUnit made truly pure: `validateBusinessHours` takes `BusinessHoursConfig` parameter; `checkOverlap`/`computeAvailability` take `existingBookings` parameter
+- Room CRUD (POST/PUT/DELETE /rooms) removed from v1 public API per FR2.4
+- Rate limiting headers and 429 responses added to all booking endpoints (POST, GET list, GET detail, DELETE)
+- Admin CRUD endpoints added for holiday calendar and rate limit config
+- AuditEvent `idempotencyKey` clarified as persisted in AuditLog
+- AuthService timeout/retry behavior documented (5s timeout, no retries)
+- RoomService error behavior specified for unknown roomId
 
 **Review path**: `aidlc/spaces/default/intents/261210-meeting-room-booking/inception/contract-design/`
 

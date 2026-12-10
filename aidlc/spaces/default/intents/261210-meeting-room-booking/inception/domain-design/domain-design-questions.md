@@ -1,6 +1,6 @@
 # Domain Design Questions — Meeting Room Booking System
 
-> **Instructions**: Answer by editing the `[Answer]:` tags or discuss with the conductor.
+> **Instructions**: Answer by editing the answer tags or discuss with the conductor.
 > **Source**: Requirements (FR/NFR), User Stories (21 stories across 6 epics), Refined Mockups
 > **Scope**: Logical building blocks (components) — code you write, not infrastructure
 
@@ -26,7 +26,7 @@ D. Five components: "AuthComponent", "RoomComponent", "AvailabilityComponent", "
 E. Custom — describe your decomposition
 ```
 
-[Answer]: C. Four components: "AuthComponent" (User, Role, Token), "RoomComponent" (Room), "BookingComponent" (Booking, Availability), "AuditComponent" (AuditLog, Config) — high cohesion, clear boundaries
+Answer: C. Four components: "AuthComponent" (User, Role, Token), "RoomComponent" (Room), "BookingComponent" (Booking, Availability), "AuditComponent" (AuditLog, Config) — high cohesion, clear boundaries
 
 **Question B**: If you chose B, C, or D — where does the **overlap prevention logic** live? The DB exclusion constraint (FR3.5, P1) must be enforced somewhere.
 
@@ -38,7 +38,7 @@ D. Database-level only (exclusion constraint) — components just call DB, no do
 E. Custom — describe
 ```
 
-[Answer]: C. In a shared "SchedulingKernel" component — both Booking and Availability depend on it
+Answer: C. In a shared "SchedulingKernel" component — both Booking and Availability depend on it
 
 ---
 
@@ -55,7 +55,7 @@ C. Shared kernel — both Auth and Booking need user reference
 D. Custom — describe
 ```
 
-[Answer]: A. AuthComponent — authentication, identity, roles
+Answer: A. AuthComponent — authentication, identity, roles
 
 **Question B**: Who owns the **Room** entity (ID, name, capacity, location, status)?
 
@@ -66,7 +66,7 @@ C. AvailabilityComponent — availability queries need room details
 D. Custom — describe
 ```
 
-[Answer]: A. RoomComponent — dedicated room catalog management
+Answer: A. RoomComponent — dedicated room catalog management
 
 **Question C**: Who owns the **Booking** entity (ID, room_id, user_id, start, end, status, idempotency_key)?
 
@@ -77,7 +77,7 @@ C. Split: BookingComponent owns create/cancel, AvailabilityComponent owns "is th
 D. Custom — describe
 ```
 
-[Answer]: A. BookingComponent — core booking lifecycle (create, view, cancel)
+Answer: A. BookingComponent — core booking lifecycle (create, view, cancel)
 
 **Question D**: Who owns the **AuditLog** entity (ID, user_id, action, room_id, time_range, timestamp)?
 
@@ -88,7 +88,7 @@ C. Each component logs its own events (distributed) — no central owner
 D. Custom — describe
 ```
 
-[Answer]: A. AuditComponent — dedicated audit trail, separate concern
+Answer: A. AuditComponent — dedicated audit trail, separate concern
 
 ---
 
@@ -106,7 +106,7 @@ D. DB constraint only: BookingComponent tries INSERT, DB exclusion constraint re
 E. Custom — describe
 ```
 
-[Answer]: B. Sync call: BookingComponent → RoomComponent.getBookings(roomId, start, end) — does own check
+Answer: B. Sync call: BookingComponent → RoomComponent.getBookings(roomId, start, end) — does own check
 
 **Question B**: When **AvailabilityComponent** returns room availability, it needs **room details** (capacity, location). How?
 
@@ -117,7 +117,7 @@ C. AvailabilityComponent joins Room table directly (shared DB) — no component 
 D. Custom — describe
 ```
 
-[Answer]: A. Sync call: AvailabilityComponent → RoomComponent.getRooms()
+Answer: A. Sync call: AvailabilityComponent → RoomComponent.getRooms()
 
 **Question C**: **Audit logging** — when any component creates/cancels a booking, how is AuditLog populated?
 
@@ -129,7 +129,7 @@ D. Each component writes to AuditLog table directly (shared DB) — no component
 E. Custom — describe
 ```
 
-[Answer]: A. Sync call: Component → AuditComponent.logEvent(...)
+Answer: A. Sync call: Component → AuditComponent.logEvent(...)
 
 ---
 
@@ -147,7 +147,7 @@ D. Each component reads from shared DB/config table directly — no component ca
 E. Custom — describe
 ```
 
-[Answer]: A. ConfigComponent — owns config, all components read via sync call or cache
+Answer: A. ConfigComponent — owns config, all components read via sync call or cache
 
 **Question B**: **Rate limiting** (NFR2.3, US6.2) — where is it enforced?
 
@@ -159,7 +159,7 @@ D. Dedicated RateLimitComponent — all components call it
 E. Custom — describe
 ```
 
-[Answer]: A. API Gateway / Middleware (infrastructure) — not a domain component
+Answer: A. API Gateway / Middleware (infrastructure) — not a domain component
 
 **Question C**: **Idempotency keys** (FR3.8, P3) — where is the check performed?
 
@@ -170,7 +170,7 @@ C. Shared IdempotencyComponent — BookingComponent calls it
 D. Custom — describe
 ```
 
-[Answer]: A. BookingComponent — owns booking creation, checks idempotency key
+Answer: A. BookingComponent — owns booking creation, checks idempotency key
 
 ---
 
@@ -187,7 +187,7 @@ C. Saga pattern — Booking creates, then AuditLog compensates if fails
 D. Custom — describe
 ```
 
-[Answer]: A. Single DB transaction — Booking INSERT + AuditLog INSERT in same transaction (strong consistency)
+Answer: A. Single DB transaction — Booking INSERT + AuditLog INSERT in same transaction (strong consistency)
 
 **Question B**: Idempotency key check + booking insert — how to prevent race conditions?
 
@@ -198,7 +198,7 @@ C. Optimistic locking: version on idempotency key
 D. Custom — describe
 ```
 
-[Answer]: A. DB unique constraint on idempotency_key — INSERT fails if duplicate (simplest)
+Answer: A. DB unique constraint on idempotency_key — INSERT fails if duplicate (simplest)
 
 ---
 
@@ -215,7 +215,7 @@ C. Shared DB for now, document boundaries — migrate to separate DBs in future 
 D. Custom — describe
 ```
 
-[Answer]: A. Single shared database — simpler for workshop, components own tables, foreign keys across components
+Answer: A. Single shared database — simpler for workshop, components own tables, foreign keys across components
 
 **Question B**: **Authentication** (JWT validation, role extraction) — where does it happen?
 
@@ -226,7 +226,7 @@ C. Each component validates JWT locally (shared secret/key) — no cross-compone
 D. Custom — describe
 ```
 
-[Answer]: B. AuthComponent — each component calls AuthComponent.validateToken(token)
+Answer: B. AuthComponent — each component calls AuthComponent.validateToken(token)
 
 ---
 
@@ -237,4 +237,4 @@ D. Custom — describe
 - Looks correct
 - Request changes
 
-[Answer]: A. Looks correct
+[Answer]: Looks correct

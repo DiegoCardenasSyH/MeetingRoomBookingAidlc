@@ -1,106 +1,129 @@
-# Risk & Sequencing Rationale — Meeting Room Booking System
+# Risk and Sequencing Rationale — Meeting Room Booking System
 
 > **Stage**: Delivery Planning (Inception)
-> **Scope**: Why this Bolt order? Economic reasoning behind the sequence.
+> **Scope**: Workshop (22 stages, splits into Units)
+> **Sequencing Heuristic**: Walking skeleton first → one Unit per Bolt (serial)
 
 ---
 
-## Sequencing Heuristic
+## Sequencing Strategy: Walking Skeleton First
 
-**Chosen**: Walking skeleton first (explicit in Q1A), then risk-first for remaining Bolts.
+**Chosen heuristic**: **Walking skeleton first** (Cockburn, *Crystal Clear*)
 
-**Alternatives Considered**:
-| Heuristic | Why Not Chosen |
-|-----------|----------------|
-| Pure WSJF (risk-first from start) | Delays end-to-end user value; walking skeleton proves integration early |
-| Value-first | Overlaps with walking skeleton; U4 is highest value anyway |
-| Foundation-first (topological: U1→U2→U3→U5→U4) | Defers user-facing value to Bolt 5; high integration risk late |
-| Hybrid (walking skeleton + WSJF) | **Chosen implicitly** — walking skeleton first, then risk-ordered |
+The first Bolt delivers the smallest working end-to-end slice through the relevant integration points. This validates the architecture before adding features.
 
----
+### Why Walking Skeleton First?
 
-## Risk-First Ordering for Post-Skeleton Bolts
+1. **Validates the core user journey immediately** — The booking flow (check availability → book → cancel) is the product's entire value proposition. If this doesn't work, nothing else matters.
 
-After Bolt 1 (walking skeleton), remaining Bolts ordered by **risk reduction per unit of work**:
+2. **Exercises the highest-risk integration points first**:
+   - U4 BookingUnit ↔ U3 SchedulingKernel (overlap prevention)
+   - U4 BookingUnit ↔ U5 AuditUnit (same-transaction audit)
+   - U4 BookingUnit ↔ U1 AuthUnit (token validation on every request)
+   - DB exclusion constraint + application-level check (dual enforcement)
 
-| Bolt | Unit | Primary Risk Addressed | Risk Reduction Value | Effort (Relative) | Rationale |
-|------|------|------------------------|---------------------|-------------------|-----------|
-| 2 | U1 AuthUnit | AuthZ/AuthN model correctness; token security | **High** — All protected endpoints depend on this | M | Security foundation. If auth is wrong, everything downstream is compromised. Early fix prevents cascade. |
-| 3 | U3 SchedulingUnit | Overlap prevention correctness (core domain invariant) | **Highest** — Business-critical: double bookings = data corruption | S | Pure logic, TDD from scratch. 100% test coverage achievable. Zero runtime deps = fast feedback. |
-| 4 | U2 RoomUnit | Mock-to-real integration (U4 depends on U2) | **Medium-High** — Walking skeleton used mocks; real integration must work | S | Simple CRUD + queries. Depends on U1 (done in Bolt 2). Replaces Bolt 1 mocks. |
-| 5 | U5 AuditUnit | Audit immutability + transactional consistency | **Medium** — Compliance; failure = audit gaps but not functional break | M | Append-only, same-TX as booking. Depends on U1 (done). Integrates with U4 (Bolt 1). |
+3. **De-risks the mock-to-real transition** — Bolt 1 uses mocked U2 RoomUnit. Bolts 2-3 replace mocks with real implementations. This separation isolates integration risk.
 
----
+4. **Early feedback on NFRs** — Bolt 1 tests overlap prevention (NFR3.2), idempotency (FR3.8), and audit consistency (NFR2.4) under real transaction semantics.
 
-## Risk Matrix (Top Risks from Q5)
+### Post-Skeleton Ordering: Risk-First (Implicit)
 
-| Risk | Bolt(s) Tackling | Mitigation in Plan |
-|------|------------------|-------------------|
-| **Overlap prevention correctness** (SchedulingUnit + DB exclusion constraint) | Bolt 3 (U3) + Bolt 1 (U4) | U3 pure functions with 100% TDD coverage; DB exclusion constraint as 2nd line of defense in Bolt 1 |
-| **Idempotency + transaction integrity** (Booking create + audit same TX) | Bolt 1 (U4) + Bolt 5 (U5) | Idempotency key unique constraint in Bolt 1; audit in same TX verified in Bolt 5 integration test |
-| **Walking skeleton integration** (mock-to-real U2 transition) | Bolt 1 (mocks) → Bolt 4 (real) | Bolt 1 proves flow with mocks; Bolt 4 replaces mocks with real U2 calls; integration test in Bolt 4 |
+After Bolt 1, the remaining Bolts follow **risk-first** ordering (Boehm, Spiral Model) — tackling highest-uncertainty work early:
+
+| Order | Bolt | Unit | Risk Addressed |
+|-------|------|------|----------------|
+| 2 | Bolt 2 | U1 AuthUnit | Auth correctness — foundation for all protected endpoints; token refresh, role extraction |
+| 3 | Bolt 3 | U2 RoomUnit | Room catalog integration — replaces mocks; soft-delete conflict logic |
+| 4 | Bolt 4 | U3 SchedulingUnit | Pure logic correctness — 100% TDD coverage; consumed by U4 at build time |
+| 5 | Bolt 5 | U5 AuditUnit | Audit consistency — transactional coupling with U4; compliance |
 
 ---
 
-## Confidence Hypotheses per Bolt
+## Comparison with Alternative Heuristics
 
-| Bolt | Confidence Hypothesis | How Verified |
-|------|----------------------|--------------|
-| **1 (U4)** | Core booking flow works end-to-end with real Auth, Scheduling, Audit — even with mocked Rooms | Verification command runs all tests; manual demo: availability → book → cancel |
-| **2 (U1)** | Auth tokens issue/validate correctly; roles enforce 403/401; refresh rotates | Unit tests + integration test against protected endpoints from Bolt 1 |
-| **3 (U3)** | Scheduling logic mathematically correct: no overlaps, business hours enforced, adjacent allowed | 100% unit test coverage (TDD); property-based tests for overlap edge cases |
-| **4 (U2)** | Room catalog complete; admin CRUD + employee queries; mocks replaced seamlessly | Integration test: U4 availability/booking calls real U2; seed script verified |
-| **5 (U5)** | Audit trail immutable and consistent; every booking action logged in same TX | Integration test: booking create/cancel → audit entry visible in `GET /audit` |
+| Heuristic | Order | Pros | Cons | Why Rejected |
+|-----------|-------|------|------|--------------|
+| **Walking skeleton first** (chosen) | U4 → U1 → U2 → U3 → U5 | Validates core journey first; de-risks integration; early NFR feedback | Mocks in Bolt 1 | **Selected** — best for workshop scope |
+| **Risk-first (WSJF)** | U3 → U1 → U4 → U5 → U2 | Highest technical risk first (scheduling, auth) | Delays user value; U4 needs U1/U3/U5 | Rejected — user value delayed too long |
+| **Value-first** | U4 → U2 → U1 → U5 → U3 | Highest user value first | U4 needs auth + scheduling + audit | Rejected — dependencies not respected |
+| **Foundation-first (topological)** | U1 → U3 → U2 → U5 → U4 | Safest dependency order | Core journey last; no early integration test | Rejected — classic waterfall trap |
+| **Hybrid** | U4 (skeleton) → WSJF for rest | Best of both | More complex to explain | Rejected — explicit risk-first post-skeleton is simpler |
 
 ---
 
-## Economic Reasoning (WSJF-style, post-skeleton)
+## Bolt Granularity: One Unit per Bolt (After Skeleton)
 
-Even though formal WSJF not chosen (Q1A), the implicit scoring for Bolts 2-5:
+**Chosen**: Walking skeleton as Bolt 1 (U4 with mocks), then one Unit per Bolt
 
-| Bolt | User-Business Value | Time Criticality | Risk Reduction | Job Size | Implicit Score |
-|------|---------------------|------------------|----------------|----------|----------------|
-| 2 (U1) | 80 (all features need auth) | 90 (blocks Bolts 3-5) | 90 (security) | 50 (M) | **5.2** |
-| 3 (U3) | 70 (core domain) | 60 (internal) | 100 (correctness) | 30 (S) | **7.7** |
-| 4 (U2) | 60 (room mgmt) | 70 (unblocks U4 real) | 70 (integration) | 30 (S) | **6.7** |
-| 5 (U5) | 50 (compliance) | 40 (late) | 60 (audit gaps) | 50 (M) | **3.0** |
+### Rationale
 
-**Order**: U3 (7.7) > U2 (6.7) > U1 (5.2) > U5 (3.0) — **but U1 must go first** because U2, U3, U5 all depend on it. So practical order: U1 → U3 → U2 → U5.
+1. **Finest checkpoint granularity** — Each Unit gets its own verified completion checkpoint (unit-major iteration). Maximum feedback frequency.
 
-This matches the plan: **Bolt 2 = U1, Bolt 3 = U3, Bolt 4 = U2, Bolt 5 = U5**.
+2. **Clear ownership and Definition of Done** — Each Bolt has a single primary Unit with unambiguous DoD.
+
+3. **Matches workshop scope** — 5 Units = 5 Bolts = manageable checkpoint count for a facilitated session.
+
+4. **Enables learning per Unit** — Each Bolt's retrospective feeds into the next (unit-major with checkpoints).
+
+### Alternative Considered: Bundle Related Units
+
+| Bundle | Units | Pros | Cons |
+|--------|-------|------|------|
+| Foundation | U1 + U3 | Auth + scheduling together | U3 is library (build-time); different iteration cadence |
+| Core | U4 + U5 | Booking + audit in same TX | Audit is separate concern (compliance); different team in enterprise |
+| Rooms | U2 alone | Already single Unit | N/A |
+
+**Decision**: One Unit per Bolt after skeleton. Simpler, more checkpoints, clearer traceability.
+
+---
+
+## Risk Register
+
+| # | Risk | Likelihood | Impact | Mitigation | Bolt(s) Addressing |
+|---|------|------------|--------|------------|-------------------|
+| **R1** | **Overlap prevention correctness** — SchedulingKernel logic diverges from DB exclusion constraint; double-bookings slip through | High | Critical | 1. TDD for SchedulingKernel (100% coverage)<br>2. Dual enforcement: app check + DB constraint<br>3. Integration test: concurrent booking attempts | Bolt 1 (U3+U4), Bolt 4 (U3 library) |
+| **R2** | **Idempotency + transaction integrity** — Booking create + audit not atomic; duplicate bookings or missing audit entries | Medium | Critical | 1. Same DB transaction for booking insert + audit log<br>2. DB unique constraint on idempotency_key<br>3. Integration test: same key twice → same booking | Bolt 1 (U4+U5), Bolt 5 (U5) |
+| **R3** | **Walking skeleton integration** — Mock-to-real transition for U2 RoomUnit breaks availability/booking flow | Medium | High | 1. Mock interface matches real RoomComponent contract<br>2. Bolt 3 integration tests verify U4→U2 calls<br>3. Contract tests against OpenAPI spec | Bolt 1 (mocks), Bolt 3 (real U2) |
+| **R4** | **Authentication + authorization model** — JWT validation bypassed, role escalation, token replay | Low | Critical | 1. Middleware on every protected endpoint<br>2. Short access token expiry + refresh rotation<br>3. Rate limiting on auth endpoints<br>4. Security headers (CSP, HSTS, etc.) | Bolt 2 (U1) |
+| **R5** | **Availability query performance** — p95 < 200ms for 100 rooms not met | Low | Medium | 1. Indexed queries (room_id, tsrange)<br>2. Availability computed via SchedulingKernel (in-memory)<br>3. Load test deferred to Operation phase | Bolt 1 (U4), Bolt 4 (U3) |
+| **R6** | **Audit immutability + compliance** — Audit log tampered, entries missing, pagination broken | Low | High | 1. Append-only repository (no update/delete)<br>2. Same TX as booking → strong consistency<br>3. Admin-only access with filters<br>4. Correlation via idempotencyKey + booking_id | Bolt 1 (U5), Bolt 5 (U5) |
+| **R7** | **External dependency: DB provisioning** — PostgreSQL not ready for staging/prod | Medium | High | 1. Local/testcontainer DB for development<br>2. Mock DB for early unit tests<br>3. Infrastructure as Code for repeatable provisioning | All Bolts (external-dependency-map.md) |
+| **R8** | **Tech stack undecided** — Contract Design hasn't chosen language/framework | High | Medium | 1. Deferred to Contract Design (completed)<br>2. Architecture is language-agnostic (components, contracts)<br>3. SchedulingUnit pure functions portable | N/A (pre-Construction) |
 
 ---
 
 ## Deviation from Topological Order
 
-**Topological order**: U1 → U2 → U3 → U5 → U4 (or U1 → U3 → U2 → U5 → U4)
+The topological order from the DAG would be: **U1 → U3 → U2 → U5 → U4**
 
-**Our order**: U4 (walking skeleton, mocked) → U1 → U3 → U2 → U5
+Our chosen order: **U4 (with mocks) → U1 → U2 → U3 → U5**
 
-**Justification for deviation**:
-1. **Walking skeleton (U4) first** — Proves end-to-end integration early. The mock-for-U2 decision is explicit and bounded (Bolt 1 only).
-2. **U1 before U2/U5** — Topological requirement (both depend on U1). Satisfied.
-3. **U3 before U2** — U3 has no deps, U2 depends on U1. U3 is smaller (S vs S) but higher risk reduction (overlap logic). Doing U3 early validates the core algorithm before U2's integration.
-4. **U5 last** — Lowest risk reduction score, depends only on U1 (done in Bolt 2). Compliance can wait until functional core is solid.
+### Justified Deviations
 
-**No DAG violations**: All dependencies respected at build time. Bolt 1's mock is a deliberate, documented exception resolved in Bolt 4.
+| Deviation | Topological Position | Our Position | Justification |
+|-----------|---------------------|--------------|---------------|
+| **U4 (BookingUnit) first** | Last (depends on U1, U2, U3, U5) | **Bolt 1** (with mocks) | Walking skeleton validates core journey + highest-risk integrations first. Mocks break runtime deps on U2. Build-time dep on U3 satisfied by library link. U1/U5 needed but minimal (token validation, audit logging) — can be stubbed for skeleton. |
+| **U3 (SchedulingUnit) later** | Early (no runtime deps) | Bolt 4 | U3 is a library consumed at build time by U4. Bolt 1 links U3 at compile time. Bolt 4 validates U3 independently with 100% TDD coverage. No runtime ordering constraint. |
+| **U5 (AuditUnit) last** | Before U4 (U4 depends on U5) | Bolt 5 | Bolt 1 uses U5 for audit logging (same TX). Bolt 5 validates U5 independently with full admin query API. U5's only runtime dep is U1 (admin auth). |
 
----
-
-## Walking Skeleton vs. Regular Bolt
-
-| Aspect | Walking Skeleton (Bolt 1) | Regular Bolts (2-5) |
-|--------|---------------------------|---------------------|
-| **Approval** | Human skeleton checkpoint required | Standard Construction checkpoint |
-| **Verification** | Real end-to-end demo (availability → book → cancel) | Unit + integration tests + DoD |
-| **Mocks Allowed** | Yes — U2 RoomUnit mocked | No — real integrations only |
-| **Scope** | Single Unit (U4) + its real deps (U1, U3, U5) | One Unit each, full implementation |
-| **Value** | Proves architecture hangs together | Delivers complete, production-ready Units |
+**PRACTICES_OVERRIDE**: The team practices affirm walking skeleton first for this scope. The bolt-plan marker on U4 as walking skeleton aligns with practices. No override needed.
 
 ---
 
-## Completion
+## Confidence Hypotheses Summary
 
-:calendar: **Risk & Sequencing Rationale complete**
+| Bolt | Hypothesis | How Validated |
+|------|------------|---------------|
+| 1 | Core booking flow works end-to-end with mocked rooms; overlap prevention + audit + idempotency hold | Manual demo: availability → book (409 on conflict) → cancel → slot free |
+| 2 | Auth foundation solid: tokens issue/validate, roles extracted, admin protected | Login → access protected → refresh → admin 403 for employee |
+| 3 | Room catalog manageable by admins, queryable by employees; soft-delete protects bookings | Admin CRUD → employee query → soft-delete blocked by booking → delete after cancel |
+| 4 | Pure scheduling logic 100% correct: business hours, overlap, availability, adjacent bookings | 100% unit test coverage (TDD); all edge cases tested |
+| 5 | Audit trail immutable, transactionally consistent, admin-queryable | Booking create/cancel → audit entries in same TX; filters work; employee 403 |
 
-**Key message**: Walking skeleton first de-risks integration; then risk-first ordering (Auth → Scheduling → Rooms → Audit) tackles correctness-critical domain logic before admin features. Topological constraints respected except for bounded mock in Bolt 1.
+---
+
+## Traceability
+
+- **Upstream**: unit-of-work.md, unit-of-work-dependency.md, unit-of-work-story-map.md, contract-summary.md, team-practices.md
+- **Downstream**: bolt-plan.md, team-allocation.md, external-dependency-map.md
+- **Heuristic References**: Cockburn (Walking Skeleton), Reinertsen (WSJF/CD3), Boehm (Spiral Model / Risk-First)

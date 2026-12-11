@@ -1,8 +1,9 @@
 # Bolt Plan — Meeting Room Booking System
 
 > **Stage**: Delivery Planning (Inception)
-> **Scope**: Ordered sequence of Construction Bolts for the workshop scope
-> **Walking Skeleton**: U4 BookingUnit with mocked U2 RoomUnit (first Bolt)
+> **Scope**: Workshop (22 stages, splits into Units)
+> **Sequencing**: Walking skeleton first → one Unit per Bolt
+> **Execution**: Serial, unit-major, checkpoints enabled
 
 ---
 
@@ -10,101 +11,204 @@
 
 | Bolt | Units | Walking Skeleton | Definition of Done | Confidence Hypothesis | Expected Demo |
 |------|-------|------------------|-------------------|----------------------|---------------|
-| **Bolt 1** | U4 BookingUnit (with mocked U2) | **Yes** — First end-to-end slice | • Booking create/cancel works with mocked rooms<br>• Availability query returns mocked data<br>• **Real Auth token validation** integrated (U1 AuthUnit)<br>• **Real SchedulingUnit** linked at build time (U3)<br>• **Simulated AuditUnit** — in-memory audit stub (real U5 in Bolt 5)<br>• DB exclusion constraint enforced<br>• 80% coverage on new code<br>• All DoD items from Q6 | "The core booking flow (check availability → book → cancel) works end-to-end with real Auth and Scheduling units, mocked Room data, and a simulated Audit stub. Overlap prevention is correct at DB level." | `GET /rooms/availability` → `POST /bookings` → `DELETE /bookings/{id}` with JWT auth |
-| **Bolt 2** | U1 AuthUnit | No | • Employee & admin login working<br>• JWT access + refresh tokens issued/validated<br>• Role extraction (employee/admin)<br>• Token refresh rotation<br>• Rate limit config stored<br>• 80% coverage<br>• All DoD items | "Authentication is production-ready: tokens issue/validate correctly, roles enforce 403/401 appropriately, refresh rotation works. Security foundation solid for all later Bolts." | `POST /auth/login` (employee) → `POST /auth/login` (admin) → `POST /auth/refresh` |
-| **Bolt 3** | U3 SchedulingUnit | No | • Business hours validation (configurable)<br>• Overlap detection (tsrange logic)<br>• Availability computation<br>• Adjacent booking semantics (end-exclusive)<br>• 100% unit test coverage (TDD, pure functions)<br>• Config injection works<br>• All DoD items | "Scheduling logic is mathematically correct: no overlaps possible, business hours enforced, adjacent bookings allowed. Pure functions — zero runtime surprises." | Unit test suite passing; `checkOverlap`, `computeAvailability`, `validateBusinessHours` demos |
-| **Bolt 4** | U2 RoomUnit | No | • Room CRUD (admin): create, update, soft-delete<br>• Room queries (employee): list, detail<br>• Soft-delete blocks when active bookings exist<br>• Seed script (5-10 rooms)<br>• `getRooms()`, `getBookings()` for U4 integration<br>• 80% coverage<br>• All DoD items | "Room catalog is complete: admin manages rooms, employees browse. Integration with U4 BookingUnit replaces mocks — real room data flows through availability and booking." | `POST /rooms` (admin) → `GET /rooms` → `GET /rooms/{id}` → `DELETE /rooms/{id}` (soft-delete) |
-| **Bolt 5** | U5 AuditUnit | No | • AuditLog entity + append-only repo<br>• `logEvent()` sync call from U4 (same TX)<br>• `GET /audit` paginated, filterable (admin only)<br>• Integration test: booking create/cancel → audit entry in same TX<br>• 80% coverage<br>• All DoD items | "Audit trail is immutable and consistent: every booking create/cancel writes an audit entry in the same transaction. Admin queries return complete history. **Replaces Bolt 1's simulated audit stub.**" | `GET /audit` (admin) shows create/cancel events with user, room, time range |
+| **Bolt 1** | U4 BookingUnit (with mocked U2) | **Yes** — exercises full booking flow | - Booking create/cancel endpoints work<br>- Availability query returns mocked room data<br>- Idempotency key enforced<br>- Audit logged in same transaction<br>- 80% coverage on new code<br>- All tests green | "The core booking flow (check availability → book → cancel) works end-to-end with mocked room data. The SchedulingKernel overlap logic and DB exclusion constraint prevent double-bookings." | `GET /rooms/availability` → `POST /bookings` → `DELETE /bookings/{id}` — all succeed, overlap rejected (409), cancelled slot immediately available |
+| **Bolt 2** | U1 AuthUnit | No | - Login issues JWT access + refresh tokens<br>- Token validation middleware extracts user_id + role<br>- Admin role enforced (403 for employee on admin endpoints)<br>- Token refresh rotation works<br>- 80% coverage on new code<br>- All tests green | "Authentication is solid: tokens issue/validate correctly, roles are extracted, admin endpoints are protected. Dev keys work locally; staging/prod will use secrets manager." | `POST /auth/login` → JWT → `GET /rooms` (authenticated) → `POST /auth/refresh` → new JWT |
+| **Bolt 3** | U2 RoomUnit | No | - Room CRUD (admin): create, read, update, soft-delete<br>- Room list/detail (employee): read-only<br>- Soft-delete blocked when active/future bookings exist<br>- Seed script loads 5-10 rooms at deploy<br>- 80% coverage on new code<br>- All tests green | "Room catalog is fully manageable by admins and queryable by employees. Seeded data works at deploy. Soft-delete protects booking integrity." | `POST /rooms` (admin) → room created → `GET /rooms` (employee) → list includes new room → `DELETE /rooms/{id}` (admin, no bookings) → soft-deleted |
+| **Bolt 4** | U3 SchedulingUnit (library) | No | - Business hours validation (configurable days, times, timezone)<br>- Overlap detection via tsrange intersection<br>- Availability computation (free/busy per room)<br>- Adjacent booking semantics (end-exclusive)<br>- 100% unit test coverage (pure functions, TDD)<br>- All tests green | "Pure scheduling logic is correct: overlap detection matches DB constraint, business hours configurable, availability computes correctly. Library consumed by U4 at build time." | Unit test suite passes (100% coverage). Manual: `checkOverlap` rejects overlapping, allows adjacent; `computeAvailability` returns correct free/busy; `validateBusinessHours` respects config |
+| **Bolt 5** | U5 AuditUnit | No | - AuditLog entity + append-only repository<br>- `logEvent` called from BookingUnit in same transaction<br>- Admin-only paginated query with filters (action, user, room, date)<br>- 80% coverage on new code<br>- All tests green | "Audit trail is immutable, transactionally consistent with bookings, and queryable by admins. Compliance requirements met." | `POST /bookings` → `GET /audit` (admin) shows BookingCreated event → `DELETE /bookings/{id}` → `GET /audit` shows BookingCancelled event with same booking_id |
 
 ---
 
-## Bolt Ordering Rationale
-
-**Heuristic**: Walking skeleton first (explicitly chosen in Q1A), then risk-first for remaining Bolts.
-
-1. **Bolt 1 (U4 Walking Skeleton)** — Highest value + highest integration risk. Proves the core user journey works end-to-end with **real Auth (U1)** and **real Scheduling (U3)**, while simulating Room (U2) and Audit (U5) to unblock early integration.
-2. **Bolt 2 (U1 AuthUnit)** — Foundation for all protected endpoints. Security risk tackled early. Enables real tokens for Bolts 3-5 (already real in Bolt 1).
-3. **Bolt 3 (U3 SchedulingUnit)** — Pure domain logic, highest correctness risk (overlap prevention). TDD from scratch. No runtime deps, builds fast. Already real in Bolt 1.
-4. **Bolt 4 (U2 RoomUnit)** — Replaces mocks in U4. Admin CRUD + employee queries. Depends on U1 (admin auth) — Bolt 2 done.
-5. **Bolt 5 (U5 AuditUnit)** — Compliance requirement. Depends on U1 (admin auth) — Bolt 2 done. Integrates with U4 (already built in Bolt 1) — replaces Bolt 1's simulated audit stub with real transactional AuditUnit.
-
----
-
-## Walking Skeleton Details
-
-**Unit**: U4 BookingUnit (with mocked U2 RoomUnit)
-
-**Exercises end-to-end**:
-1. `GET /rooms/availability` → returns mocked room availability (uses **real U3 SchedulingUnit** for calculation)
-2. `POST /bookings` → creates booking (uses **real U3** for overlap check, **simulated Audit stub** for logging, **real U1** for auth)
-3. `DELETE /bookings/{id}` → cancels booking (frees slot, audit logged to stub)
-
-**Mocks/Simulations for skeleton**:
-- **U2 RoomUnit**: **SIMULATED** — in-memory room array, hardcoded room details (replaces U2 calls)
-- **U5 AuditUnit**: **SIMULATED** — in-memory audit stub (no DB persistence); real AuditUnit with transactional DB persistence delivered in Bolt 5
-
-**Real integrations in Bolt 1**:
-- **U1 AuthUnit**: **REAL** — JWT token validation, role extraction
-- **U3 SchedulingUnit**: **REAL** — build-time linked pure functions (checkOverlap, computeAvailability, validateBusinessHours)
-
-**Real integration in later Bolts**:
-- **Bolt 4 (U2 RoomUnit)** replaces RoomUnit mocks (U4 calls real U2)
-- **Bolt 2 (U1 AuthUnit)** provides real tokens (already real in Bolt 1)
-- **Bolt 5 (U5 AuditUnit)** replaces simulated audit stub with real AuditUnit (DB persistence, same-TX logging)
-
-**Skeleton checkpoint**: Human approval required after Bolt 1 verification command passes.
-
----
-
-## Dependencies Between Bolts
+## Bolt Dependency Flow
 
 ```
-Bolt 1 (U4) ──────► Bolt 2 (U1) ──────► Bolt 3 (U3)
-     │                   │                   │
-     │                   ▼                   │
-     └──────────────► Bolt 4 (U2) ◄─────────┘
-     │                   │
-     ▼                   ▼
-Bolt 5 (U5) ◄────────────┘
+Bolt 1 (U4 + mocks) 
+    │
+    ├──► Bolt 2 (U1 AuthUnit) — provides real auth for later Bolts
+    │
+    ├──► Bolt 3 (U2 RoomUnit) — replaces mocks in U4; needs U1 for admin auth
+    │
+    ├──► Bolt 4 (U3 SchedulingUnit) — library, no runtime deps; consumed by U4 at build time
+    │
+    └──► Bolt 5 (U5 AuditUnit) — provides real audit logging; needs U1 for admin auth
+
+Note: Bolts 2-5 run serially after Bolt 1. Bolt 4 (U3) is a library linked at build time — no runtime ordering constraint, but scheduling logic validated before U4 integration completes.
 ```
 
-**Dependency details (real vs simulated in Bolt 1)**:
-- Bolt 1 uses **REAL** U1 AuthUnit, **REAL** U3 SchedulingUnit (build-time link)
-- Bolt 1 uses **SIMULATED** U2 RoomUnit (in-memory mock), **SIMULATED** U5 AuditUnit (in-memory stub)
-- Bolt 2 (U1) must complete before Bolts 3, 4, 5 (all depend on Auth for admin operations)
-- Bolt 3 (U3) is build-time linked to U4 (already real in Bolt 1)
-- Bolt 4 (U2) depends on Bolt 2 (U1 for admin auth) — replaces Bolt 1's RoomUnit mock
-- Bolt 5 (U5) depends on Bolt 2 (U1 for admin auth) — replaces Bolt 1's AuditUnit stub with real DB-persisted AuditUnit
-- Bolt 5 integrates with Bolt 1's U4 (same-TX audit logging)
+---
+
+## Walking Skeleton Note
+
+**Walking Skeleton is OFF for workshop scope** (per team practices). Bolt 1 uses U4 BookingUnit with **mocked U2 RoomUnit** (in-memory room data) as the first integrated slice. The walking skeleton checkpoint is **not gated** — it runs as a regular Bolt. If you want a gated walking skeleton checkpoint, enable `skeleton: on` in the workshop scope definition.
+
+The skeleton exercises: availability query → create booking → cancel booking (core user journey).
 
 ---
 
-## Upstream Artifact References
+## Per-Bolt Detail
 
-This Bolt Plan consumes and traces to the following Inception phase artifacts:
+### Bolt 1: Walking Skeleton — U4 BookingUnit (with mocked U2)
 
-- **Requirements** (`inception/requirements-analysis/requirements.md`) — 58 requirement IDs (FR1-FR7, NFR1-NFR4) defining functional and non-functional requirements
-- **Components** (`inception/domain-design/components.md`) — 7 components (AuthComponent, RoomComponent, SchedulingKernel, BookingComponent, AvailabilityComponent, AuditComponent, ConfigComponent) with entities and interactions
-- **Units of Work** (`inception/units-generation/unit-of-work.md`) — 5 Units (U1 AuthUnit, U2 RoomUnit, U3 SchedulingUnit, U4 BookingUnit, U5 AuditUnit) with responsibilities and implementation order
-- **Unit Dependencies** (`inception/units-generation/unit-of-work-dependency.md`) — Dependency DAG, integration points, parallel development sets, and walking skeleton definition
+**Units Bundled**: U4 BookingUnit (primary), U3 SchedulingUnit (build-time link), U5 AuditUnit (sync call, same TX), U1 AuthUnit (token validation)
 
-Each Bolt entry above maps to Units defined in `unit-of-work.md`, which trace to User Stories (in `user-stories/stories.md`), which trace to Requirements (in `requirements-analysis/requirements.md`). The dependency ordering respects the DAG in `unit-of-work-dependency.md`.
+**Mocks for Skeleton**:
+- Room data: in-memory array in BookingUnit (replaces U2 `getRooms()` and `getBookings()`)
+- Room details in availability response: hardcoded in BookingUnit
+
+**Definition of Done**:
+- [ ] `GET /rooms/availability?start=...&end=...` returns mocked rooms with `available: true/false` (uses U3 for computation)
+- [ ] `POST /bookings` creates booking with idempotency key, overlap check via U3, audit via U5 (same TX)
+- [ ] `DELETE /bookings/{id}` cancels booking (owner before start, admin anytime), audit logged, slot freed immediately
+- [ ] `GET /bookings` lists my bookings (paginated); `GET /bookings/{id}` returns details (owner or admin)
+- [ ] `PUT /config/business-hours` (admin), `GET /config/rate-limit` (admin)
+- [ ] Overlap prevention: DB exclusion constraint + U3 check both enforce (409 on conflict)
+- [ ] Idempotency: same key + payload returns same booking (200); same key + different payload returns 409
+- [ ] Unit tests: TDD for domain logic (U3 functions, U4 booking rules)
+- [ ] Integration tests: availability → book → cancel flow
+- [ ] 80% line coverage on new code
+- [ ] All tests green; lint/typecheck pass
+
+**Confidence Hypothesis**: The core booking flow works end-to-end with mocked room data. SchedulingKernel overlap logic and DB exclusion constraint prevent double-bookings.
+
+**Expected Demo**: 
+```
+1. GET /rooms/availability?start=2026-12-10T10:00:00Z&end=2026-12-10T11:00:00Z
+   → Returns mocked rooms with available: true
+2. POST /bookings {roomId: "room-1", start: "...", end: "..."} + Idempotency-Key
+   → 201 Created with booking details
+3. POST /bookings (same room/time) → 409 Conflict with conflicting booking details
+4. DELETE /bookings/{id} → 204, slot immediately available
+5. GET /rooms/availability (same range) → room now available: true
+```
 
 ---
 
-## Construction Verification Command
+### Bolt 2: U1 AuthUnit
 
-**Deferred to first checkpoint** — Greenfield project, tech stack not yet decided (deferred to Contract Design). Will propose concrete command once stack is chosen and project scaffolded.
+**Units Bundled**: U1 AuthUnit
 
-Examples:
-- TypeScript/Node.js: `npm test && npm run lint && npm run typecheck`
-- Python: `pytest && ruff check && mypy`
-- Go: `go test ./... && golangci-lint run`
+**Definition of Done**:
+- [ ] `POST /auth/login` — employee/admin login → JWT access + refresh tokens
+- [ ] `POST /auth/refresh` — token rotation (refresh token → new access + refresh)
+- [ ] `AuthComponent.validateToken(token)` middleware — extracts user_id + role on every protected endpoint
+- [ ] Role enforcement: admin endpoints return 403 for employee tokens
+- [ ] Rate limit config stored in ConfigComponent (enforced at Gateway)
+- [ ] Dev signing keys generated locally; production uses secrets manager
+- [ ] Unit tests: TDD for token issuance/validation/refresh logic
+- [ ] Integration tests: login → access protected endpoint → refresh → access again
+- [ ] 80% line coverage on new code
+- [ ] All tests green; lint/typecheck pass
+
+**Confidence Hypothesis**: Authentication is solid — tokens issue/validate correctly, roles extracted, admin endpoints protected. Dev keys work locally; staging/prod uses secrets manager.
+
+**Expected Demo**:
+```
+1. POST /auth/login {employeeId: "emp-123", password: "..."} → 200 {accessToken, refreshToken, user}
+2. GET /rooms (with Bearer accessToken) → 200 [rooms]
+3. POST /auth/refresh {refreshToken} → 200 {new accessToken, new refreshToken}
+4. GET /rooms (with new accessToken) → 200
+5. POST /auth/login (admin) → token with role=admin → POST /rooms (admin create) → 201
+6. Employee token → POST /rooms (admin create) → 403 Forbidden
+```
 
 ---
 
-## Completion
+### Bolt 3: U2 RoomUnit
 
-:calendar: **Bolt Plan complete**
+**Units Bundled**: U2 RoomUnit
 
-**Next**: Team Allocation, Risk & Sequencing Rationale, External Dependency Map
+**Depends On**: Bolt 2 (U1 AuthUnit for admin token validation)
+
+**Definition of Done**:
+- [ ] `GET /rooms` — list all active rooms (employee)
+- [ ] `GET /rooms/{id}` — room details (employee)
+- [ ] `POST /rooms` — create room (admin)
+- [ ] `PUT /rooms/{id}` — update room (admin)
+- [ ] `DELETE /rooms/{id}` — soft-delete/deactivate room (admin)
+- [ ] Soft-delete blocked when active/future bookings exist (409 with blocking bookings)
+- [ ] Seed script loads 5-10 rooms at deploy
+- [ ] `RoomComponent.getRooms()` → Room[] (for U4 availability enrichment)
+- [ ] `RoomComponent.getBookings(roomId, start, end)` → Booking[] (for U4 overlap check)
+- [ ] Unit tests: TDD for room entity + repo; test-after for admin CRUD endpoints
+- [ ] Integration tests: admin CRUD flow; employee query flow; soft-delete conflict
+- [ ] 80% line coverage on new code
+- [ ] All tests green; lint/typecheck pass
+
+**Confidence Hypothesis**: Room catalog is fully manageable by admins and queryable by employees. Seeded data works at deploy. Soft-delete protects booking integrity.
+
+**Expected Demo**:
+```
+1. POST /rooms (admin) {name: "Conference A", capacity: 10, location: "Floor 1"} → 201
+2. GET /rooms (employee) → 200 [room-1, room-2, ...]
+3. GET /rooms/{id} → 200 {roomId, name, capacity, location, status: "active"}
+4. PUT /rooms/{id} {capacity: 12} → 200 updated
+5. POST /bookings (create booking for room) → 201
+6. DELETE /rooms/{id} (admin) → 409 (blocked by active booking)
+7. DELETE /bookings/{id} → 204
+8. DELETE /rooms/{id} (admin) → 200 (soft-deleted, status: "deactivated")
+9. GET /rooms → room no longer listed
+```
+
+---
+
+### Bolt 4: U3 SchedulingUnit (Library)
+
+**Units Bundled**: U3 SchedulingUnit (build-time dependency, no runtime)
+
+**Definition of Done**:
+- [ ] `validateBusinessHours(start, end, config)` — respects configurable days, times, timezone
+- [ ] `checkOverlap(roomId, start, end, existingBookings)` — tsrange intersection logic
+- [ ] `computeAvailability(roomIds, start, end, existingBookings)` — free/busy per room
+- [ ] Adjacent booking semantics: end-exclusive (10:00 end ≠ 10:00 start overlap)
+- [ ] All functions pure — no side effects, no DB calls, no external deps
+- [ ] 100% unit test coverage (TDD — test-first for every function)
+- [ ] All tests green; lint/typecheck pass
+- [ ] Semantic versioned independently (`SchedulingKernelV1`, `V2`, ...)
+
+**Confidence Hypothesis**: Pure scheduling logic is correct — overlap detection matches DB constraint, business hours configurable, availability computes correctly. Library consumed by U4 at build time.
+
+**Expected Demo**: Unit test suite output showing 100% coverage and all tests passing.
+
+---
+
+### Bolt 5: U5 AuditUnit
+
+**Units Bundled**: U5 AuditUnit
+
+**Depends On**: Bolt 2 (U1 AuthUnit for admin token validation)
+
+**Definition of Done**:
+- [ ] `AuditLog` entity + append-only repository (no update/delete)
+- [ ] `AuditComponent.logEvent(event)` — sync call from U4 BookingUnit in same DB transaction
+- [ ] `GET /audit` — paginated, filterable (admin only: action, user, room, date)
+- [ ] Event types: `BookingCreated` (with idempotencyKey), `BookingCancelled` (with cancelledBy, reason)
+- [ ] Unit tests: TDD for audit entity + repo; test-after for admin query endpoint
+- [ ] Integration test: booking create/cancel → audit entry in same TX
+- [ ] 80% line coverage on new code
+- [ ] All tests green; lint/typecheck pass
+
+**Confidence Hypothesis**: Audit trail is immutable, transactionally consistent with bookings, and queryable by admins. Compliance requirements met.
+
+**Expected Demo**:
+```
+1. POST /bookings (create) → 201
+2. GET /audit (admin) → 200 {entries: [{auditId, userId, action: "BookingCreated", roomId, startTime, endTime, timestamp, idempotencyKey}]}
+3. DELETE /bookings/{id} → 204
+4. GET /audit (admin) → 200 {entries: [..., {action: "BookingCancelled", cancelledBy: "emp-123"}]}
+5. GET /audit?action=BookingCreated → filtered
+6. Employee token → GET /audit → 403 Forbidden
+```
+
+---
+
+## Summary
+
+| Bolt | Primary Unit | Depends On | Walking Skeleton | Estimated Effort |
+|------|--------------|------------|------------------|------------------|
+| 1 | U4 BookingUnit | — | **Yes** (mocked U2) | L |
+| 2 | U1 AuthUnit | Bolt 1 | No | M |
+| 3 | U2 RoomUnit | Bolt 2 | No | S |
+| 4 | U3 SchedulingUnit | Bolt 1 (build-time) | No | S |
+| 5 | U5 AuditUnit | Bolt 2 | No | M |
+
+**Total**: 5 Bolts, serial execution, unit-major iteration with checkpoints enabled.

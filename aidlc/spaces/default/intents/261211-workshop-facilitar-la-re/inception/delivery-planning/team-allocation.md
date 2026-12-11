@@ -2,33 +2,48 @@
 
 > **Stage**: Delivery Planning (Inception)
 > **Scope**: Bolt-to-mob assignment for workshop scope (22 stages, splits into Units)
-> **Team Formation**: SKIPped for workshop scope — all Bolts use `aidlc-developer-agent` (AI)
+> **Team Formation**: Several teams/people — each developer takes their Unit from their own environment, assisted by their code agent
+> **Construction Execution**: Serial (one Bolt at a time, fully verified before next starts)
 
 ---
 
-## Mob Composition per Bolt
+## Unit Ownership & Integration Responsibility
 
-Since team-formation was SKIPped for workshop scope, all Bolts are planned for `aidlc-developer-agent` (AI). Each Bolt runs with a 3-role AI mob:
+| Unit | Responsible Developer | Code Agent | Integration PR Reviewer |
+|------|----------------------|------------|-------------------------|
+| **U1 AuthUnit** | *[Por definir]* | `aidlc-developer-agent` | *[Por definir]* |
+| **U2 RoomUnit** | *[Por definir]* | `aidlc-developer-agent` | *[Por definir]* |
+| **U3 SchedulingUnit** | *[Por definir]* | `aidlc-developer-agent` | *[Por definir]* |
+| **U4 BookingUnit** | *[Por definir]* | `aidlc-developer-agent` | *[Por definir]* |
+| **U5 AuditUnit** | *[Por definir]* | `aidlc-developer-agent` | *[Por definir]* |
 
-| Bolt | Unit(s) | Driver | Navigator | Researcher |
-|------|---------|--------|-----------|------------|
-| **Bolt 1** | U4 BookingUnit (Walking Skeleton) | `aidlc-developer-agent` | `aidlc-developer-agent` | `aidlc-developer-agent` |
-| **Bolt 2** | U1 AuthUnit | `aidlc-developer-agent` | `aidlc-developer-agent` | `aidlc-developer-agent` |
-| **Bolt 3** | U3 SchedulingUnit | `aidlc-developer-agent` | `aidlc-developer-agent` | `aidlc-developer-agent` |
-| **Bolt 4** | U2 RoomUnit | `aidlc-developer-agent` | `aidlc-developer-agent` | `aidlc-developer-agent` |
-| **Bolt 5** | U5 AuditUnit | `aidlc-developer-agent` | `aidlc-developer-agent` | `aidlc-developer-agent` |
+**Integration PR Reviewer** — Responsible for reviewing and merging PRs that cross Unit boundaries (e.g., U4 calling U2, U1, U5). This role can be shared or assigned to one person per integration boundary.
 
 ---
 
-## Role Responsibilities (AI Mob)
+## Mob Composition per Bolt (Serial Execution)
+
+Each Bolt runs with a mob of human developers + their code agents. Roles rotate per task.
+
+| Bolt | Unit(s) | Driver | Navigator | Researcher | Code Agent |
+|------|---------|--------|-----------|------------|------------|
+| **Bolt 1** | U4 BookingUnit (Walking Skeleton) | *[Por definir]* | *[Por definir]* | *[Por definir]* | `aidlc-developer-agent` |
+| **Bolt 2** | U1 AuthUnit | *[Por definir]* | *[Por definir]* | *[Por definir]* | `aidlc-developer-agent` |
+| **Bolt 3** | U3 SchedulingUnit | *[Por definir]* | *[Por definir]* | *[Por definir]* | `aidlc-developer-agent` |
+| **Bolt 4** | U2 RoomUnit | *[Por definir]* | *[Por definir]* | *[Por definir]* | `aidlc-developer-agent` |
+| **Bolt 5** | U5 AuditUnit | *[Por definir]* | *[Por definir]* | *[Por definir]* | `aidlc-developer-agent` |
+
+---
+
+## Role Responsibilities (Human + Code Agent)
 
 ### Driver
-- Writes code, tests, and configuration
+- Writes code, tests, and configuration using their code agent
 - Implements the current task end-to-end
 - Runs verification commands locally
 
 ### Navigator
-- Reviews driver's changes in real-time
+- Reviews driver's changes in real-time (including code agent output)
 - Ensures alignment with architecture, contracts, and DoD
 - Catches edge cases, security issues, test gaps
 - Guides refactoring and design decisions
@@ -39,14 +54,10 @@ Since team-formation was SKIPped for workshop scope, all Bolts are planned for `
 - Validates external dependency usage (PostgreSQL, JWT libs, etc.)
 - Prepares context for next task
 
----
-
-## Mob Rotation (Simulated)
-
-For AI-only mobs, roles rotate per task within a Bolt:
-- Each task (e.g., "implement login endpoint", "write overlap detection tests") gets a fresh role assignment
-- The conductor (this workflow) assigns roles per task via task dispatch
-- All three roles are fulfilled by `aidlc-developer-agent` invocations with different prompts
+### Code Agent (`aidlc-developer-agent`)
+- Assists driver with code generation, test writing, refactoring
+- Runs verification commands
+- Enforces static analysis, formatting, type-checking
 
 ---
 
@@ -54,18 +65,31 @@ For AI-only mobs, roles rotate per task within a Bolt:
 
 | From Bolt | To Bolt | Handoff Artifacts | Verification |
 |-----------|---------|-------------------|--------------|
-| Bolt 1 (U4) | Bolt 2 (U1) | AuthComponent interface (`validateToken`), token format | Bolt 1's mocked auth replaced with real U1 |
+| Bolt 1 (U4) | Bolt 2 (U1) | AuthComponent interface (`validateToken`), token format | Bolt 1's **simulated auth** replaced with real U1 |
 | Bolt 2 (U1) | Bolt 3 (U3) | — (U3 has no runtime deps) | U3 pure functions compile independently |
 | Bolt 2 (U1) | Bolt 4 (U2) | AuthComponent interface, admin role check | U2 admin endpoints use real U1 validation |
 | Bolt 2 (U1) | Bolt 5 (U5) | AuthComponent interface, admin role check | U5 admin queries use real U1 validation |
-| Bolt 1 (U4) | Bolt 4 (U2) | RoomService interface (`getRooms`, `getBookings`) | U4 mocks replaced with real U2 calls |
-| Bolt 1 (U4) | Bolt 5 (U5) | AuditService interface (`logEvent`) | U4 audit calls use real U5 (already integrated in Bolt 1) |
+| Bolt 1 (U4) | Bolt 4 (U2) | RoomService interface (`getRooms`, `getBookings`) | Bolt 1's **simulated RoomUnit** replaced with real U2 calls |
+| Bolt 1 (U4) | Bolt 5 (U5) | AuditService interface (`logEvent`) | Bolt 1's **simulated AuditUnit** replaced with real U5 (integrated in Bolt 5) |
+
+---
+
+## Walking Skeleton (Bolt 1) — Real vs Simulated Dependencies
+
+| Dependency | In Bolt 1 (Walking Skeleton) | Replaced in Bolt | Notes |
+|------------|------------------------------|------------------|-------|
+| **U1 AuthUnit** | **REAL** — real JWT validation, token format | — | Real integration from start |
+| **U3 SchedulingUnit** | **REAL** — pure functions linked at build time | — | No runtime dependency |
+| **U5 AuditUnit** | **SIMULATED** — in-memory audit log (no persistence) | **Bolt 5** | Real AuditUnit with DB persistence delivered in Bolt 5 |
+| **U2 RoomUnit** | **SIMULATED** — in-memory room array, hardcoded room details | **Bolt 4** | Real RoomUnit with DB, CRUD, and queries delivered in Bolt 4 |
+
+**Key clarification**: Bolt 1 uses real Auth (U1) and Scheduling (U3), but simulates Room (U2) and Audit (U5). The simulated Audit in Bolt 1 is a lightweight in-memory stub sufficient for the skeleton demo; the full AuditUnit with transactional DB persistence is built in Bolt 5 and replaces the stub.
 
 ---
 
 ## Parallel Development Note
 
-**Serial execution chosen** (Q3A) — one Bolt at a time, fully verified before next starts. This is the safest approach for workshop scope and aligns with `Construction Execution: serial` default.
+**Serial execution maintained** — one Bolt at a time, fully verified before next starts. This is the safest approach for workshop scope.
 
 If parallel execution were enabled later, the DAG allows:
 - **Set 1**: U1 AuthUnit + U3 SchedulingUnit (no dependencies)
@@ -73,13 +97,11 @@ If parallel execution were enabled later, the DAG allows:
 - **Set 3**: U5 AuditUnit (after U1)
 - **Set 4**: U4 BookingUnit (after U1, U2, U3, U5)
 
-But per Q8, we keep defaults: `unit-major`, `serial`, `checkpoints enabled`.
-
 ---
 
 ## Escalation Path
 
-For AI-only construction, escalation is to the **human conductor** (you):
+For human + code agent construction, escalation is to the **human conductor** (you):
 1. **Blocked on decision** → Conductor answers or runs `aidlc engine orchestrate next` with guidance
 2. **Test failure / verification fail** → Conductor reviews, guides fix or requests changes
 3. **Architecture deviation** → Conductor invokes `aidlc-architecture-reviewer-agent` for review
@@ -91,4 +113,4 @@ For AI-only construction, escalation is to the **human conductor** (you):
 
 :calendar: **Team Allocation complete**
 
-All 5 Bolts assigned to `aidlc-developer-agent` mobs (driver/navigator/researcher). Serial execution with checkpoint verification between Bolts.
+All 5 Units assigned to human developers assisted by `aidlc-developer-agent`. Serial execution with checkpoint verification between Bolts. Walking skeleton (Bolt 1) uses real Auth and Scheduling, simulates Room and Audit. Simulations replaced in Bolts 4 and 5 respectively.

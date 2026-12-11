@@ -133,9 +133,7 @@ Answer: Yes
 
 ---
 
-## 6. Summary Confirmation
-
-**Does this decomposition plan look correct before I generate the Unit artifacts?**
+## Consolidated Summary Confirmation
 
 - Looks correct
 - Request changes

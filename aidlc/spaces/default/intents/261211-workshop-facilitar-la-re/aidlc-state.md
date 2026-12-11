@@ -74,7 +74,7 @@
 - [ ] reverse-engineering — SKIP
 - [x] practices-discovery — EXECUTE
 - [x] requirements-analysis — EXECUTE
-- [-] user-stories — EXECUTE
+- [?] user-stories — EXECUTE
 - [ ] refined-mockups — EXECUTE
 - [ ] domain-design — EXECUTE
 - [ ] units-generation — EXECUTE
@@ -104,7 +104,7 @@
 - **Current Stage**: user-stories
 - **Next Stage**: refined-mockups
 - **Status**: Running
-- **Last Updated**: 2026-12-11T16:15:59Z
+- **Last Updated**: 2026-12-11T16:29:44Z
 
 ## Session Resume Point
 - **Last Completed Stage**: requirements-analysis

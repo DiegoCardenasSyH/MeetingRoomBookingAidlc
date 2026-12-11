@@ -53,7 +53,7 @@
 | **US4.5** | U3 (library) + U4 | U4 builds the endpoint; U3 provides alternative slot logic |
 | **US5.1** | U3 (library) + U4 | U4 builds the endpoint; U3 validates business hours |
 
-**Note**: All stories above have at least one `service` unit (U4) that builds the user-facing endpoint/command. No story maps *only* to `library` units.
+**Note**: All stories above have at least one `service` unit (U4) that builds a user-facing endpoint/command. No story maps *only* to `library` units.
 
 ---
 

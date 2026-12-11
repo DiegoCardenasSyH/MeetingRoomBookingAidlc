@@ -1,0 +1,33 @@
+### Review: Refined Mockups
+
+**Verdict:** NOT-READY
+
+**Reviewer:** aidlc-product-lead-agent
+
+**Iteration:** 1
+
+**Verdict Dictated:** no
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Critical | aidlc/spaces/default/intents/261211-workshop-facilitar-la-re/inception/refined-mockups/mockups.md > Screen Inventory & E2/E3 | No dedicated room detail view for employees (US2.2) | Add screen/modal for employee room detail (GET `/rooms/{id}`) showing capacity, location, and any other details per AC2.2.1 | New |
+| R-02 | Critical | aidlc/spaces/default/intents/261211-workshop-facilitar-la-re/inception/refined-mockups/mockups.md > E2/E3, E4, E6 | No timezone indicator on calendar, booking modal, or booking detail | Show the active timezone (from business hours config) on the calendar header, booking modal, and booking detail; clarify whether displayed times are user-local or business-hours TZ | New |
+| R-03 | Critical | aidlc/spaces/default/intents/261211-workshop-facilitar-la-re/inception/refined-mockups/mockups.md > E2/E3 | Calendar lacks date picker for jumping to arbitrary date | Add a date picker input alongside month nav arrows and "Today" button so users can navigate directly to a specific date | New |
+| R-04 | Major | aidlc/spaces/default/intents/261211-workshop-facilitar-la-re/inception/refined-mockups/mockups.md > E4, Interaction Spec > E4 | US4.5 (Could Have) alternative suggestions on 409 only show "View Availability" link, not the suggested slots in the response | Design the 409 error response to surface up to 3 alternative slots (same room nearby times or other rooms same time) in the toast or modal per AC4.5.1/4.5.2 | New |
+| R-05 | Major | aidlc/spaces/default/intents/261211-workshop-facilitar-la-re/inception/refined-mockups/mockups.md > All screens; Accessibility Checklist 2.2.1 | Session timeout warning (5 min) required by accessibility checklist but no mockup or interaction shows it | Add a session warning toast/banner at 5 minutes before expiry with "Extend session" action; include in interaction spec | New |
+| R-06 | Major | aidlc/spaces/default/intents/261211-workshop-facilitar-la-re/inception/refined-mockups/interaction-spec.md > Error Code → UX Mapping; Mockups > Toasts | Rate limit (429) UX shows toast with countdown but no visual design for the countdown timer | Design the 429 toast with a visible Retry-After countdown (seconds remaining) and "Retry" button; add to mockups | New |
+| R-07 | Major | aidlc/spaces/default/intents/261211-workshop-facilitar-la-re/inception/refined-mockups/mockups.md > E1/A1, E2/E3, E5, A2, A4, A5 | Skip link ("Skip to main content") required by accessibility checklist (2.4.1) but not shown in any mockup | Add skip link as first focusable element in all page layouts; show in at least one representative mockup | New |
+| R-08 | Major | aidlc/spaces/default/intents/261211-workshop-facilitar-la-re/inception/refined-mockups/accessibility-checklist.md > Calendar Grid | `aria-label` on every calendar cell ("Room A, 10:00 AM, Available") will be verbose for screen reader users navigating the grid | Use `aria-roledescription="gridcell"` with concise labels; consider announcing only state changes via live region instead of per-cell labels | New |
+| R-09 | Major | aidlc/spaces/default/intents/261211-workshop-facilitar-la-re/inception/refined-mockups/design-system-mapping.md > Component Library | Molecular/organism components (FormField, SearchInput, DateRangePicker, TimeRangePicker, FilterBar, RoomCard, BookingRow, AuditRow, RoomTableRow, AvailabilityCalendar, CalendarGrid) lack API examples | Add TypeScript interface examples for all molecular and organism components to make the mapping actionable for developers | New |
+| R-10 | Minor | aidlc/spaces/default/intents/261211-workshop-facilitar-la-re/inception/refined-mockups/mockups.md > A6 | Business hours config lacks holiday/exception date support (real-world need, not in v1 requirements) | Document as known v1 limitation; consider adding "Exceptions" section in future iteration | New |
+| R-11 | Minor | aidlc/spaces/default/intents/261211-workshop-facilitar-la-re/inception/refined-mockups/design-system-mapping.md > Component Examples | No `@media (prefers-reduced-motion)` usage shown in component CSS examples despite tokens defining `--transition-fast` | Add reduced-motion media query to component examples (e.g., Button, Modal, Toast animations) | New |
+| R-12 | Minor | aidlc/spaces/default/intents/261211-workshop-facilitar-la-re/inception/refined-mockups/accessibility-checklist.md > Testing Checklist | No list of unique page titles per route for 2.4.2 Page Titled | Add a table mapping each route (E1–E7, A1–A7) to its unique `<title>` | New |
+| R-13 | Minor | aidlc/spaces/default/intents/261211-workshop-facilitar-la-re/inception/refined-mockups/interaction-spec.md > Global | No idle timeout detection/warning specified (only session timeout in accessibility checklist) | Define idle detection (e.g., 15 min no activity) → warning → auto-logout flow in interaction spec | New |
+| R-14 | Minor | aidlc/spaces/default/intents/261211-workshop-facilitar-la-re/inception/refined-mockups/accessibility-checklist.md > Toasts | Toast stacking (max 3) has no screen reader behavior defined for multiple simultaneous toasts | Specify whether live region announces each toast, queues them, or only the most recent | New |
+| R-15 | Minor | aidlc/spaces/default/intents/261211-workshop-facilitar-la-re/inception/refined-mockups/mockups.md > E4 | Booking modal doesn't show room capacity/location for confirmation before submit | Add read-only capacity and location display in the booking modal below the room name | New |
+
+### Summary
+
+The refined mockups are thorough and well-structured, covering 19 of 21 user stories with detailed screens, states, and accessibility notes. However, three critical gaps block Construction readiness: (1) no employee room detail view for US2.2, (2) no timezone indicator on any time-displaying screen, and (3) no date picker for calendar navigation. Five major findings — incomplete US4.5 alternative suggestions, missing session timeout UI, incomplete 429 countdown design, absent skip links, and verbose calendar cell aria-labels — compound the risk. The design system mapping is comprehensive for atomic components but lacks API examples for molecular/organism components, reducing developer actionability. The accessibility checklist is exhaustive but has implementation gaps (toast stacking, page titles list, reduced-motion in examples). Fix the critical items and the major session/429/skip-link items before proceeding to Construction.

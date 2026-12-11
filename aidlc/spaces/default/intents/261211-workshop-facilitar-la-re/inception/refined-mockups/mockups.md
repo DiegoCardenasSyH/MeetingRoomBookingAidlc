@@ -338,6 +338,7 @@
 - **Positions**: Top-right (default), bottom-center (mobile)
 - **Types**: Success (green), Error (red), Warning (amber), Info (blue)
 - **Duration**: 5s auto-dismiss, hover to pause
+- **Stack**: Max 3 visible, older push up
 - **Actions**: Optional action button (e.g., "Undo", "View")
 
 ### Badges

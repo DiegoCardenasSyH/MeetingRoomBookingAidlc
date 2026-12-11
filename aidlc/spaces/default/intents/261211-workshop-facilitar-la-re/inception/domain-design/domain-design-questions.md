@@ -230,9 +230,7 @@ Answer: B. AuthComponent — each component calls AuthComponent.validateToken(to
 
 ---
 
-## 7. Summary Confirmation
-
-**Does this design plan look correct before I generate the component catalogue and ADRs?**
+## Consolidated Summary Confirmation
 
 - Looks correct
 - Request changes

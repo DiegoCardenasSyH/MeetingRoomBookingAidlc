@@ -1,0 +1,40 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u2-room",
+  "upstream_ids": [
+    "NFR1.4",
+    "NFR1.1",
+    "NFR1.3",
+    "NFR2.11",
+    "NFR1.2",
+    "NFR1.5",
+    "NFR2.8",
+    "NFR2.12",
+    "NFR3.3",
+    "NFR2.9",
+    "NFR2.10",
+    "NFR2.3",
+    "NFR4.2",
+    "NFR3.5",
+    "NFR3.4",
+    "NFR4.1"
+  ],
+  "coverage": [
+    { "id": "NFR1.4", "status": "OK", "target": "infrastructure-specification.md Deployment — no new compute: room endpoints run in the existing apps/api container; shared PostgreSQL instance serves the budgeted queries (N/A for dedicated resources: budgets are met by the inherited platform)" },
+    { "id": "NFR1.1", "status": "N/A", "target": "Owned by u4-booking; no room-specific infrastructure — u2-room contributes only the getBookings read served by the shared database instance" },
+    { "id": "NFR1.3", "status": "OK", "target": "infrastructure-specification.md Deployment — inherited container sizing carries the pilot load; monitoring-design.md request-rate metric observes it" },
+    { "id": "NFR2.11", "status": "N/A", "target": "Boundary validation is application-level (security-design.md); no infrastructure resource required" },
+    { "id": "NFR1.2", "status": "N/A", "target": "Owned by u4-booking; no room-specific infrastructure" },
+    { "id": "NFR1.5", "status": "OK", "target": "infrastructure-specification.md Deployment — horizontal process scaling of the inherited docker-compose/VM platform; no unit-specific scaling mechanism (Q1 answer A)" },
+    { "id": "NFR2.8", "status": "OK", "target": "infrastructure-specification.md Shared Infrastructure — AuthServiceV1.validateToken in-process via the existing monolith wiring; no new auth infrastructure" },
+    { "id": "NFR2.12", "status": "N/A", "target": "ProblemDetails error shaping is application-level; no infrastructure resource required" },
+    { "id": "NFR3.3", "status": "OK", "target": "infrastructure-specification.md Infrastructure Services — shared PostgreSQL container carries the single write transaction (validation + BR2.3 + BR2.4 checks); no new database service" },
+    { "id": "NFR2.9", "status": "OK", "target": "infrastructure-specification.md Shared Infrastructure — server-side role check rides the same in-process auth wiring; no new infrastructure" },
+    { "id": "NFR2.10", "status": "OK", "target": "infrastructure-specification.md Infrastructure Services — room rows in the shared PostgreSQL container with volume backups; no field-level encryption infrastructure needed (non-personal data)" },
+    { "id": "NFR2.3", "status": "N/A", "target": "Rate limiting applies to booking endpoints only per requirements.md; no room-endpoint rate-limit infrastructure in v1 (recorded non-goal)" },
+    { "id": "NFR4.2", "status": "OK", "target": "cicd-pipeline.md Deployment — soft-delete model (no destructive migration, rows never removed) means rollback never loses room data; retention needs no purge infrastructure" },
+    { "id": "NFR3.5", "status": "OK", "target": "monitoring-design.md Alerts — fail-closed BR2.4 precondition read failure is logged (NFR-OBS-6) and visible via 5xx rate alert; empty-catalog 200 is a normal response needing no infrastructure" },
+    { "id": "NFR3.4", "status": "OK", "target": "infrastructure-specification.md Infrastructure Services — inherited PostgreSQL container volume backups cover room rows (NFR3.4.1); no unit-specific backup schedule" },
+    { "id": "NFR4.1", "status": "N/A", "target": "Owned by u4-booking (booking history retention); room rows follow the same retain-indefinitely stance with no dedicated infrastructure" }
+  ]
+}

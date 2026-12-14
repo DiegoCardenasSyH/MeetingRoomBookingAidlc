@@ -114,7 +114,7 @@
 <!-- Derived, engine-owned projection; routing ignores hand edits. -->
 | unit | owner | functional-design | nfr-requirements | nfr-design | infrastructure-design | code-generation | gate |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| u1-auth | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u1-auth | dev1 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | u3-scheduling | dev2 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | u2-room | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | u5-audit | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |

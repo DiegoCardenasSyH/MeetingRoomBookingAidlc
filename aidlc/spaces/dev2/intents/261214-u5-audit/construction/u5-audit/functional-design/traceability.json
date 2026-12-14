@@ -1,0 +1,24 @@
+{
+  "stage": "functional-design",
+  "unit": "u5-audit",
+  "upstream_ids": [
+    "AC5.3.1",
+    "AC5.3.2",
+    "AC5.3.3",
+    "AC5.3.4"
+  ],
+  "coverage": [
+    { "id": "AC5.3.1", "status": "OK", "target": "BR1.1" },
+    { "id": "AC5.3.2", "status": "OK", "target": "BR1.2" },
+    { "id": "AC5.3.3", "status": "OK", "target": "BR1.5" },
+    { "id": "AC5.3.4", "status": "OK", "target": "BR2.1" }
+  ],
+  "reverse": [
+    { "id": "BR1.3", "status": "N/A", "target": "strong-consistency requirement from Contract 4 and NFR2.4; no dedicated acceptance criterion of its own" },
+    { "id": "BR1.4", "status": "N/A", "target": "unit constraint 'immutable, append-only' (unit-of-work.md); enforcement mechanism decided in Q3" },
+    { "id": "BR1.6", "status": "N/A", "target": "design decision from Q4 (one audit row per real state change); FR6.1 covers only successful events" },
+    { "id": "BR1.7", "status": "N/A", "target": "admin override attribution from AC5.2.3 (US5.2, delivered by U4); the audit data side lands in this unit" },
+    { "id": "BR1.8", "status": "N/A", "target": "retention decision from Q3 (indefinite); no upstream FR pins audit retention" },
+    { "id": "BR2.2", "status": "N/A", "target": "filter semantics from the public API contract (Contract 7); no dedicated acceptance criterion" }
+  ]
+}

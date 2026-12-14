@@ -2,7 +2,7 @@
 
 > **Unit**: U5 AuditUnit (`u5-audit`) — immutable audit trail for booking create/cancel events, admin-only query
 > **Source**: unit-of-work.md, components.md, contract-summary.md (Contract 4 + public `/audit`), requirements.md (FR6.x, NFR2.4), stories.md (US5.3 → AC5.3.1–AC5.3.4)
-> **Mode**: [Answer]:
+> **Mode**: I'll edit the file
 
 ---
 
@@ -71,3 +71,18 @@ Context: the lead's public API pins the filters (action, userId, roomId, startDa
 - X. Other (please specify)
 
 [Answer]: A. Newest first (timestamp descending) — typical for admin triage
+
+---
+
+## Consolidated Summary Confirmation
+
+- Q1: the audit entry is written in the same transaction as the booking create/cancel; a failed audit write rolls the booking back — no booking can exist without its audit entry
+- Q2: AuditLog carries three extras beyond the lead's catalogue: idempotency_key, cancelled_by (admin who cancelled), reason (optional)
+- Q3: append-only enforced at the database level (UPDATE/DELETE revoked from the application's DB role); the log is retained indefinitely
+- Q4: one audit row per real state change — idempotent replays log nothing, failed/conflicting attempts log nothing
+- Q5: GET /audit returns newest first (timestamp descending)
+
+- Looks correct
+- Request changes
+
+[Answer]: Looks correct

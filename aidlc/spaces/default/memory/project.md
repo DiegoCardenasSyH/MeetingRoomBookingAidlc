@@ -17,11 +17,19 @@
 <!-- A project that merges into another branch than team.md names says so on its own line, read before team.md's: -->
 <!-- - **Integration branch**: develop -->
 
+- Use GitHub Flow with main as the integration branch; feature branches from main, merge via Pull Request; main is always deployable (learned 2026-12-14) <!-- cid:261211-workshop-facilitar-la-re:delivery-planning:5b4118ed0fe0dc338c16d0e18bf4184c1d3c8664f036d022f8ca09da54f1747d -->
+
+- Team ownership: Units claimed dynamically from a shared pool; no developer pre-assignment; each developer works in their own workspace with their own AI agent; leader coordinates but does not take the first Unit (learned 2026-12-14) <!-- cid:261211-workshop-facilitar-la-re:delivery-planning:075454316251a2b19a1be5810d20a0dc8204b61c2d7a50352f0b21cbba2ab472 -->
+
+- Teams Across Repos: the AI-DLC workspace and the source code repository are independent Git repos; use the Teams Across Repos flow (learned 2026-12-14) <!-- cid:261211-workshop-facilitar-la-re:delivery-planning:6f3ab06a1afd694ca95148634007466be3a03df8eccb542cd1bf904acb889f94 -->
+
 ## Walking Skeleton
 
 <!-- Project-specific specialisation. Example: -->
 <!-- The walking skeleton must exercise the legacy service adapter as well -->
 <!-- as the new service boundary. -->
+
+- Skeleton stance off: no walking skeleton gate blocks independent Units; Units develop concurrently without a gated end-to-end slice (learned 2026-12-14) <!-- cid:261211-workshop-facilitar-la-re:delivery-planning:b4ab8cdc992c306d6baf205ff1ab346317c3cffa4f2ca445e852ad1e644e5f08 -->
 
 ## Testing Posture
 
@@ -76,3 +84,4 @@
 
 <!-- Project-specific corrections from human feedback. -->
 <!-- Format: NEVER/ALWAYS [behavior] (learned [date]) -->
+- Unit gate rhythm: per-stage human approval at each stage checkpoint per Unit (learned 2026-12-14) <!-- cid:261211-workshop-facilitar-la-re:delivery-planning:c2a327e1009648341997867b8ed1a3e39cb01d7b46899981c2f52bf89fd3e0c2 -->

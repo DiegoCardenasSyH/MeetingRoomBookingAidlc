@@ -63,11 +63,11 @@
 
 **Q12.** Are there any NFR edge cases for u3-scheduling beyond those above (e.g., very large booking lists passed to checkOverlap, extreme time ranges, timezone edge cases)?
 
-[Answer]: Yes — specify the edge cases
+[Answer]: Yes — (a) very large lists of existing reservations (define O(n) behavior and document that the caller must filter by time window before invoking), (b) extreme ranges (very distant years, durations spanning decades → reject or constrain), (c) DST and offset changes within the organization's time zone (UTC normalization is already covered in FD Q9, but ensure transitions are tested), (d) dates in the past and ranges where start == end, (e) null/malformed inputs → result in a deterministic error rather than an unhandled exception, (f) integer overflow in duration calculations
 
 ## Consolidated Summary Confirmation
 
 - Looks correct
 - Request changes
 
-[Answer]:
+[Answer]: Looks correct

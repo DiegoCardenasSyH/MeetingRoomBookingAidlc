@@ -1,11 +1,12 @@
 # Unit Test Instructions — u1-auth (AuthUnit)
 
 > Testing Contract: test-after (implement → test per layer), strategy Minimal, workshop scope
-> Framework: vitest ^1 with `@vitest/coverage-v8`; Testcontainers for PostgreSQL integration tests
+> Framework: vitest (workspace, ^2.1.0 per the monorepo root pin) with `@vitest/coverage-v8`; Testcontainers for PostgreSQL integration tests
+> Layout: npm-workspaces monorepo — this unit lives at `apps/api/` in `repos/meeting-room-booking-app/` (integration approved 2026-12-14)
 
 ## Test framework setup
 
-- `vitest.config.ts` in `repos/meeting-room-booking-app/` defines two projects: `unit` (`tests/unit/**/*.test.ts`, no I/O, pure domain + fastify inject) and `integration` (`tests/integration/**/*.test.ts`, Testcontainers PostgreSQL 16)
+- Root `vitest.workspace.ts` (the leader's) discovers `apps/*/vitest.config.ts`; `apps/api/vitest.config.ts` defines two projects: `unit` (`apps/api/tests/unit/**/*.test.ts`, no I/O, pure domain + fastify inject) and `integration` (`apps/api/tests/integration/**/*.test.ts`, Testcontainers PostgreSQL 16)
 - `@node-rs/bcrypt` used in tests exactly as in production (cost 12)
 - Testcontainers pulls `postgres:16` — Docker must be available on the machine running integration tests (same prerequisite as the staging VM)
 
@@ -14,11 +15,11 @@
 Exact commands, runnable as written from the workspace root:
 
 ```
-npm --prefix repos/meeting-room-booking-app run test:unit
-npm --prefix repos/meeting-room-booking-app run test:integration
+npm --prefix repos/meeting-room-booking-app/apps/api run test:unit
+npm --prefix repos/meeting-room-booking-app/apps/api run test:integration
 ```
 
-(`test:unit` → `vitest run --project unit`; `test:integration` → `vitest run --project integration`. Both are scoped to this unit's test directories only.)
+(`apps/api` scripts: `test:unit` → `vitest run --project unit`; `test:integration` → `vitest run --project integration`. Both are scoped to this unit's test directories only.)
 
 ## Expected coverage targets
 

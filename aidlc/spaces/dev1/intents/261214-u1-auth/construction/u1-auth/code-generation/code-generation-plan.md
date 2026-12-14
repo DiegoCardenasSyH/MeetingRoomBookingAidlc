@@ -6,9 +6,9 @@
 
 ## Summary
 
-- Builds: The AuthUnit as a TypeScript/Fastify service — login, token refresh, token validation (AuthServiceV1), account lockout, health/metrics endpoints, per the approved functional, NFR, and infrastructure designs
-- Touches: `repos/meeting-room-booking-app/` — new `src/` (config, domain, adapters, observability), `migrations/`, `tests/`, `Dockerfile`, plus tooling configs (package.json, tsconfig, vitest, eslint, prettier); `README.md` is the person's and stays as-is
-- Tests: 14 tests (Minimal strategy, test-after) — 4 migration/data-model, 4 repository (Testcontainers PostgreSQL), 8 domain/service + API unit tests; 80% line coverage floor is a team rule measured by Build and Test on the full assembled suite
+- Builds: The AuthUnit as a TypeScript/Fastify service — login, token refresh, token validation (AuthServiceV1), account lockout, health/metrics endpoints, per the approved functional, NFR, and infrastructure designs — now integrated into the approved npm-workspaces monorepo at `apps/api/`
+- Touches: `repos/meeting-room-booking-app/` — `apps/api/` (src, migrations, tests, scripts, Dockerfile, .env.example, vitest.config.ts, tsconfig.json, package.json), root configs from `integration/monorepo` (package.json, tsconfig.base.json, vitest.workspace.ts, .gitignore, README.md) plus shared `eslint.config.js`/`prettier.config.js` at root; `README.md` repo copy is the leader's monorepo README
+- Tests: 27 tests (4 migration/data-model + 4 repository integration via Testcontainers; 19 domain/service + API unit) — Minimal strategy, test-after; 80% line coverage floor is a team rule measured by Build and Test on the full assembled suite
 
 ## Traceability (story/requirement → step)
 
@@ -69,8 +69,19 @@
 
 ### Verification hooks
 
-- `npm --prefix repos/meeting-room-booking-app run test:unit` and `npm --prefix repos/meeting-room-booking-app run test:integration` are the unit-scoped commands (exact paths in `unit-test-instructions.md`); lint/typecheck scripts must pass before the build ends (team practice; they are NOT relaxed to make anything pass)
+- `npm --prefix repos/meeting-room-booking-app/apps/api run test:unit` and `npm --prefix repos/meeting-room-booking-app/apps/api run test:integration` are the unit-scoped commands (exact paths in `unit-test-instructions.md`); lint/typecheck scripts must pass before the build ends (team practice; they are NOT relaxed to make anything pass)
 - 80% line coverage floor (team rule): measured by Build and Test on the full assembled suite — a Unit-scoped run does not judge it; this plan keeps the threshold configured from Step 2 onward
+
+### Monorepo integration (Steps 13–18, requested by the project lead 2026-12-14)
+
+The lead adopted an npm-workspaces monorepo (branch `integration/monorepo`, recorded in the main intent's `unit-of-work.md` § Repository Layout and `bolt-plan.md` § Monorepo integration): service Units live in `apps/api/`, the scheduling library in `packages/scheduling/`, shared root config, single `package-lock.json`. u1-auth rebases onto it; code moves by `git mv` with implementations and tests unchanged. The person approved the adaptation plan in chat before execution.
+
+- [x] **Step 13 — Preserve existing work & merge the integration branch.** Commit the pre-integration AuthUnit implementation on `u1-auth` (no push), then `git merge origin/integration/monorepo`: adopt the leader's root `package.json`, `tsconfig.base.json`, `vitest.workspace.ts`, `.gitignore` and monorepo `README.md`; the unit's own root configs are removed, never merged into the leader's.
+- [x] **Step 14 — Relocate the unit by `git mv`.** `src/` → `apps/api/src/`, `migrations/` → `apps/api/migrations/`, `tests/` → `apps/api/tests/`, `scripts/` → `apps/api/scripts/`, `Dockerfile`/`.dockerignore`/`.env.example`/`vitest.config.ts`/`tsconfig*.json` → `apps/api/`; `lefthook.yml`, `eslint.config.js`, `prettier.config.js` to the repo root (the leader's `lint: eslint .` ships no ESLint config; ours moves up rather than duplicating). Relative imports inside the unit are unchanged.
+- [x] **Step 15 — Workspace package.** New `apps/api/package.json` (`@mrbooking/api`): existing runtime deps (fastify ^4, pg ^8, jose ^5, @node-rs/bcrypt ^1, zod ^3, prom-client ^15, pino ^8), dev deps `@testcontainers/postgresql` and `@vitest/coverage-v8` (kept out of the leader's root package.json), scripts `build`, `test:unit`, `test:integration`, `lint`, `typecheck`; `apps/api/tsconfig.json` extends `../../tsconfig.base.json`. Install once from the repo root (single lockfile); vitest moves ^1 → ^2.1.0 per the leader's root pin (C1) — tests adjusted only as far as the run demands, logic untouched.
+- [x] **Step 16 — Build/deployment adaptation.** Dockerfile build context `apps/api` (paths adjusted, multi-stage/non-root/healthcheck unchanged); root-generated `dist/`, `coverage/`, `node_modules/` stay version-control-excluded per the leader's `.gitignore` (C3: that file's `.env.*` pattern also ignores `.env.example` — flagged to the lead, not changed here).
+- [x] **Step 17 — Re-run verification.** `test:unit`, `test:integration`, `lint`, `typecheck`, `build` for apps/api all green with the monorepo layout.
+- [x] **Step 18 — Artifact updates.** Regenerate `source-manifest.json` (paths under `apps/api/…`), update `traceability.json` targets, revise `unit-test-instructions.md` commands, record the integration in `code-summary.md`.
 
 ## Testing Contract
 

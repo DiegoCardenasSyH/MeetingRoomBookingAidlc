@@ -1,0 +1,24 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-auth",
+  "version": 1,
+  "writes": [
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/migrations/" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/tests/" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/scripts/" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/package.json" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/tsconfig.json" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/tsconfig.typecheck.json" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/vitest.config.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/vitest.projects.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/Dockerfile" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/.dockerignore" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/.env.example" },
+    { "repo": "meeting-room-booking-app", "path": "eslint.config.js" },
+    { "repo": "meeting-room-booking-app", "path": "prettier.config.js" },
+    { "repo": "meeting-room-booking-app", "path": "lefthook.yml" },
+    { "repo": "meeting-room-booking-app", "path": ".gitignore" },
+    { "repo": "meeting-room-booking-app", "path": "package-lock.json" }
+  ]
+}

@@ -48,7 +48,7 @@
 
 - **Unit Ownership**: team
 
-- **Home Location**: local
+- **Home Location**: git@github-work:DiegoCardenasSyH/MeetingRoomBookingAidlcApp.git
 
 - **Unit Gate Rhythm**: per-stage
 

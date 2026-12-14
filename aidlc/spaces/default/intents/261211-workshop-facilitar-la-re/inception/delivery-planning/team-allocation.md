@@ -2,177 +2,117 @@
 
 > **Stage**: Delivery Planning (Inception)
 > **Scope**: Workshop (22 stages, splits into Units)
-> **Team Model**: Several teams/people — each developer owns a Unit, assisted by their code agent. Serial execution.
+> **Team Model**: Multiple independent developers; team ownership; Units claimed dynamically from own workspace with own AI agent; no pre-assignment; leader coordinates plan but does not take first Unit.
+> **Integration Branch**: `main` (GitHub Flow — feature branches from `main`, merge via Pull Request)
 
 ---
 
-## Program Board (Bolt → Developer Assignment)
+## Team Model: Team Ownership, Dynamic Unit Claiming
 
-Each Bolt is owned by a human developer, assisted by their AI code agent (`aidlc-developer-agent`). The developer acts as the **driver**; the AI agent acts as **navigator/researcher** pair. A separate **integration lead** reviews and merges PRs.
+Unit ownership is **team**. Units sit in a claimable pool. Any developer takes an available Unit from their own workspace using their own AI agent. There is **no pre-assignment** of developers to Units or Bolts. The leader coordinates the plan and the Bolt sequence but does not automatically take the first Unit.
 
-| Bolt | Primary Unit | Developer (Owner) | AI Agent Assistant | Integration Lead (PR Review/Approve) |
-|------|--------------|-------------------|---------------------|--------------------------------------|
-| **Bolt 1** | U4 BookingUnit (walking skeleton, mocked U2, U1, U5) | **[TBD: Developer Name]** | `aidlc-developer-agent` | **[TBD: Integration Lead Name]** |
-| **Bolt 2** | U1 AuthUnit | **[TBD: Developer Name]** | `aidlc-developer-agent` | **[TBD: Integration Lead Name]** |
-| **Bolt 3** | U2 RoomUnit | **[TBD: Developer Name]** | `aidlc-developer-agent` | **[TBD: Integration Lead Name]** |
-| **Bolt 4** | U3 SchedulingUnit (library) | **[TBD: Developer Name]** | `aidlc-developer-agent` | **[TBD: Integration Lead Name]** |
-| **Bolt 5** | U5 AuditUnit | **[TBD: Developer Name]** | `aidlc-developer-agent` | **[TBD: Integration Lead Name]** |
+**Concurrency**: Units with no pending dependencies (U1 AuthUnit, U3 SchedulingUnit) can be developed concurrently by independent developers. Dependent Units (U2, U5 after U1; U4 after U1+U2+U3+U5) become claimable once their dependencies are complete.
 
-> **Note**: Developer names and integration lead to be filled in before Construction starts. Each developer works in their own environment (branch/worktree) and opens PRs for review.
+---
+
+## Unit → Bolt Mapping (One Bolt per Unit)
+
+| Bolt | Unit | Kind | Depends On | Claimable When | Primary AI Agent |
+|------|------|------|------------|----------------|------------------|
+| **Bolt U1** | U1 AuthUnit | `service` | — | Immediately | `aidlc-developer-agent` (developer's own agent) |
+| **Bolt U3** | U3 SchedulingUnit | `library` | — (build-time to U4) | Immediately | `aidlc-developer-agent` (developer's own agent) |
+| **Bolt U2** | U2 RoomUnit | `service` | U1 AuthUnit | After U1 complete | `aidlc-developer-agent` (developer's own agent) |
+| **Bolt U5** | U5 AuditUnit | `service` | U1 AuthUnit | After U1 complete | `aidlc-developer-agent` (developer's own agent) |
+| **Bolt U4** | U4 BookingUnit | `service` | U1, U2, U3, U5 | After all deps complete | `aidlc-developer-agent` (developer's own agent) |
+
+> **Note**: No developer names are pre-assigned. Developers claim Units dynamically as they become available. Each developer works in their own workspace with their own AI agent and opens PRs to `main` for review.
 
 ---
 
 ## Roles & Responsibilities
 
-### Developer (Owner) — Driver
+### Developer (Unit Claimant) — Driver
+- Claims an available Unit from the team pool (unit-major)
+- Works in their own workspace with their own AI agent
 - Owns the Unit end-to-end: design, implementation, tests, documentation
 - Writes code, makes design decisions, runs local verification
-- Opens PR when Definition of Done is met locally
+- Opens PR to `main` when Definition of Done is met locally
 - Responds to review feedback, iterates until approved
 
-### AI Agent Assistant (`aidlc-developer-agent`) — Navigator / Researcher
+### AI Agent (`aidlc-developer-agent`) — Navigator / Researcher
 - **Navigator**: Reviews code in real-time, suggests improvements, catches edge cases, ensures alignment with contracts/architecture
 - **Researcher**: Investigates library options, DB syntax, security patterns, performance considerations
 - **Pair programming**: Works interactively with the developer in their IDE/terminal
-- Does **not** own the code — developer is the responsible party
+- Does **not** own the code — the developer is the responsible party
 
-### Integration Lead — PR Review & Merge
+### Leader — Plan Coordination
+- Coordinates the Bolt plan and Unit sequence
+- Does **not** automatically take the first Unit — Units are claimed dynamically by developers
+- Tracks which Units are claimable, claimed, and blocked by dependencies
+- Coordinates dependency transitions (e.g., U2/U5 become claimable after U1; U4 becomes claimable after U1+U2+U3+U5)
+- Ensures per-stage gate rhythm is honored (human approval at each Unit stage checkpoint)
+
+### Reviewer — PR Review & Merge
 - Reviews PRs for: correctness, contract compliance, test coverage, security, maintainability
 - Runs integration verification (pulls branch, runs full test suite)
-- Approves and merges to `develop` (integration branch)
-- Coordinates mock replacement across Bolts (e.g., Bolt 1 → Bolt 2/3/5 transitions)
-- **One integration lead for all Bolts** (or rotating, but consistent)
+- Approves and merges to `main` (integration branch)
+- Maintains per-stage gate rhythm
 
 ---
 
-## Per-Bolt Developer Focus
-
-### Bolt 1: Walking Skeleton — U4 BookingUnit
-**Developer**: **[TBD]**
-
-**Objective**: Deliver end-to-end booking flow with mocked dependencies
-
-| Focus Area | Developer Owns | AI Agent Assists With |
-|------------|----------------|----------------------|
-| Booking endpoints (availability, create, cancel, list, detail) | ✅ | Code gen, test scaffolding |
-| SchedulingKernel integration (build-time link) | ✅ | Overlap logic review, TDD for U3 functions |
-| Mocked RoomUnit (in-memory room data) | ✅ | Mock design, contract alignment |
-| Mocked AuthUnit (test header middleware) | ✅ | Middleware pattern, test scenarios |
-| Mocked AuditUnit (in-memory audit store) | ✅ | Transaction boundary simulation |
-| Idempotency key enforcement | ✅ | DB constraint design, collision tests |
-| Config endpoints (business hours, rate limit) | ✅ | ConfigComponent integration |
-| **Integration tests**: full flow (availability → book → cancel) | ✅ | Test orchestration, edge case generation |
-
-**Mock Replacement Coordination**: Developer documents mock interfaces clearly so Bolt 2/3/5 developers can replace them seamlessly.
-
----
-
-### Bolt 2: U1 AuthUnit
-**Developer**: **[TBD]**
-
-**Objective**: Solid authentication foundation; replaces Bolt 1's mocked auth
-
-| Focus Area | Developer Owns | AI Agent Assists With |
-|------------|----------------|----------------------|
-| `POST /auth/login` — JWT access + refresh tokens | ✅ | JWT library selection, token structure |
-| `POST /auth/refresh` — token rotation | ✅ | Rotation logic, security review |
-| `AuthComponent.validateToken(token)` middleware | ✅ | Middleware pattern, error handling |
-| Role extraction & enforcement (admin 403) | ✅ | RBAC patterns, test cases |
-| Rate limit config (ConfigComponent) | ✅ | Config integration |
-| Dev signing keys / secrets manager integration | ✅ | Key management patterns |
-| **Integration test**: Replace Bolt 1's test header with real JWT on all U4 endpoints | ✅ | Migration test design |
-
-**Handoff to Bolt 1**: Provides real `AuthComponent` that Bolt 1's mocked middleware is swapped for. Coordinates with integration lead.
-
----
-
-### Bolt 3: U2 RoomUnit
-**Developer**: **[TBD]**
-
-**Objective**: Room catalog management; replaces Bolt 1's mocked RoomUnit
-
-| Focus Area | Developer Owns | AI Agent Assists With |
-|------------|----------------|----------------------|
-| Room entity + repository | ✅ | ORM mapping, migration |
-| Admin CRUD: create, read, update, soft-delete | ✅ | REST patterns, validation |
-| Employee queries: list, detail | ✅ | Query optimization |
-| Soft-delete blocked by active bookings | ✅ | Conflict detection logic |
-| Seed script (5-10 rooms at deploy) | ✅ | Idempotent seed design |
-| `RoomComponent.getRooms()` for U4 | ✅ | Contract compliance |
-| `RoomComponent.getBookings(roomId, start, end)` for U4 | ✅ | Overlap data shape |
-| **Integration test**: Replace Bolt 1's in-memory room data with real U2 calls in U4 | ✅ | Migration test design |
-
-**Depends On**: Bolt 2 (U1 AuthUnit for admin token validation)
-
----
-
-### Bolt 4: U3 SchedulingUnit (Library)
-**Developer**: **[TBD]**
-
-**Objective**: Pure scheduling logic with 100% TDD coverage
-
-| Focus Area | Developer Owns | AI Agent Assists With |
-|------------|----------------|----------------------|
-| `validateBusinessHours(start, end, config)` | ✅ | Timezone handling, holiday calendar |
-| `checkOverlap(roomId, start, end, existingBookings)` | ✅ | tsrange intersection logic, edge cases |
-| `computeAvailability(roomIds, start, end, existingBookings)` | ✅ | Free/busy algorithm, performance |
-| Adjacent booking semantics (end-exclusive) | ✅ | Boundary test generation |
-| Pure functions — no side effects, no DB, no external deps | ✅ | Architecture enforcement |
-| **100% unit test coverage (TDD — test-first)** | ✅ | Test case generation, mutation testing |
-| Semantic versioning (`SchedulingKernelV1`, `V2`, ...) | ✅ | Versioning strategy |
-
-**Consumed By**: Bolt 1 (U4) at build time — library linked during U4 compilation.
-
----
-
-### Bolt 5: U5 AuditUnit
-**Developer**: **[TBD]**
-
-**Objective**: Immutable audit trail with transactional consistency; replaces Bolt 1's mocked audit
-
-| Focus Area | Developer Owns | AI Agent Assists With |
-|------------|----------------|----------------------|
-| `AuditLog` entity + append-only repository | ✅ | Schema design, immutability enforcement |
-| `AuditComponent.logEvent(event)` — sync call from U4 in same TX | ✅ | Transaction boundary, error handling |
-| `GET /audit` — paginated, filterable (admin only) | ✅ | Query performance, filter design |
-| Event types: `BookingCreated` (idempotencyKey), `BookingCancelled` (cancelledBy, reason) | ✅ | Event schema, correlation |
-| **Integration test**: Replace Bolt 1's in-memory audit store with real U5 (DB transaction) | ✅ | Migration test design |
-
-**Depends On**: Bolt 2 (U1 AuthUnit for admin token validation)
-
----
-
-## Execution Model: Serial, Unit-Major, Checkpoints Enabled
+## Execution Model: Unit-Major, Per-Stage Gate Rhythm, Main Branch
 
 | Setting | Value | Rationale |
 |---------|-------|-----------|
-| **Construction Iteration** | `unit-major` | One Unit at a time through all design stages + Code Gen |
-| **Construction Execution** | `serial` | One Bolt at a time; each verified before next starts |
-| **Checkpoints** | `enabled` | Human approval at each Bolt completion |
-| **Branching** | Feature branches from `develop` | Per project.md: GitFlow-like, `develop` is integration branch |
-| **Merge** | PR → `develop` after integration lead approval | GitHub Flow with mandatory review |
+| **Construction Iteration** | `unit-major` | One Unit at a time through all design stages + Code Generation |
+| **Unit Ownership** | `team` | Units claimed dynamically from shared pool; no pre-assignment |
+| **Unit Gate Rhythm** | `per-stage` | Human approval at each stage checkpoint per Unit |
+| **Walking Skeleton** | `off` | No gated skeleton; independent Units develop without blocking |
+| **Integration Branch** | `main` | GitHub Flow — feature branches from `main`, merge via PR |
+| **Merge** | PR → `main` after review | Main is always deployable |
 
-### Workflow Per Bolt
+### Workflow Per Unit
 
-1. **Developer** checks out feature branch from `develop` (e.g., `feat/bolt-1-booking-skeleton`)
-2. **Developer + AI Agent** implement Unit per Definition of Done
-3. **Developer** runs local verification (`npm test && npm run lint && npm run typecheck` — or equivalent for chosen stack)
-4. **Developer** opens PR to `develop`
-5. **Integration Lead** reviews PR (code + runs integration verification)
-6. **Integration Lead** approves & merges to `develop`
-7. **Checkpoint**: Bolt marked complete; next Bolt starts
+1. **Developer** claims an available Unit from the team pool (unit-major, team ownership)
+2. **Developer** works in their own workspace with their own AI agent
+3. **Developer** implements Unit per Definition of Done
+4. **Developer** runs local verification (verification command per checkpoint)
+5. **Developer** opens PR to `main`
+6. **Reviewer** reviews PR (per-stage gate rhythm)
+7. **Reviewer** approves & merges to `main`
+8. **Checkpoint**: Unit marked complete; dependent Units become claimable
 
 ---
 
-## Mock Replacement Coordination
+## Per-Unit Focus
 
-| Mock (Bolt 1) | Replaced In | By Developer | Coordination |
-|---------------|-------------|--------------|--------------|
-| U2 RoomUnit (in-memory room data) | Bolt 3 | **[TBD: Bolt 3 Developer]** | Bolt 1 developer documents `RoomComponent` interface; Bolt 3 implements it |
-| U1 AuthUnit (test header middleware) | Bolt 2 | **[TBD: Bolt 2 Developer]** | Bolt 1 developer documents middleware signature; Bolt 2 implements real JWT validation |
-| U5 AuditUnit (in-memory audit store) | Bolt 5 | **[TBD: Bolt 5 Developer]** | Bolt 1 developer documents `AuditComponent.logEvent` interface; Bolt 5 implements real DB transaction |
+### Bolt U1: AuthUnit (`u1-auth`)
+- **Claimable**: Immediately (Set 1)
+- **Focus**: JWT issuance/validation/refresh, role extraction, admin protection
+- **Blocks**: U2 (admin auth), U4 (token validation), U5 (admin auth)
 
-**Integration Lead** oversees all three replacements and verifies no regressions in Bolt 1's functionality after each replacement.
+### Bolt U3: SchedulingUnit (`u3-scheduling`)
+- **Claimable**: Immediately (Set 1)
+- **Focus**: Pure scheduling logic — business hours, overlap detection, availability computation
+- **Blocks**: U4 (build-time link)
+
+### Bolt U2: RoomUnit (`u2-room`)
+- **Claimable**: After U1 complete (Set 2)
+- **Focus**: Room CRUD (admin), queries (employee), soft-delete, `getRooms()`/`getBookings()` for U4
+- **Depends On**: U1
+- **Blocks**: U4
+
+### Bolt U5: AuditUnit (`u5-audit`)
+- **Claimable**: After U1 complete (Set 2)
+- **Focus**: AuditLog entity, `logEvent()` in same TX as booking, `GET /audit` admin query
+- **Depends On**: U1
+- **Blocks**: U4
+
+### Bolt U4: BookingUnit (`u4-booking`)
+- **Claimable**: After U1 + U2 + U3 + U5 complete (Set 3)
+- **Focus**: Booking create/cancel/list/detail, availability query, config endpoints
+- **Depends On**: U1, U2, U3, U5
+- **Blocks**: none (final Unit)
 
 ---
 
@@ -180,10 +120,10 @@ Each Bolt is owned by a human developer, assisted by their AI code agent (`aidlc
 
 If formal Team Formation (stage 1.5) is run for a future increment, the structure would map to Team Topologies:
 
-| Team Type | Composition | Interaction Mode | Bolts |
+| Team Type | Composition | Interaction Mode | Units |
 |-----------|-------------|------------------|-------|
 | **Stream-Aligned** | 5-9 people (dev, test, ops, UX) | Owns full lifecycle | All |
-| **Enabling** | Coaches for TDD, security, observability | Time-boxed engagement | Bolt 2 (security), Bolt 4 (TDD) |
+| **Enabling** | Coaches for TDD, security, observability | Time-boxed engagement | U2 (security), U4 (TDD domain logic) |
 | **Platform** | Provides DB, auth, CI/CD as services | X-as-a-Service | All (infra dependencies) |
 
-Until then, the **Several teams/people** model applies: one developer per Unit, one integration lead, AI agent assistance throughout.
+Until then, the **team ownership, dynamic claiming** model applies: one developer per Unit claimed from the pool, leader coordinates but does not take first Unit.

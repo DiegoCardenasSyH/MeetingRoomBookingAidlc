@@ -11,14 +11,14 @@
 
 **Team's previously affirmed practice** (team.md): GitHub Flow — feature branches from `main`, merge via PR without mandatory squash, `main` always deployable.
 
-**Affirmed for this project** — **GitFlow-like (long-lived `develop` branch)**:
+**Affirmed for this project** — **GitHub Flow (main as integration branch)**:
 
-- Feature branches from `develop`, merge via pull request
-- Long-lived `develop` branch serves as the integration branch; all feature work merges into `develop`
-- `main` is reserved for releases and hotfixes; hotfixes branch from `main` and merge back to both `main` and `develop`
-- **Integration branch**: develop
+- Feature branches from `main`, merge via pull request
+- Long-lived `main` branch serves as the integration branch; all feature work merges into `main`
+- `main` is always deployable; hotfixes branch from `main` and merge back to `main`
+- **Integration branch**: main
 
-**Rationale**: The team chose a GitFlow-like model with a long-lived `develop` branch for this workshop project. This differs from the team's previously affirmed GitHub Flow (in team.md). The `develop` branch accumulates feature work and serves as the staging ground; `main` receives only release cuts and hotfixes. This provides a clear separation between ongoing development and production-ready code.
+**Rationale**: The team uses GitHub Flow for this workshop project. Feature branches are created from `main` and merged back via Pull Requests. `main` is the integration branch and is always deployable.
 
 ---
 
@@ -73,11 +73,11 @@
 
 **Affirmed for this project** — **Staging on merge, production manual approval**:
 
-- Staging deployments trigger automatically on merge to `develop` (the integration branch)
+- Staging deployments trigger automatically on merge to `main` (the integration branch)
 - Production deployments require manual approval (tech lead + product owner sign-off) in the CD platform's environment protection
 - Team may graduate to continuous deployment to production once test coverage and observability are proven
 
-**Rationale**: Matches team's affirmed practice and org default. Appropriate for a workshop project that will have a staging environment for validation before production. Note: staging deploys on merge to `develop` (not `main`) since `develop` is the integration branch.
+**Rationale**: Matches team's affirmed practice and org default. Appropriate for a workshop project that will have a staging environment for validation before production. Note: staging deploys on merge to `main` since `main` is the integration branch.
 
 ---
 

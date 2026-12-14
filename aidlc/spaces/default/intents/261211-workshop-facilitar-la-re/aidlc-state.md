@@ -8,7 +8,7 @@
 - **Scope**: workshop
 - **Plan**: tailored plan
 - **Start Date**: 2026-12-11T15:35:38Z
-- **State Version**: 8
+- **State Version**: 9
 - **Active Agent**: aidlc-delivery-agent
 - **Worktree Path**:
 - **Bolt Refs**:
@@ -43,6 +43,14 @@
 - **Construction Checkpoints**: enabled
 - **Construction Iteration**: unit-major
 - **Construction Execution**: serial
+
+- **Skeleton Stance**: off
+
+- **Unit Ownership**: team
+
+- **Home Location**: local
+
+- **Unit Gate Rhythm**: per-stage
 
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->

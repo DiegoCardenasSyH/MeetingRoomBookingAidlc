@@ -58,7 +58,7 @@
 <!-- Format: - NEVER [behavior] (affirmed [date]) -->
 <!-- Example: - NEVER throw exceptions across service layer boundaries (affirmed 2026-05-17) -->
 
-- NEVER merge feature branches directly to `main` (affirmed 2026-12-11)
+- NEVER push directly to `main`; all feature work merges via Pull Request (affirmed 2026-12-11)
 
 - NEVER bypass staging deployment gate (affirmed 2026-12-11)
 
@@ -68,9 +68,9 @@
 <!-- Format: - ALWAYS [behavior] (affirmed [date]) -->
 <!-- Example: - ALWAYS use Result<T,E> for fallible operations in service layer (affirmed 2026-05-17) -->
 
-- ALWAYS use `develop` as the integration branch for feature work; feature branches merge into `develop` (affirmed 2026-12-11)
+- ALWAYS use `main` as the integration branch for feature work; feature branches merge into `main` (affirmed 2026-12-11)
 
-- ALWAYS merge to `main` only for release cuts and hotfixes (affirmed 2026-12-11)
+- ALWAYS keep `main` deployable; hotfixes branch from `main` and merge back to `main` (affirmed 2026-12-11)
 
 ## Corrections
 

@@ -563,3 +563,176 @@
 **Questions Digest**: {"file":"aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/functional-design-questions.md","entries":{"What your documents already answer":"28de13e9c4decd92","Questions":"f2c9c7f2b4f337d1","Consolidated Summary Confirmation":"27083e0822ed678b"}}
 
 ---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T20:59:57Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4732e1fa
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T20:59:57Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4732e1fa
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/entities.md
+**Duration ms**: 169
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T20:59:57Z
+**Event**: SENSOR_FIRED
+**Fire id**: 203eb1ed
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T20:59:57Z
+**Event**: SENSOR_PASSED
+**Fire id**: 203eb1ed
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/rules.md
+**Duration ms**: 163
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T20:59:57Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7ec0fadc
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T20:59:57Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7ec0fadc
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/functional-spec.md
+**Duration ms**: 162
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T20:59:58Z
+**Event**: SENSOR_FIRED
+**Fire id**: 288b6aa0
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T20:59:58Z
+**Event**: SENSOR_PASSED
+**Fire id**: 288b6aa0
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/traceability.json
+**Duration ms**: 156
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T20:59:58Z
+**Event**: SENSOR_FIRED
+**Fire id**: 652c7f95
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T20:59:58Z
+**Event**: SENSOR_PASSED
+**Fire id**: 652c7f95
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/entities.md
+**Duration ms**: 188
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T20:59:58Z
+**Event**: SENSOR_FIRED
+**Fire id**: a710f04b
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T20:59:59Z
+**Event**: SENSOR_PASSED
+**Fire id**: a710f04b
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/traceability.json
+**Duration ms**: 158
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-14T20:59:59Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: functional-design
+**Next Stage**: nfr-requirements
+**Brief Digest**: none
+**Sensor State**: required-sections@aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/entities.md=passed; required-sections@aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/rules.md=passed; required-sections@aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/functional-spec.md=passed; required-sections@aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/traceability.json=passed; upstream-coverage@aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/entities.md=passed; traceability@aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/traceability.json=passed
+**Open Decisions**: 0
+**Question Id**: 6c629891
+**Question Type**: gate
+**Question Chat**: ses_d89b54e4effekpIrra6wBDahGk
+**Question Shows**: sha256:adf6cbb2e0ad2ff019d0752105008b305a5464bc067b01aeaaa3397f72f700e8
+**Recovered**: true
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-14T20:59:59Z
+**Event**: GATE_APPROVED
+**Stage**: functional-design
+**User Input**: Approve
+**Person Reply**: 1.
+**Message Id**: 9c084188
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/functional-spec.md","id":"R-01","fingerprint":"sha256:92220c9493760e1b9b39a7925f24257252e74e8f5a6e8219a913cc489fdbcecf","status":"Accepted risk","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-booking/56a441f179ad0c1c/1.json","digest":"sha256:376eb4281b8d06be144e9be921dd532e24e2d13ad3785c410638db2f1fe904f1"}},{"artifact":"aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/functional-spec.md","id":"R-02","fingerprint":"sha256:00cab58b2f750464762596140d9dc82a96bad1d1e8d36906c75242f4ff20356a","status":"Accepted risk","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-booking/56a441f179ad0c1c/1.json","digest":"sha256:376eb4281b8d06be144e9be921dd532e24e2d13ad3785c410638db2f1fe904f1"}},{"artifact":"aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/functional-spec.md","id":"R-03","fingerprint":"sha256:53c0b3913bc5aa261ccba0e7f2ea0620d2517de6faad39b5bd0293193b8c1c7a","status":"Accepted risk","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-booking/56a441f179ad0c1c/1.json","digest":"sha256:376eb4281b8d06be144e9be921dd532e24e2d13ad3785c410638db2f1fe904f1"}},{"artifact":"aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/functional-spec.md","id":"R-04","fingerprint":"sha256:0c60eb4ec5f729a89bdc8cc633a8b46714edb3538d68ea6c37c55f542c3e5add","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-booking/56a441f179ad0c1c/1.json","digest":"sha256:376eb4281b8d06be144e9be921dd532e24e2d13ad3785c410638db2f1fe904f1"}},{"artifact":"aidlc/spaces/dev1/intents/261214-u4-booking/construction/u4-booking/functional-design/functional-spec.md","id":"R-05","fingerprint":"sha256:e605cb3b9e82fc11a350392e32194eea9803afb4c75336c6004633d6dc4f388c","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u4-booking/56a441f179ad0c1c/1.json","digest":"sha256:376eb4281b8d06be144e9be921dd532e24e2d13ad3785c410638db2f1fe904f1"}}]}
+**Brief Digest**: none
+**Git Name**: Diego dev 1
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-12-14T20:59:59Z
+**Event**: STAGE_COMPLETED
+**Stage**: functional-design
+**Validation Basis**: {"graphContract":"sha256:9bcda5bd8a06c0847db3e05cd9c841a992450b498f36fead53d3737b78517a4e","inputs":[{"artifact":"components","contentHash":"sha256:d0de3d76ba82c2d32842aa3371cfb54f2525c151365de2c6848c3c96fb7dcbb4","instanceCount":1,"presentCount":1,"producer":"domain-design","required":true,"structureHash":"sha256:cfa8837cc502470552c7c0772b6b9418c28c4ead4886c4bb8b701b3554949678"},{"artifact":"contract-summary","contentHash":"sha256:5526abfe14ced969da2842ad9651d1c3e578fb933d50ccd3ea1ecb98957a9a9c","instanceCount":1,"presentCount":1,"producer":"contract-design","required":false,"structureHash":"sha256:7187af736fe43d47617020146b4f0caa7030706eda1facc2406d2e1acf614862"},{"artifact":"requirements","contentHash":"sha256:40b259bd2e36e56620ea6371faf9a59d13c3c52dd825d7f24fcc95d98a478e95","instanceCount":1,"presentCount":1,"producer":"requirements-analysis","required":true,"structureHash":"sha256:3f40caac89026821ab3e6968f40ae229bb88c57349673d237e7e7c87de284984"},{"artifact":"stories","contentHash":"sha256:4214bb230292e4663a52e954f20c72a042e5910f117ff92212184d9b3e00066c","instanceCount":1,"presentCount":1,"producer":"user-stories","required":false,"structureHash":"sha256:130ecd2670b507718371711ee2712fbc9dfb7dc53d448daa37e5f1244b74a412"},{"artifact":"unit-of-work-story-map","contentHash":"sha256:e16fc186e49ea39bbb4f1548fa8e73addb966d357ed1f7ff7062feadb452791f","instanceCount":1,"presentCount":1,"producer":"units-generation","required":false,"structureHash":"sha256:69928e59566bbf4bbc18dbd9ef480350dc725689b995ae2c3197d79959031e8b"},{"artifact":"unit-of-work","contentHash":"sha256:348a735edf140aae80188d8d83282104c7d43a90ae5aef1eb93569fa074a6776","instanceCount":1,"presentCount":1,"producer":"units-generation","required":true,"structureHash":"sha256:72f82f536ea8ce1757d2ff7235c3102768167db325d79e9b6b85305bd5a2df5c"}],"outputs":[{"artifact":"entities","contentHash":"sha256:02fe4d461e8ddf0581b3fd268091a34e4a8805bc752252b91fc48a6a0401799f","instanceCount":1,"presentCount":1,"producer":"functional-design","required":true,"structureHash":"sha256:f236e09f008090c1a4dcd1354c735ddbab4d04d25c97be31e3491d752fa7b1fb"},{"artifact":"functional-spec","contentHash":"sha256:c02555d586c5434d46cd03514b981b5d9ae37a9e69aca2092cffbb91548bc77b","instanceCount":1,"presentCount":1,"producer":"functional-design","required":true,"structureHash":"sha256:59c35bb6269851ce23880c6da422a7da338886e7b33be55137c995012a81154a"},{"artifact":"rules","contentHash":"sha256:964723961edcc763304a64556f68ed21199d5ffe4ba9de46eaf09906cafb7159","instanceCount":1,"presentCount":1,"producer":"functional-design","required":true,"structureHash":"sha256:a0b8d7bff8fe9883659ebbcbcef978b8623335f7ab36084d73c13b7c132f00c6"},{"artifact":"traceability","contentHash":"sha256:15f34444e21533f3a10fc7c1106a0c22755fa7d245bb62e05cfde2c1f27eb195","instanceCount":1,"presentCount":1,"producer":"functional-design","required":true,"structureHash":"sha256:516879cf263ebbd3ae4702705b3696e0205f053fe46f5d2de92bfbe663f521c1"}],"projectType":"greenfield","schema":3}
+**Details**: Stage Functional Design approved by gate
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-14T20:59:59Z
+**Event**: STAGE_STARTED
+**Stage**: nfr-requirements
+**Agent**: aidlc-architect-agent
+**Answer Mode**: file (reused from functional-design)
+
+---

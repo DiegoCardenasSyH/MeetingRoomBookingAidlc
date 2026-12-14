@@ -1125,3 +1125,330 @@
 **Questions Digest**: {"file":"aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/infrastructure-design-questions.md","entries":{"Q1":"057e5b6b7de55c2e","Q2":"ea3b2951aba7f3bf","Q3":"0e9bc85e3793372c","Q4":"fc02795ac6648305","Q5":"a001d2220d4ab58c"}}
 
 ---
+
+## Question Answered
+**Timestamp**: 2026-12-14T17:36:39Z
+**Event**: QUESTION_ANSWERED
+**Stage**: infrastructure-design
+**Details**: Q1: B (own CI workflow scoped to scheduling/ path, required check for monolith pipeline); Q2: A (lint + type-check + tests with 80% coverage floor + timing assertion required on PR, no security scan); Q3: A (CI stamps v1.x.y tag on merge, no publishing); Q4: A (git revert on main, re-run same gates); Q5: B (no secrets, but record runner/toolchain prerequisites)
+**Unit**: u3-scheduling
+**Person Reply**: done
+**Message Id**: 8e987762
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-14T17:36:48Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/nfr-design/memory.md
+**Context**: construction > u3-scheduling > nfr-design > memory.md
+**Summary Authorization Id**: a67c5f09c2273b50e6b0f1d3cc01e1282e5476d4536bcf4bc35cc1b6985f419a
+
+---
+
+## Error Logged
+**Timestamp**: 2026-12-14T17:36:55Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-log
+**Command**: aidlc-log engine log decision --stage infrastructure-design --unit u3-scheduling --checkpoint summary-confirmation --questions-file aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/infrastructure-design-questions.md --decision Does this all look correct before I generate the artifact? --options Looks correct,Request changes
+**Error**: Summary confirmation section in aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/infrastructure-design-questions.md must contain exactly one `[Answer]:` line with a blank value before this command runs.
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-14T17:36:58Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/infrastructure-design-questions.md
+**Context**: construction > u3-scheduling > infrastructure-design > infrastructure-design-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-14T17:37:02Z
+**Event**: DECISION_RECORDED
+**Stage**: infrastructure-design
+**Decision**: Does this all look correct before I generate the artifact?
+**Options**: Looks correct,Request changes
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/infrastructure-design-questions.md
+**Unit**: u3-scheduling
+**Question Id**: ef4dec76
+**Question Type**: summary-confirmation
+**Question Chat**: ses_d8a837964ffelGSpE7kD7gs3iO
+**Question Shows**: sha256:1af3253e9dbc67379599fab6c72665a7132d1311aa24606f1e7e17c6bf7cc43c
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-14T17:37:12Z
+**Event**: HUMAN_TURN
+**Session**: ses_d8a837964ffelGSpE7kD7gs3iO
+**Origin**: person
+**Source**: typed
+**Message Id**: cd99cb90
+**Open Questions**: ef4dec76
+**Questions Digest**: {"file":"aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/infrastructure-design-questions.md","entries":{"Q1":"057e5b6b7de55c2e","Q2":"ea3b2951aba7f3bf","Q3":"0e9bc85e3793372c","Q4":"fc02795ac6648305","Q5":"a001d2220d4ab58c","Consolidated Summary Confirmation":"27083e0822ed678b"}}
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-14T17:37:17Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/infrastructure-design-questions.md
+**Context**: construction > u3-scheduling > infrastructure-design > infrastructure-design-questions.md
+
+---
+
+## Summary Confirmation Recorded
+**Timestamp**: 2026-12-14T17:37:21Z
+**Event**: SUMMARY_CONFIRMATION_RECORDED
+**Stage**: infrastructure-design
+**Details**: Looks correct
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/infrastructure-design-questions.md
+**Questions SHA-256**: d3b68a935fdc3c5f9e3a862756c72fc3eb99606f32022c0cfc9dc0c1932a2357
+**Hash Scope**: confirmed-content-v2
+**Unit**: u3-scheduling
+**Message Id**: cd99cb90
+**Person Reply**: Looks correct
+**Summary Authorization Id**: 98aedb3e95182d46beb45ba5a8064b30e9f798fe0292c927f95744b702dcf5c0
+**Git Name**: Diego Dev 2
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-14T17:37:47Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/cicd-pipeline.md
+**Context**: construction > u3-scheduling > infrastructure-design > cicd-pipeline.md
+**Summary Authorization Id**: 98aedb3e95182d46beb45ba5a8064b30e9f798fe0292c927f95744b702dcf5c0
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-14T17:38:00Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/traceability.json
+**Context**: construction > u3-scheduling > infrastructure-design > traceability.json
+**Summary Authorization Id**: 98aedb3e95182d46beb45ba5a8064b30e9f798fe0292c927f95744b702dcf5c0
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-14T17:38:11Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/memory.md
+**Context**: construction > u3-scheduling > infrastructure-design > memory.md
+**Summary Authorization Id**: 98aedb3e95182d46beb45ba5a8064b30e9f798fe0292c927f95744b702dcf5c0
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-14T17:38:20Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev2/intents/261214-u3-scheduling/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T17:38:23Z
+**Event**: SENSOR_FIRED
+**Fire id**: b9fb9ccb
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u3-scheduling
+**Output path**: aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/cicd-pipeline.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T17:38:23Z
+**Event**: SENSOR_PASSED
+**Fire id**: b9fb9ccb
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u3-scheduling
+**Output path**: aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/cicd-pipeline.md
+**Duration ms**: 174
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T17:38:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: 95f23f2a
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u3-scheduling
+**Output path**: aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T17:38:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: 95f23f2a
+**Sensor ID**: required-sections
+**Stage slug**: infrastructure-design
+**Unit**: u3-scheduling
+**Output path**: aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/traceability.json
+**Duration ms**: 169
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T17:38:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: c9b56def
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Unit**: u3-scheduling
+**Output path**: aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/cicd-pipeline.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T17:38:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: c9b56def
+**Sensor ID**: upstream-coverage
+**Stage slug**: infrastructure-design
+**Unit**: u3-scheduling
+**Output path**: aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/cicd-pipeline.md
+**Duration ms**: 168
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T17:38:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: 48871da9
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Unit**: u3-scheduling
+**Output path**: aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T17:38:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: 48871da9
+**Sensor ID**: traceability
+**Stage slug**: infrastructure-design
+**Unit**: u3-scheduling
+**Output path**: aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/traceability.json
+**Duration ms**: 178
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-14T17:38:25Z
+**Event**: REVIEW_REQUESTED
+**Stage**: infrastructure-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u3-scheduling
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:3e6203a75f47d7a156b8e8376e58d1ffb83d1da3c4e648fe68a9bfaf83b1ce91
+**Request Id**: review:78b13773b48566f7c2ae587900f1ee01
+**Review File**: .aidlc-engine/reviews/infrastructure-design/units/u3-scheduling/ff58c2e9adfdb139/1.78b13773b48566f7c2ae587900f1ee01.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-14T17:38:51Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-14T17:38:57Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: infrastructure-design
+**Tool**: Glob
+**Details**: . (unit u3-scheduling)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-14T17:38:58Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: infrastructure-design
+**Tool**: Glob
+**Details**: . (unit u3-scheduling)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-14T17:39:08Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev2/intents/261214-u3-scheduling/.aidlc-engine/reviews/infrastructure-design/units/u3-scheduling/ff58c2e9adfdb139/1.78b13773b48566f7c2ae587900f1ee01.review.md
+**Context**: .aidlc-engine > reviews > infrastructure-design > units > u3-scheduling > ff58c2e9adfdb139 > 1.78b13773b48566f7c2ae587900f1ee01.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-14T17:39:10Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: chatcmpl-tool-ade302f03a81ab41
+**Review File Digest**: .aidlc-engine/reviews/infrastructure-design/units/u3-scheduling/ff58c2e9adfdb139/1.78b13773b48566f7c2ae587900f1ee01.review.md=10f28172826d38759a8b403eb965cdb4b63086223526db0f1631f5ada789657c
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-14T17:39:15Z
+**Event**: REVIEW_COMPLETED
+**Stage**: infrastructure-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u3-scheduling
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:3e6203a75f47d7a156b8e8376e58d1ffb83d1da3c4e648fe68a9bfaf83b1ce91
+**Artifact Fingerprint**: sha256:3e6203a75f47d7a156b8e8376e58d1ffb83d1da3c4e648fe68a9bfaf83b1ce91
+**Request Id**: review:78b13773b48566f7c2ae587900f1ee01
+**Review Record**: .aidlc-engine/reviews/infrastructure-design/units/u3-scheduling/ff58c2e9adfdb139/1.json
+**Review Record Digest**: sha256:97e00be534a81c9d3eecc98e6b4620ad2ddd27ff0f2ec438c75f32c81cfb3c93
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-12-14T17:39:21Z
+**Event**: UNIT_COMPLETED
+**Stage**: infrastructure-design
+**Unit**: u3-scheduling
+**Run floor**: STAGE_STARTED:2026-12-14T17:02:38Z#1
+**Mode**: wave
+**Artifact Fingerprint**: sha256:3e6203a75f47d7a156b8e8376e58d1ffb83d1da3c4e648fe68a9bfaf83b1ce91
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-14T17:41:45Z
+**Event**: HUMAN_TURN
+**Session**: ses_d8a837964ffelGSpE7kD7gs3iO
+**Origin**: person
+**Source**: typed
+**Message Id**: bb27a93a
+**Questions Digest**: {"file":"aidlc/spaces/dev2/intents/261214-u3-scheduling/construction/u3-scheduling/infrastructure-design/infrastructure-design-questions.md","entries":{"Q1":"057e5b6b7de55c2e","Q2":"ea3b2951aba7f3bf","Q3":"0e9bc85e3793372c","Q4":"fc02795ac6648305","Q5":"a001d2220d4ab58c","Consolidated Summary Confirmation":"27083e0822ed678b"}}
+
+---

@@ -3,6 +3,7 @@
 
 ## Interpretations
 <!-- example: 2026-05-29T10:14:32Z — chose REST over GraphQL; the consuming team only needs CRUD, revisit if subscriptions land -->
+- 2026-12-14T17:45:12Z — pipeline designed as a test-and-protect workflow (no deploy stages): dedicated scheduling/-scoped CI job as a required monolith check, tag-only versioning, revert-based rollback; the only environment row is the shared runner/toolchain per the person's Q5 B answer.
 
 ## Deviations
 <!-- example: 2026-05-29T10:14:32Z — skipped the optional caching layer the stage prose suggested; the dataset is small enough that it adds risk -->

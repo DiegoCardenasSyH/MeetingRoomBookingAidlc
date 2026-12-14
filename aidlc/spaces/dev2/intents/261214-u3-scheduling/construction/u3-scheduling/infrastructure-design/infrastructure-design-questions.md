@@ -57,3 +57,10 @@ U3 has no deploy target of its own (no infrastructure, no secrets at runtime —
 - X. Other (please specify)
 
 [Answer]: B. Confirmed for secrets, but record the CI runner/toolchain prerequisites (Node/TypeScript version, package manager cache) as U3's only environment dependency
+
+## Consolidated Summary Confirmation
+
+- Looks correct
+- Request changes
+
+[Answer]: Looks correct

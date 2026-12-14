@@ -5,22 +5,28 @@
 ## Framework setup
 
 - Runner: **vitest** (dev dependency only — the kernel itself keeps zero runtime dependencies per TS2).
-- Config: `repos/meeting-room-booking-app/vitest.config.ts`, `include` limited to `src/scheduling/**/*.test.ts`, `environment: 'node'`, coverage provider `v8`.
+- Config: `repos/meeting-room-booking-app/packages/scheduling/vitest.config.ts`, `include` limited to `src/scheduling/**/*.test.ts`, `environment: 'node'`, coverage provider `v8`. La raíz del monorepo (`integration/monorepo`) aporta el runner compartido y `vitest.workspace.ts` recoge la configuración por paquete; el paquete no duplica el runner.
 
 ## How to run THIS UNIT's tests
 
-All commands run as written from the AI-DLC workspace root:
+All commands run as written from the AI-DLC workspace root (the monorepo root is `repos/meeting-room-booking-app`):
 
 - Unit tests (fast, no coverage threshold — this is the command every Red/Green-free cycle and the review use):
 
 ```bash
-npx vitest run --config repos/meeting-room-booking-app/vitest.config.ts
+npx vitest run --config repos/meeting-room-booking-app/packages/scheduling/vitest.config.ts
 ```
 
 - Unit tests with coverage numbers for this unit's paths (report only; the project-wide 80% floor is checked by Build and Test on the full suite, so a unit-scoped threshold failure with every test passing is not a failed test):
 
 ```bash
-npx vitest run --config repos/meeting-room-booking-app/vitest.config.ts --coverage --coverage.include 'src/scheduling/**'
+npx vitest run --config repos/meeting-room-booking-app/packages/scheduling/vitest.config.ts --coverage --coverage.include 'src/scheduling/**'
+```
+
+- Typecheck + build del paquete (scripts del monorepo):
+
+```bash
+npx tsc -b repos/meeting-room-booking-app
 ```
 
 ## Expected coverage targets

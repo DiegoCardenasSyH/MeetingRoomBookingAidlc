@@ -3,7 +3,7 @@
 ## Summary
 
 - Builds: the SchedulingKernel pure TypeScript library — single module, 4 public functions (`checkOverlap`, `computeAvailability`, `validateBusinessHours`, `filterBookingsForWindow`), generic `Result<T, KernelError>` envelope, zero runtime dependencies
-- Touches: `repos/meeting-room-booking-app/src/scheduling/` (all sources), `repos/meeting-room-booking-app/package.json`, `repos/meeting-room-booking-app/tsconfig.json`, `repos/meeting-room-booking-app/vitest.config.ts`
+- Touches: `repos/meeting-room-booking-app/packages/scheduling/` (all sources, package manifest, tsconfig, vitest config), `repos/meeting-room-booking-app/package.json` (root, from `integration/monorepo`), `repos/meeting-room-booking-app/package-lock.json` (root, single lockfile)
 - Tests: ~15 unit tests (requirement-driven per the Minimal strategy), all written after their layer's implementation per the Testing Contract (test-after), including a timing assertion for the < 5 ms budget at n = 1,000
 
 ## Traceability (story/requirement → step)
@@ -19,20 +19,33 @@
 
 ## Implementation Steps (Testing Contract: test-after — implement each layer, then write and run its tests)
 
-- [ ] **Step 1**: Project skeleton for the library: `package.json` (name `scheduling`, zero runtime dependencies, TypeScript dev tooling only), `tsconfig.json` (strict mode, declaration output), inside `repos/meeting-room-booking-app/`.
-- [ ] **Step 2**: Bootstrap the test runner: add `vitest` as a dev dependency and `vitest.config.ts` scoped to `src/scheduling/**/*.test.ts`; record the exact unit-scoped run command in `unit-test-instructions.md`. Runner must be runnable before the first test step.
-- [ ] **Step 3**: Implement the types module `src/scheduling/types.ts`: `Result<T, KernelError>` envelope with the closed reason set (`MALFORMED_INPUT`, `INVALID_RANGE`, `OUTSIDE_HOURS`, `PAST_START`, `DURATION_OUT_OF_BOUNDS`), and the Contract 3 value objects `Booking`, `Conflict`, `RoomAvailability`, `BusinessHoursConfig`.
-- [ ] **Step 4**: Write and run the type-module tests: envelope construction (`ok`/`err`), reason-code membership, and malformed-config detection helpers.
-- [ ] **Step 5**: Implement `validateBusinessHours` in `src/scheduling/kernel.ts` — boundary validation of all parameters first (SD1), UTC-instant evaluation with per-calendar-day conversion of the `BusinessHoursConfig` window via the IANA timezone (SD5), range/past/duration checks (BR3.2, BR3.10, BR3.11), business-hours boundary rule 17:59–18:00 valid / 18:00–18:01 invalid (BR3.1, BR3.12), midnight-crossing rejection (BR3.9).
-- [ ] **Step 6**: Write and run the `validateBusinessHours` tests: happy path; inverted/zero range; past start; duration bounds; out-of-hours; the 17:59–18:00 / 18:00–18:01 boundary pair; a spring-forward DST span checked on each side.
-- [ ] **Step 7**: Implement `checkOverlap` and `filterBookingsForWindow` in `src/scheduling/kernel.ts` — boundary validation (SD1), overflow-guarded epoch-millisecond arithmetic at minute precision (SD4), end-exclusive comparison (BR3.3), first conflicting booking returned as `Conflict` (BR3.5); the filter helper is pure and exported (Q5).
-- [ ] **Step 8**: Write and run the overlap tests: happy path no-overlap; direct overlap returns `Conflict`; adjacent bookings (end == start) allowed; null room id / non-Date times / malformed bookings → `Result.err` with `MALFORMED_INPUT`, never a thrown exception; decade-spanning and overflow-prone ranges rejected deterministically; timing assertion `checkOverlap` < 5 ms with n = 1,000.
-- [ ] **Step 9**: Implement `computeAvailability` in `src/scheduling/kernel.ts` — per-room overlap check (BR3.6) plus interval-arithmetic alternatives: subtract confirmed bookings from the day's business-hours window, pick up to 3 nearest starts (BR3.7, Q6).
-- [ ] **Step 10**: Write and run the availability tests: all-free rooms → `available: true`; unavailable room carries `conflictingBooking` and ≤ 3 nearest alternatives, nearest-first; invalid range propagates the `Result.err` envelope.
-- [ ] **Step 11**: Purity and payload-safety sweep (BR3.8, NFR2.5.1, NFR3.1.1): no module-level mutable state, no imports beyond TypeScript stdlib, reason codes only from the closed set, deterministic ordering of alternatives.
-- [ ] **Step 12**: Configuration finalization: `package.json` exports map exposing `SchedulingKernelV1`; build script `tsc -p tsconfig.json` (Build and Test runs it).
-- [ ] **Step 13**: Inline documentation (TSDoc headers per exported function citing Contract 3) and traceability files (`code-summary.md`, `traceability.json`, `source-manifest.json`).
-- [ ] **Step 14**: Test configuration (carried in Step 2's `vitest.config.ts`; verified here): coverage provider wired for the project-wide 80% line floor that Build and Test measures on the full assembled suite.
+- [x] **Step 1**: Project skeleton for the library: `package.json` (name `scheduling`, zero runtime dependencies, TypeScript dev tooling only), `tsconfig.json` (strict mode, declaration output), inside `repos/meeting-room-booking-app/`.
+- [x] **Step 2**: Bootstrap the test runner: add `vitest` as a dev dependency and `vitest.config.ts` scoped to `src/scheduling/**/*.test.ts`; record the exact unit-scoped run command in `unit-test-instructions.md`. Runner must be runnable before the first test step.
+- [x] **Step 3**: Implement the types module `src/scheduling/types.ts`: `Result<T, KernelError>` envelope with the closed reason set (`MALFORMED_INPUT`, `INVALID_RANGE`, `OUTSIDE_HOURS`, `PAST_START`, `DURATION_OUT_OF_BOUNDS`), and the Contract 3 value objects `Booking`, `Conflict`, `RoomAvailability`, `BusinessHoursConfig`.
+- [x] **Step 4**: Write and run the type-module tests: envelope construction (`ok`/`err`), reason-code membership, and malformed-config detection helpers.
+- [x] **Step 5**: Implement `validateBusinessHours` in `src/scheduling/kernel.ts` — boundary validation of all parameters first (SD1), UTC-instant evaluation with per-calendar-day conversion of the `BusinessHoursConfig` window via the IANA timezone (SD5), range/past/duration checks (BR3.2, BR3.10, BR3.11), business-hours boundary rule 17:59–18:00 valid / 18:00–18:01 invalid (BR3.1, BR3.12), midnight-crossing rejection (BR3.9).
+- [x] **Step 6**: Write and run the `validateBusinessHours` tests: happy path; inverted/zero range; past start; duration bounds; out-of-hours; the 17:59–18:00 / 18:00–18:01 boundary pair; a spring-forward DST span checked on each side.
+- [x] **Step 7**: Implement `checkOverlap` and `filterBookingsForWindow` in `src/scheduling/kernel.ts` — boundary validation (SD1), overflow-guarded epoch-millisecond arithmetic at minute precision (SD4), end-exclusive comparison (BR3.3), first conflicting booking returned as `Conflict` (BR3.5); the filter helper is pure and exported (Q5).
+- [x] **Step 8**: Write and run the overlap tests: happy path no-overlap; direct overlap returns `Conflict`; adjacent bookings (end == start) allowed; null room id / non-Date times / malformed bookings → `Result.err` with `MALFORMED_INPUT`, never a thrown exception; decade-spanning and overflow-prone ranges rejected deterministically; timing assertion `checkOverlap` < 5 ms with n = 1,000.
+- [x] **Step 9**: Implement `computeAvailability` in `src/scheduling/kernel.ts` — per-room overlap check (BR3.6) plus interval-arithmetic alternatives: subtract confirmed bookings from the day's business-hours window, pick up to 3 nearest starts (BR3.7, Q6).
+- [x] **Step 10**: Write and run the availability tests: all-free rooms → `available: true`; unavailable room carries `conflictingBooking` and ≤ 3 nearest alternatives, nearest-first; invalid range propagates the `Result.err` envelope.
+- [x] **Step 11**: Purity and payload-safety sweep (BR3.8, NFR2.5.1, NFR3.1.1): no module-level mutable state, no imports beyond TypeScript stdlib, reason codes only from the closed set, deterministic ordering of alternatives.
+- [x] **Step 12**: Configuration finalization: `package.json` exports map exposing `SchedulingKernelV1`; build script `tsc -p tsconfig.json` (Build and Test runs it).
+- [x] **Step 13**: Inline documentation (TSDoc headers per exported function citing Contract 3) and traceability files (`code-summary.md`, `traceability.json`, `source-manifest.json`).
+- [x] **Step 14**: Test configuration (carried in Step 2's `vitest.config.ts`; verified here): coverage provider wired for the project-wide 80% line floor that Build and Test measures on the full assembled suite.
+
+## Revision (approved by the person, 2026-12-14): monorepo adaptation
+
+El líder publicó la estructura npm workspaces en `integration/monorepo` (commit `9afca97 monorepo-bootstrap`) y el plan del bolt manda rebasear las units en vuelo con `git mv`, preservando implementación y pruebas. Los pasos 15–22 adaptan la Unit al layout aprobado sin regenerar nada: mismos contratos, tipos, algoritmos, reglas, funciones exportadas y pruebas.
+
+- [x] **Step 15**: Preservation: commit the standalone SchedulingUnit state on branch `u3-scheduling` (`u3-scheduling: SchedulingKernel standalone state (pre-monorepo preservation)`), excluding build artifacts (`node_modules/`, `dist/`, `coverage/`).
+- [x] **Step 16**: Merge `origin/integration/monorepo` into `u3-scheduling` (no direct writes to the integration branch, no push; root `package.json` conflict resolved in favor of the leader's monorepo manifest).
+- [x] **Step 17**: Rehome the code with `git mv`: `src/` → `packages/scheduling/src/`, `vitest.config.ts` → `packages/scheduling/vitest.config.ts` (the per-package vitest config `vitest.workspace.ts` collects — the leader's pattern, not a duplicate).
+- [x] **Step 18**: Adapt the package: `packages/scheduling/package.json` (name `@mrbooking/scheduling`, version 0.1.0, exports map to `dist/`, zero runtime dependencies), `packages/scheduling/tsconfig.json` extending `../../tsconfig.base.json` (NodeNext, strict).
+- [x] **Step 19**: Remove superseded standalone configs only after their replacements are in place: the old standalone root `package-lock.json`, old `node_modules/`, `dist/`, `coverage/`.
+- [x] **Step 20**: `npm install` at the monorepo root → single root `package-lock.json` (versioned, per the monorepo design) and hoisted `node_modules/`; re-point the AI-DLC workspace root shim `node_modules/.bin/vitest` to the monorepo's vitest.
+- [x] **Step 21**: Re-verify: the 22-test suite green, `tsc -b` typecheck + build clean, `@mrbooking/scheduling` consumable through the workspace dependency mechanism and its public exports map (no internal file paths).
+- [x] **Step 22**: Update the AI-DLC artifacts affected by the move (`unit-test-instructions.md` run commands, `code-summary.md`, `traceability.json`, `source-manifest.json`, this plan's boxes) through the engine's own record paths.
 
 ## Tests (Minimal strategy: 1 verifiable test per requirement, happy-path floor per component)
 

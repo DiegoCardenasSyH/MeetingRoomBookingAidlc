@@ -94,6 +94,26 @@
 - Linter runs in CI before merge; failure blocks the PR
 
 **Rationale**: Tech stack will be decided in Contract Design / Architecture stages. At that point, the project will configure appropriate tooling (Prettier/ESLint for TypeScript, Black/Ruff for Python, or language defaults). No additional conventions beyond linter.
+
+## Question File Template
+
+All agents MUST follow the question template located at:
+
+`aidlc/spaces/default/memory/templates/questions.md`
+
+This applies to all ordinary questions in `*-questions.md`
+files across all phases, stages and units.
+
+- Read the template before generating questions.
+- Replace all placeholders with the corresponding content.
+- Repeat the question block for each question.
+- Preserve the exact section names and ordering.
+- Write all content in Spanish.
+- Preserve native AI-DLC answer tags and option conventions.
+- Preserve existing answers and engine-generated gates.
+- Validate the generated structure against the template
+  before presenting it to the user.
+
 ## Forbidden
 
 <!-- Team-specific forbidden patterns -->

@@ -1,0 +1,20 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u1-auth",
+  "upstream_ids": [
+    "NFR2.5",
+    "NFR2.6"
+  ],
+  "coverage": [
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "no stack traces to clients: gateway/reverse proxy fronts the app; error responses are generic per SD1.1 taxonomy; log redaction enforced in pino serializer (monitoring-design Logs section)"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "parameterized queries / ORM only: application-level design (SD3.2); infrastructure contributes the single shared PostgreSQL container with per-unit schema-scoped roles (Shared Infrastructure table) so no cross-schema raw SQL access exists"
+    }
+  ]
+}

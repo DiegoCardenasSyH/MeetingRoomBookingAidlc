@@ -1,0 +1,68 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u3-scheduling",
+  "upstream_ids": [
+    "NFR2.7",
+    "NFR2.0",
+    "NFR2.5",
+    "NFR2.4",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR2.6",
+    "NFR3.1",
+    "NFR3.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR2.7",
+      "status": "OK",
+      "target": "cicd-pipeline.md Stage Gates #1-#2: lint and type-check gate every PR touching scheduling/ — the boundary-validation rules of security-design SD1 stay compile- and lint-checked on every change; no security-scan stage per answered Q2 (nothing to scan: no I/O, no secrets, no interpolation targets)"
+    },
+    {
+      "id": "NFR2.0",
+      "status": "OK",
+      "target": "cicd-pipeline.md Stage Gates #1-#3: lint + type-check + full TDD unit suite guard the injection-free computation property (security-design SD3); no dependency-audit stage needed (zero runtime dependencies, TS2)"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "cicd-pipeline.md Stage Gates #3: unit tests assert the closed KernelError reason-code set (security-design SD2) — the client-safe payload property is enforced test-first on every PR"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "cicd-pipeline.md Stage Gates #3: unit tests assert the metadata-minimal Conflict/ValidationResult payloads (security-design SD7) so U4's audit record fields remain complete and stable"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md Secrets & Environment Dependencies: no secrets, no environments, no deploy targets for U3's stages (answered Q5); the kernel never gains an auth surface through its pipeline (security-design SD6)"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "N/A",
+      "target": "Authorization is U4's responsibility; a library's CI pipeline has no authorization surface to design (security-requirements.md: Position on Inherited NFRs)"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "N/A",
+      "target": "Rate limiting is an endpoint-level concern in U4's API surface; U3's CI stages invoke nothing at runtime (security-requirements.md: Position on Inherited NFRs)"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "N/A",
+      "target": "U3 performs no database queries; its pipeline has no database provisioning or migration stages (security-requirements.md NFR2.6.1: applies to U4's persistence layer only)"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md Stage Gates #3-#4: full deterministic unit suite with the 80% line-coverage floor runs on every PR touching scheduling/ and on every merge to main — the determinism property (security-design SD6, TS6) is regression-guarded by CI"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md Stage Gates #5: timing assertion for checkOverlap < 5 ms at n = 1,000 caller-filtered bookings (NFR1.2.1) runs as a required PR gate, protecting the application-level first line of defense against double-booking (NFR3.2.1) from performance regressions"
+    }
+  ]
+}

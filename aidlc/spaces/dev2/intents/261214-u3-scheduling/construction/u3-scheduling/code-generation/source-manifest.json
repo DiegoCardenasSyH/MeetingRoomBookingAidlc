@@ -1,0 +1,21 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-scheduling",
+  "version": 1,
+  "writes": [
+    { "repo": "meeting-room-booking-app", "path": "package.json" },
+    { "repo": "meeting-room-booking-app", "path": "tsconfig.json" },
+    { "repo": "meeting-room-booking-app", "path": ".gitignore" },
+    { "repo": "meeting-room-booking-app", "path": "package-lock.json" },
+    { "repo": "meeting-room-booking-app", "path": "packages/scheduling/package.json" },
+    { "repo": "meeting-room-booking-app", "path": "packages/scheduling/tsconfig.json" },
+    { "repo": "meeting-room-booking-app", "path": "packages/scheduling/vitest.config.ts" },
+    { "repo": "meeting-room-booking-app", "path": "packages/scheduling/src/index.ts" },
+    { "repo": "meeting-room-booking-app", "path": "packages/scheduling/src/scheduling/types.ts" },
+    { "repo": "meeting-room-booking-app", "path": "packages/scheduling/src/scheduling/kernel.ts" },
+    { "repo": "meeting-room-booking-app", "path": "packages/scheduling/src/scheduling/types.test.ts" },
+    { "repo": "meeting-room-booking-app", "path": "packages/scheduling/src/scheduling/validateBusinessHours.test.ts" },
+    { "repo": "meeting-room-booking-app", "path": "packages/scheduling/src/scheduling/checkOverlap.test.ts" },
+    { "repo": "meeting-room-booking-app", "path": "packages/scheduling/src/scheduling/computeAvailability.test.ts" }
+  ]
+}

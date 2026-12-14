@@ -16,7 +16,7 @@ Options:
 - 10 ms — low-latency target suitable for high-throughput auth validation
 - 25 ms — moderate target with room for logging and auditing overhead
 
-[Answer]: 10 ms
+**Answer:** 10 ms
 
 ---
 
@@ -29,7 +29,7 @@ Options:
 - 100 concurrent sessions — headroom for growth beyond pilot
 - 500 concurrent sessions — production-scale capacity
 
-[Answer]: 50 concurrent sessions
+**Answer:** 50 concurrent sessions
 
 ---
 
@@ -42,7 +42,7 @@ Options:
 - Every 90 days — quarterly rotation, lower operational overhead
 - Never (single long-lived key) — simplest, key compromise requires full re-issuance
 
-[Answer]: Every 90 days
+**Answer:** Every 90 days
 
 ---
 
@@ -55,7 +55,7 @@ Options:
 - 1 year — longer retention for audit purposes
 - Indefinitely — no deletion, full history retained
 
-[Answer]: 90 days
+**Answer:** 90 days
 
 ---
 
@@ -68,7 +68,7 @@ Options:
 - Redis — in-memory, fast, but volatile without persistence config
 - SQLite — file-based, simplest, single-process only
 
-[Answer]: PostgreSQL
+**Answer:** PostgreSQL
 
 ---
 
@@ -80,7 +80,7 @@ Options:
 - Yes — lock after 5 failed attempts for 15 minutes (brute-force protection)
 - No — no lockout; rely on rate limiting and short token expiry (simpler, workshop scope)
 
-[Answer]: Yes
+**Answer:** Yes
 
 ---
 
@@ -93,6 +93,15 @@ Options:
 - Metrics + logs — metrics plus structured log events for each auth action
 - Metrics + logs + traces — full observability with distributed tracing context
 
-[Answer]: Metrics + logs
+**Answer:** Metrics + logs
 
 ---
+
+## Consolidated Summary Confirmation
+
+Please confirm the consolidated summary of your answers above is correct.
+
+- Looks correct
+- Request changes
+
+[Answer]: Looks correct

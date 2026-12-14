@@ -1,0 +1,11 @@
+{
+  "uuid": "01a27651-62de-7e0b-9cd1-a8a9a3e1887d",
+  "slug": "u4-booking",
+  "dirName": "261214-u4-booking",
+  "scope": "workshop",
+  "repos": [
+    "meeting-room-booking-app"
+  ],
+  "repos_named": true,
+  "status": "in-flight"
+}

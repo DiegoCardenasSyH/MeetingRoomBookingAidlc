@@ -1,0 +1,86 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-auth",
+  "upstream_ids": [
+    "NFR1.3",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR2.3",
+    "NFR2.6",
+    "NFR2.7",
+    "NFR2.1",
+    "NFR2.5",
+    "NFR2.2",
+    "NFR2.4",
+    "NFR4.1",
+    "NFR3.1",
+    "NFR3.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "SC1.1 stateless replicas + SC2.1 load profile (50 concurrent sessions); performance-design CD1.1 cache"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "CD2.1 validation fast path (JWT local verify + LRU cache TTL 5 min) meeting p95 < 200 ms class budgets; PR1.1 p99 <= 10 ms instrumented via OD2.1 histograms"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "CD2.2 login path budget (bcrypt cost 12 dominant, indexed lookup) and CD2.3 refresh path budget; OD2.1 latency histograms"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "SD2.2 lockout design (PostgreSQL counters, 5 fails/15 min) + gateway rate limiting 10 req/min (default config SD via RD2.1 fallback)"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "SD3.2 parameterized pg queries only + Zod/Fastify schema validation at boundaries; secrets via env vars (SD3.1)"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "OK",
+      "target": "SR4.4 headers applied at gateway layer (SD3 verification hooks; Infrastructure Design provisions TLS/header termination)"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "SD1.1 JWT HS256 issuance/validation (jose), SD1.2 overlapping-secrets rotation, SD2.1 RBAC role extraction for every protected endpoint"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "SD1.1 generic error taxonomy (INVALID/EXPIRED/MALFORMED); OD3.1 pino redaction enforced in serializer, no stack traces to clients"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "SD2.1 RBAC: admin gate at each boundary via validateToken role; ownership checks in BookingUnit backed by AuthUnit identity truth"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "SD3.3 audit trail design (5 auth event types, 90-day retention, ipHash) + OD3.2 drop accounting; RD2.2 ring buffer degraded mode"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "90-day retention enforced on audit/log stores (SD3.3, OD1.1 log shipping); booking data not held by this Unit"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "RD3.1 DR objectives (sync replication RPO 0, RTO < 30 min) + RD3.3 managed PostgreSQL backups/WAL; degraded mode RD2.1 keeps validation alive"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "overlap prevention enforced in BookingUnit DB layer; this Unit contributes RD1.1 retry/timeout design and single-TX rotation integrity (LC3)"
+    }
+  ]
+}

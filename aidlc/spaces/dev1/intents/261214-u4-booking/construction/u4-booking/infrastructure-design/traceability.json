@@ -1,0 +1,86 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u4-booking",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.4",
+    "NFR2.6",
+    "NFR2.5",
+    "NFR2.7",
+    "NFR2.3",
+    "NFR4.1",
+    "NFR3.2",
+    "NFR3.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "in-process 60 s TTL config cache (no cache service provisioned); no network hops added to the hot path"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "single shared PostgreSQL container reached by an in-process call; pool max 10 / 5 s acquire bounds the booking transaction's DB share"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "stateless request handling inside the inherited apps/api container limits (0.5 vCPU / 256 MB); no new compute provisioned"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "exposure boundary: no public anonymous route on either unit; /health unauthenticated but internal-only"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "N/A",
+      "target": "application-layer authorization guards keyed to token identity; no infrastructure resource required"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "N/A",
+      "target": "application DB transaction spanning booking + audit; deliberately no queue/messaging infrastructure (fail-closed design)"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "N/A",
+      "target": "application persistence layer (parameterized pg queries); no infrastructure resource required"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "N/A",
+      "target": "application RFC 7807 error middleware; no infrastructure resource required"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "OK",
+      "target": "TLS termination and security headers at the inherited reverse proxy (u1-auth spec unchanged)"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "app-edge per-user enforcement in the shared auth middleware (Q2; recorded deviation from BR4.4's literal gateway reading) with a coarse IP/global flood guard at the reverse proxy"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "bookings/config rows persist in PostgreSQL on the pgdata volume with inherited nightly pg_dump backups; monotonic growth charted as the operational signal"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "PostgreSQL exclusion constraint on (room_id, tsrange) WHERE status='confirmed' plus unique index on (idempotency_key)"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "all durable state in PostgreSQL on the pgdata volume; a process restart loses only the in-process TTL cache, repopulated from the DB"
+    }
+  ]
+}

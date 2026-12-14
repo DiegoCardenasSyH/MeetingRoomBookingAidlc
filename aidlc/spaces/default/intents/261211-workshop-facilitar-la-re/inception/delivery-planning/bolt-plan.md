@@ -186,6 +186,8 @@ Concurrent Set 1 (start immediately):
 7. **Reviewer** approves & merges to `main`
 8. **Checkpoint**: Unit marked complete; dependent Units become claimable
 
+**Monorepo integration (approved 2026-12-14)**: all Units target the npm workspaces layout (`apps/api` for service Units, `packages/scheduling` for U3; shared root config, single `package-lock.json`). Units generated before the integration commit (u1-auth, u3-scheduling) rebase onto `integration/monorepo` (→ merged to `main`), moving their code by `git mv` with implementations and tests unchanged, and regenerate their `source-manifest.json` paths after the move. Units not yet started (u2-room, u4-booking, u5-audit) generate code directly at the monorepo paths and never create root config files.
+
 ---
 
 ## Mock Replacement

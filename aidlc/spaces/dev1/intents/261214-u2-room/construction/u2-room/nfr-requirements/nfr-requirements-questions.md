@@ -14,7 +14,7 @@ requirements.md sets no target for room endpoints themselves (NFR1.1 covers avai
 - **B. Inherit the closest** — reuse NFR1.1's p95 < 200ms budget for all room endpoints, no separate number.
 - **X. Other (please specify)**
 
-**[Answer]:**
+**[Answer]:** **A. Room-derived target** — record a derived NFR1.4: room read endpoints p95 < 100ms, room writes p95 < 200ms, at pilot scale (≤10 rooms, 50 concurrent users), with the same measurement window as the inception targets.
 
 ---
 
@@ -27,7 +27,7 @@ A pagination envelope can be abused with huge `pageSize` values.
 - **C. No cap** — pilot scale makes it harmless.
 - **X. Other (please specify)**
 
-**[Answer]:**
+**[Answer]:** **A. Hard cap pageSize at 100** — requests above it are clamped to 100 (not an error); page beyond the last returns an empty list, not an error.
 
 ---
 
@@ -40,7 +40,7 @@ The operation guardrails require at least one health metric and one error rate m
 - **C. Full tracing too** — A plus trace spans on room reads that cross into getBookings, ready for later u4-booking integration.
 - **X. Other (please specify)**
 
-**[Answer]:**
+**[Answer]:** **A. Standard set, unit-scoped** — request-rate/latency histogram per room endpoint (health), HTTP 5xx rate per room endpoint (error), structured request logs including room_id, and a deactivation-conflict counter (409s from BR2.4). No distributed tracing — single monolith.
 
 ---
 
@@ -52,7 +52,7 @@ The team practice says service Units build at the npm-workspaces monorepo paths 
 - **B. Decide afresh** — treat this unit's stack as an independent choice and record the full decision here.
 - **X. Other (please specify)**
 
-**[Answer]:**
+**[Answer]:** **A. Follow u1-auth's stack** — TypeScript in apps/api, same shared root configs (tsconfig, ESLint, Prettier), same database/ORM setup; u2-room adds its module inside apps/api.
 
 ---
 
@@ -64,7 +64,7 @@ Room data is non-personal (name, capacity, location). Any protection requirement
 - **B. Restrict location detail** — treat building/floor data as internal-only (still in responses; just classified internal in any data inventory).
 - **X. Other (please specify)**
 
-**[Answer]:**
+**[Answer]:** **A. None beyond the baseline** — room rows are public within the org; no field-level encryption, no PII handling; standard backups apply.
 
 ---
 
@@ -73,4 +73,4 @@ Room data is non-personal (name, capacity, location). Any protection requirement
 - Looks correct
 - Request changes
 
-[Answer]:
+[Answer]: Looks correct

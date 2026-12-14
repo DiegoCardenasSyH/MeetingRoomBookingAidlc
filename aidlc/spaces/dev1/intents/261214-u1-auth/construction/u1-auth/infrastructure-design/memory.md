@@ -3,12 +3,16 @@
 
 ## Interpretations
 <!-- example: 2026-05-29T10:14:32Z — chose REST over GraphQL; the consuming team only needs CRUD, revisit if subscriptions land -->
+- 2026-12-14T17:40:00Z — read Q7's "no cross-region DR" together with the single-VM/self-hosted-DB answers as a DR downgrade: multi-AZ failover is impossible on this platform, so RL3.1/RL4.1 objectives are recorded as NOT met in v1 with manual pg_dump restores (person confirmed choice 1)
 
 ## Deviations
 <!-- example: 2026-05-29T10:14:32Z — skipped the optional caching layer the stage prose suggested; the dataset is small enough that it adds risk -->
+- 2026-12-14T17:40:00Z — no CI platform (Q5): pipeline is a scripted local workflow documented so GitHub Actions can adopt it verbatim later
 
 ## Tradeoffs
 <!-- example: 2026-05-29T10:14:32Z — picked TDD over BDD this run; the team is unit-first and the domain is well-understood -->
+- 2026-12-14T17:40:00Z — workshop-minimal platform (single VM compose, .env secrets, no CI) traded against DR guarantees and automation; upgrade path documented rather than paid for now
 
 ## Open questions
 <!-- example: 2026-05-29T10:14:32Z — confirm the retention window with compliance before the next stage hardens the schema -->
+- 2026-12-14T17:40:00Z — when production is added, revisit managed PostgreSQL + multi-AZ and a CI platform (OQ-ID1)

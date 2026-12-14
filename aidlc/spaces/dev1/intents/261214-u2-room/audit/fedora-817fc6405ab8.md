@@ -610,3 +610,197 @@
 **Summary Authorization Id**: 63f3e7c8aea52ef2282796306c924989d13139fe963fa90130f812a9dfe22821
 
 ---
+
+## Human Turn
+**Timestamp**: 2026-12-14T19:35:37Z
+**Event**: HUMAN_TURN
+**Session**: ses_d89fd51f7ffe2qEqBa3kTNViHa
+**Origin**: person
+**Source**: typed
+**Message Id**: c0f2b480
+**Open Questions**: bf1a42c5
+**Questions Digest**: {"file":"aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-design-questions.md","entries":{"Q1":"a8eb69f35f69b4f0","Q2":"3ce4253f98c96919","Q3":"ce99982a9d729fbb","Q4":"f8bbc253772ac05b","Q5":"f49dbd56b2f8ab19","Q6":"a1d6b5a662223a51","Q7":"300a4a60c762fd6d","Consolidated Summary Confirmation":"27083e0822ed678b"}}
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T19:35:57Z
+**Event**: SENSOR_FIRED
+**Fire id**: a6b94577
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T19:35:57Z
+**Event**: SENSOR_PASSED
+**Fire id**: a6b94577
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/entities.md
+**Duration ms**: 206
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T19:35:57Z
+**Event**: SENSOR_FIRED
+**Fire id**: b1a84532
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T19:35:57Z
+**Event**: SENSOR_PASSED
+**Fire id**: b1a84532
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/rules.md
+**Duration ms**: 212
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T19:35:58Z
+**Event**: SENSOR_FIRED
+**Fire id**: e2f18b59
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T19:35:58Z
+**Event**: SENSOR_PASSED
+**Fire id**: e2f18b59
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-spec.md
+**Duration ms**: 210
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T19:35:58Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7c07984b
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T19:35:58Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7c07984b
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/traceability.json
+**Duration ms**: 210
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T19:35:58Z
+**Event**: SENSOR_FIRED
+**Fire id**: c3bf7f68
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T19:35:59Z
+**Event**: SENSOR_PASSED
+**Fire id**: c3bf7f68
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/entities.md
+**Duration ms**: 216
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T19:35:59Z
+**Event**: SENSOR_FIRED
+**Fire id**: e18096b1
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T19:35:59Z
+**Event**: SENSOR_PASSED
+**Fire id**: e18096b1
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/traceability.json
+**Duration ms**: 210
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-14T19:35:59Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: functional-design
+**Next Stage**: nfr-requirements
+**Brief Digest**: none
+**Sensor State**: required-sections@aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/entities.md=passed; required-sections@aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/rules.md=passed; required-sections@aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-spec.md=passed; required-sections@aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/traceability.json=passed; upstream-coverage@aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/entities.md=passed; traceability@aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/traceability.json=passed
+**Open Decisions**: 0
+**Question Id**: 1f3c91e4
+**Question Type**: gate
+**Question Chat**: ses_d89fd51f7ffe2qEqBa3kTNViHa
+**Question Shows**: sha256:7c2cda759bf29ea09c490b4146a60f1f3e9e9a1c4e6a8f6acb4872c8296ff999
+**Recovered**: true
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-14T19:36:00Z
+**Event**: GATE_APPROVED
+**Stage**: functional-design
+**User Input**: Approve
+**Person Reply**: 1.
+**Message Id**: c0f2b480
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-spec.md","id":"R-01","fingerprint":"sha256:6e3be17bb4b769545f5a2bb116212f8db72832d38c3853447f5a3f0fd398f36f","status":"Accepted risk","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u2-room/bb7b9c8b1cc2c278/1.json","digest":"sha256:4803477eacad0f8dc7ee75f6144200ec8e63ee73d0047b785f14318fa7f8bfec"}},{"artifact":"aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-spec.md","id":"R-02","fingerprint":"sha256:a68453b1c9b1e38552f4e17da417bd9694a5121783c06ce426c388201c6b94ce","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u2-room/bb7b9c8b1cc2c278/1.json","digest":"sha256:4803477eacad0f8dc7ee75f6144200ec8e63ee73d0047b785f14318fa7f8bfec"}},{"artifact":"aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-spec.md","id":"R-03","fingerprint":"sha256:02cf323c962f6dee17fe61284ac37e2453a0f8cfa74147f83f01056407e38a67","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u2-room/bb7b9c8b1cc2c278/1.json","digest":"sha256:4803477eacad0f8dc7ee75f6144200ec8e63ee73d0047b785f14318fa7f8bfec"}},{"artifact":"aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-spec.md","id":"R-04","fingerprint":"sha256:485c48cfc769a23445669f00e8ce39eaa59907c960c94345201adae9f39534f4","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u2-room/bb7b9c8b1cc2c278/1.json","digest":"sha256:4803477eacad0f8dc7ee75f6144200ec8e63ee73d0047b785f14318fa7f8bfec"}}]}
+**Brief Digest**: none
+**Git Name**: Diego dev 1
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-12-14T19:36:00Z
+**Event**: STAGE_COMPLETED
+**Stage**: functional-design
+**Validation Basis**: {"graphContract":"sha256:9bcda5bd8a06c0847db3e05cd9c841a992450b498f36fead53d3737b78517a4e","inputs":[{"artifact":"components","contentHash":"sha256:c7a3b2d91a8facbf152fc34af6a5485389ac19c631b2bd6c9bbb2da1fcc792a5","instanceCount":1,"presentCount":1,"producer":"domain-design","required":true,"structureHash":"sha256:a725972d7e3c7b08573646dcb6d9c566909ed4ae160f72f695924201f1829d5d"},{"artifact":"contract-summary","contentHash":"sha256:b19a89e8b2c001f57e5f8cdea503ba4648ae216b4b3567564e03c43f0920d77b","instanceCount":1,"presentCount":1,"producer":"contract-design","required":false,"structureHash":"sha256:294bf7bf1906f18cb11fbb695666c3063160f840d0a3cb0d6e0f92fb66dd2e80"},{"artifact":"requirements","contentHash":"sha256:7f5b211055d4ced56df27080da8ad5930a9f3a23635b44dd61e29e5a1827eafc","instanceCount":1,"presentCount":1,"producer":"requirements-analysis","required":true,"structureHash":"sha256:d1e6e4aef073d8a02406f7559fcb4f4bfbf97c87d231b21d43af1c25cb78fba0"},{"artifact":"stories","contentHash":"sha256:a082abcb535f614c1aa6cb8019ca6157aefe44f8a18a13aabfe9b443af47ddfc","instanceCount":1,"presentCount":1,"producer":"user-stories","required":false,"structureHash":"sha256:d0468d8ff67b0dab4455cf1466a218f135ddfba7dd2f1a61a3cb03b3c51f84c3"},{"artifact":"unit-of-work-story-map","contentHash":"sha256:ec49b23a0c78cb906590269f4982e89fbcd441cbb301b8f229bd34d4724aab9e","instanceCount":1,"presentCount":1,"producer":"units-generation","required":false,"structureHash":"sha256:3677e3a176aed5117b4e3f71f479f55dbd1d18e7307afee5927753ef81377976"},{"artifact":"unit-of-work","contentHash":"sha256:d046af9bc5e2ebc535edfb16724e2520dac98332ec9f202136de2c7b4a034e62","instanceCount":1,"presentCount":1,"producer":"units-generation","required":true,"structureHash":"sha256:51fedad8f694d0d8b71a6febfcf65d9db894dbdde99d5dd67776d13d93df9e4c"}],"outputs":[{"artifact":"entities","contentHash":"sha256:d9cbd0f4c59ec562f1b74fb315879a5c15aaf65218964c9472ac4dace89ee86c","instanceCount":1,"presentCount":1,"producer":"functional-design","required":true,"structureHash":"sha256:f5884cda83efe6292b3385cb406bb7088983e499ba5890c049a59930a6e205d1"},{"artifact":"functional-spec","contentHash":"sha256:7a73b4667f81d95c6a7299465067110fb54590a9b5ac5f8523964b4f374a17f2","instanceCount":1,"presentCount":1,"producer":"functional-design","required":true,"structureHash":"sha256:a8aa093f5a822405b7adac4f7a6dae50745f4b23b2dad34cfe4d64adb736faa6"},{"artifact":"rules","contentHash":"sha256:e9ca49d98f23709587ddbd059c53af7333cbcb1abac616bc5962364bc6638e09","instanceCount":1,"presentCount":1,"producer":"functional-design","required":true,"structureHash":"sha256:8a057b4c2db4c5d9fa7f3b8675350bd97cd494d2e3cb432965d716e730794255"},{"artifact":"traceability","contentHash":"sha256:3051d2daba28d75bd99939bc347f006787871487ba9fbe76db088012fedbef9d","instanceCount":1,"presentCount":1,"producer":"functional-design","required":true,"structureHash":"sha256:d40f34de6ed316e6fe76eb469a23b56a495e0eed680c1d84f0ffc8ddaa338acb"}],"projectType":"greenfield","schema":3}
+**Details**: Stage Functional Design approved by gate
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-14T19:36:00Z
+**Event**: STAGE_STARTED
+**Stage**: nfr-requirements
+**Agent**: aidlc-architect-agent
+**Answer Mode**: file (reused from functional-design)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-14T19:36:30Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/nfr-requirements/nfr-requirements-questions.md
+**Context**: construction > u2-room > nfr-requirements > nfr-requirements-questions.md
+
+---

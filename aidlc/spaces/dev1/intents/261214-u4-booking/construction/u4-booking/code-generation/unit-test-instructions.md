@@ -15,8 +15,8 @@
 Exact commands, runnable as written from the workspace root (this unit's test files only — the file list is explicit so no other unit's tests are pulled in):
 
 ```
-npm --prefix repos/meeting-room-booking-app/apps/api exec -- vitest run --project unit tests/unit/domain/bookingService.test.ts tests/unit/domain/availabilityService.test.ts tests/unit/domain/configService.test.ts tests/unit/api/bookingsApi.test.ts tests/unit/api/availabilityApi.test.ts tests/unit/api/configApi.test.ts
-npm --prefix repos/meeting-room-booking-app/apps/api exec -- vitest run --project integration tests/integration/bookingDataModel.test.ts tests/integration/bookingRepository.test.ts
+npm --prefix repos/meeting-room-booking-app/apps/api run test:unit -- tests/unit/domain/bookingService.test.ts tests/unit/domain/availabilityService.test.ts tests/unit/domain/configService.test.ts tests/unit/api/bookingsApi.test.ts tests/unit/api/availabilityApi.test.ts tests/unit/api/configApi.test.ts
+npm --prefix repos/meeting-room-booking-app/apps/api run test:integration -- tests/integration/bookingDataModel.test.ts tests/integration/bookingRepository.test.ts
 ```
 
 (`apps/api` scripts `test:unit` / `test:integration` run the whole `unit` / `integration` projects of the package, which include the previously-merged units' tests; the commands above are the exact unit-scoped file-filtered form this stage's review and Build and Test use.)

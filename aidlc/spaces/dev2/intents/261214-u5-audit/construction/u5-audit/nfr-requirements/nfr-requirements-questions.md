@@ -15,7 +15,7 @@ Context: the audit insert runs inside the booking transaction, so its cost lands
 - C. No separate audit targets: the audit insert only needs to stay well inside the 500ms booking budget, and GET /audit inherits the general availability query budget of 200ms (NFR1.1)
 - X. Other (please specify)
 
-[Answer]:
+[Answer]: A. Audit insert p95 < 50ms (measured inside the booking transaction) and GET /audit p95 < 300ms at pilot scale
 
 ---
 
@@ -27,7 +27,7 @@ Context: the confirmed design enforces immutability by revoking UPDATE/DELETE fr
 - B. Add a per-row hash chain (each row hashes its payload plus the previous row's hash; nightly verification job detects gaps)
 - X. Other (please specify)
 
-[Answer]:
+[Answer]: A. None for this release: DB-role revocation is the accepted control; tamper evidence is not required for the workshop scope
 
 ---
 
@@ -40,7 +40,7 @@ Context: because an audit write failure rolls the booking back (BR1.3), an audit
 - C. A. plus a daily consistency job that reconciles committed bookings against audit rows and alerts on any gap
 - X. Other (please specify)
 
-[Answer]:
+[Answer]: A. Standard set: audit write failure rate (alert on any failure — it blocks bookings), GET /audit p95 latency (alert when above the Q1 target for 5 minutes), and audit table growth rate (informational)
 
 ---
 
@@ -53,4 +53,20 @@ Context: the tech stack is still formally undecided (CON8), and this stage must 
 - C. Another stack (say which)
 - X. Other (please specify)
 
-[Answer]:
+[Answer]: A. Confirm TypeScript (Node.js) + PostgreSQL, monolith-shared: the audit unit is a module in the single deployable, sharing the connection pool, with its tables owned by an audit-scoped DB role
+
+---
+
+## Consolidated Summary Confirmation
+
+Your answers, all together:
+
+- Audit latency (Q1): audit insert p95 < 50ms measured inside the booking transaction; GET /audit p95 < 300ms at pilot scale
+- Tamper evidence (Q2): none for this release — DB-role revocation is the accepted control for the workshop scope
+- Monitoring (Q3): audit write failure rate (alert on any failure), GET /audit p95 latency (alert above target for 5 minutes), audit table growth rate (informational)
+- Tech stack (Q4): TypeScript (Node.js) + PostgreSQL, monolith-shared — the audit unit is a module in the single deployable, sharing the connection pool, tables owned by an audit-scoped DB role
+
+- Looks correct
+- Request changes
+
+[Answer]: Looks correct

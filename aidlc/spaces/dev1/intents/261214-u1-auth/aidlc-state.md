@@ -109,7 +109,7 @@
 - [x] nfr-requirements — EXECUTE
 - [x] nfr-design — EXECUTE
 - [x] infrastructure-design — EXECUTE
-- [R] code-generation — EXECUTE
+- [?] code-generation — EXECUTE
 - [ ] build-and-test — SKIP
 - [ ] ci-pipeline — SKIP
 
@@ -127,7 +127,7 @@
 - **Current Stage**: code-generation
 - **Next Stage**: none
 - **Status**: Running
-- **Last Updated**: 2026-12-14T18:46:08Z
+- **Last Updated**: 2026-12-14T18:47:18Z
 
 ## Session Resume Point
 - **Last Completed Stage**: infrastructure-design

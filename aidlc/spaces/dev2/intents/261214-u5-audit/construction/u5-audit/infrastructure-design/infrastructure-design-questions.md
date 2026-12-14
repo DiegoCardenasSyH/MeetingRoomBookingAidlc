@@ -78,3 +78,15 @@ Context: the team practice is staging-on-merge with manual production approval; 
 - X. Other (please specify)
 
 [Answer]: Staging only — pilot workshop; no production yet
+
+---
+
+## Q7. [CI/CD] Follow-up: how do merges to `main` get built, tested, and deployed to staging without a CI platform?
+
+Context: your Q4 answer ("No CI platform — local builds only") conflicts with the affirmed team practices — "Linter runs in CI before merge; failure blocks the PR", "staging deployments trigger automatically on merge to `main`", and the project rule "NEVER bypass staging deployment gate". Pick how to resolve this.
+
+- A. Minimal hosted CI (e.g. GitHub Actions single workflow): lint → test → deploy to staging on every merge to `main`; production never configured (staging-only project)
+- B. Local deploy script run by a person on each merge (no CI): linter is run locally before merge instead of in CI — the team's "CI before merge" practice is deliberately relaxed for this workshop
+- X. Other (please specify)
+
+[Answer]: No CI platform — local builds only

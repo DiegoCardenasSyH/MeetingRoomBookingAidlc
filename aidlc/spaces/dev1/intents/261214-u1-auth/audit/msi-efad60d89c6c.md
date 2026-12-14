@@ -822,3 +822,55 @@
 **Question Shows**: sha256:ec0c95ec90d67d0b6be06e8febdc13be1a0d5a46fc0e053378c6db6d382d9157
 
 ---
+
+## Human Turn
+**Timestamp**: 2026-12-14T04:30:22Z
+**Event**: HUMAN_TURN
+**Session**: ses_d8d4d1193ffeY2t43ecxN0V1Oc
+**Origin**: person
+**Source**: typed
+**Message Id**: 1a349816
+**Open Questions**: 9d2bf844, 51bb2028, a69b5ae8, 07737b2a
+**Questions Digest**: {"file":"aidlc/spaces/dev1/intents/261214-u1-auth/construction/u1-auth/functional-design/functional-design-questions.md","entries":{"Q1":"84095e0854be46df","Q2":"760ff5551b267a3d","Q3":"040a9ddf94a95570","Q4":"c883ce3f603ff6a0","Q5":"95b4776add6b05b9","Q6":"e0ed86541117eccd","Consolidated Summary Confirmation":"27083e0822ed678b"}}
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-14T04:30:38Z
+**Event**: GATE_APPROVED
+**Stage**: functional-design
+**User Input**: Approve
+**Person Reply**: 1.
+**Message Id**: 1a349816
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/dev1/intents/261214-u1-auth/construction/u1-auth/functional-design/functional-spec.md","id":"R-01","fingerprint":"sha256:1591d51a52812934b2b0f6738344d21d20cf2e5c133592602b23b8746b05876b","status":"Accepted risk","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u1-auth/49bb1fb3053d43af/1.json","digest":"sha256:fdaf23f21922b3fff25d6e5af8bbd1e9215037e6a91ce9c1e000a554f96822a4"}},{"artifact":"aidlc/spaces/dev1/intents/261214-u1-auth/construction/u1-auth/functional-design/functional-spec.md","id":"R-02","fingerprint":"sha256:c0951072c1e3d99fb9ecbacdedf4c88a4a72027dc88ae92cb98b48e60bbc520b","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u1-auth/49bb1fb3053d43af/1.json","digest":"sha256:fdaf23f21922b3fff25d6e5af8bbd1e9215037e6a91ce9c1e000a554f96822a4"}},{"artifact":"aidlc/spaces/dev1/intents/261214-u1-auth/construction/u1-auth/functional-design/functional-spec.md","id":"R-03","fingerprint":"sha256:66429de952b7c8a37601145a42b437ad2f9c14a9dda3cfce46ea5e4debad1a2f","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u1-auth/49bb1fb3053d43af/1.json","digest":"sha256:fdaf23f21922b3fff25d6e5af8bbd1e9215037e6a91ce9c1e000a554f96822a4"}},{"artifact":"aidlc/spaces/dev1/intents/261214-u1-auth/construction/u1-auth/functional-design/functional-spec.md","id":"R-04","fingerprint":"sha256:edff4eb64f312953482b81160a81decca7a6e579b417e4dae83540c40dcae101","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u1-auth/49bb1fb3053d43af/1.json","digest":"sha256:fdaf23f21922b3fff25d6e5af8bbd1e9215037e6a91ce9c1e000a554f96822a4"}},{"artifact":"aidlc/spaces/dev1/intents/261214-u1-auth/construction/u1-auth/functional-design/functional-spec.md","id":"R-05","fingerprint":"sha256:2f8d2983a1b0b98b8f461ec79ee4761bd3c422816f907d4622d441fdfbf89ae1","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u1-auth/49bb1fb3053d43af/1.json","digest":"sha256:fdaf23f21922b3fff25d6e5af8bbd1e9215037e6a91ce9c1e000a554f96822a4"}},{"artifact":"aidlc/spaces/dev1/intents/261214-u1-auth/construction/u1-auth/functional-design/functional-spec.md","id":"R-06","fingerprint":"sha256:b36ed944d7e99770d3d992ae02b4f4ccb312eda20e07a051599d51908cc659fb","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/functional-design/units/u1-auth/49bb1fb3053d43af/1.json","digest":"sha256:fdaf23f21922b3fff25d6e5af8bbd1e9215037e6a91ce9c1e000a554f96822a4"}}]}
+**Brief Digest**: none
+**Git Name**: Diego dev 1
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-12-14T04:30:38Z
+**Event**: STAGE_COMPLETED
+**Stage**: functional-design
+**Validation Basis**: {"graphContract":"sha256:9bcda5bd8a06c0847db3e05cd9c841a992450b498f36fead53d3737b78517a4e","inputs":[{"artifact":"components","contentHash":"sha256:3aea46d2cb8d42ffa0d44e786f063a7c8aedc82181183614838824b8573fc765","instanceCount":1,"presentCount":1,"producer":"domain-design","required":true,"structureHash":"sha256:cb1d672ee46984da31c421ce3a34863eedc31f5dfce0e70daa08e809205d1a60"},{"artifact":"contract-summary","contentHash":"sha256:e4521203a0548976052d6e939939e5cc08185499cafec4aa39d7f3ee5664e8c7","instanceCount":1,"presentCount":1,"producer":"contract-design","required":false,"structureHash":"sha256:300ce8039ef1d4d5e0c81cccec4faae2bf78351c9f0b4464d4070b5aa3672e5e"},{"artifact":"requirements","contentHash":"sha256:59c802ada0401b6a72f1c998f8c7a990642c1804d415c45a45791fd66d6fc0ac","instanceCount":1,"presentCount":1,"producer":"requirements-analysis","required":true,"structureHash":"sha256:b6ea30c2d27229bc52bcc92e0ffafcb6eada46686dfff31671396a378d6b37cd"},{"artifact":"stories","contentHash":"sha256:fbcfd1d914fce8d66957a65cb5b7c2ed479732314fb23627366ae9338d4c5680","instanceCount":1,"presentCount":1,"producer":"user-stories","required":false,"structureHash":"sha256:38a562db2c2cf522692675fbce96b79ec3775e00c251daaca3c74d80891c693f"},{"artifact":"unit-of-work-story-map","contentHash":"sha256:3210abc5c410f4af3dbb2d2626a60370754be5b3741d0137d7e81ff387bed184","instanceCount":1,"presentCount":1,"producer":"units-generation","required":false,"structureHash":"sha256:742c98ff1ec8574f33e093c8e2375b1a57796e934a84525f39ca40e230581011"},{"artifact":"unit-of-work","contentHash":"sha256:0a6b7a21f19fe7671956d3e2e3211c442eaf6145504c51989edd8546e746ec9e","instanceCount":1,"presentCount":1,"producer":"units-generation","required":true,"structureHash":"sha256:53184a0bb297b48dfe1f08739394e8a0563a98f763104de60d762cea08730794"}],"outputs":[{"artifact":"entities","contentHash":"sha256:3451c351dc3dd190e53479c728613ec06293b07da4f572e2cdd5e45ea9198638","instanceCount":1,"presentCount":1,"producer":"functional-design","required":true,"structureHash":"sha256:448c756baa4c495827047cbfa8b66dc9e3ee1ba0f70d689ab9e107774087a191"},{"artifact":"functional-spec","contentHash":"sha256:f2b7d150c06eaa3848498fa643e713a844d6986d21d67205576691b5fe125e50","instanceCount":1,"presentCount":1,"producer":"functional-design","required":true,"structureHash":"sha256:ee3d2b547db6de6d34185abbdb0a39eabde539671b46eebc6a7fd4961fae32f3"},{"artifact":"rules","contentHash":"sha256:ad2542c42d9859e9aeef63872d48ab60a0e7adcd195261dc624d893d54eea1f7","instanceCount":1,"presentCount":1,"producer":"functional-design","required":true,"structureHash":"sha256:5dc53b8306792c8e7d7f9897f338cd5f50ba2ae09cfcf5cb6961f291278a63e8"},{"artifact":"traceability","contentHash":"sha256:cbf090db369169ffa8d116ea867398d584a2d91d0f4b3b8d1c24f39784f8f975","instanceCount":1,"presentCount":1,"producer":"functional-design","required":true,"structureHash":"sha256:c19c6edbb7b942d5538d44f67c0507fed8316baf3c69cf9aaf97ff209722d0e1"}],"projectType":"greenfield","schema":3}
+**Details**: Stage Functional Design approved by gate
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-14T04:30:39Z
+**Event**: STAGE_STARTED
+**Stage**: nfr-requirements
+**Agent**: aidlc-architect-agent
+**Answer Mode**: file (reused from functional-design)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-14T04:31:48Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev1/intents/261214-u1-auth/construction/u1-auth/nfr-requirements/nfr-requirements-questions.md
+**Context**: construction > u1-auth > nfr-requirements > nfr-requirements-questions.md
+
+---

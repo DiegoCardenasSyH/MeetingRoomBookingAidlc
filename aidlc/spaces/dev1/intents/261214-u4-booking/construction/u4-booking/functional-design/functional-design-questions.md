@@ -89,3 +89,10 @@ The unique constraint on `idempotency_key` makes creation idempotent. How long m
 - C. Keys kept for 7 days; same cleanup approach as B, longer window.
 
 [Answer]: A. Forever — keys are unique for the life of the system; a replayed key always returns the original booking (or 409 if the payload differs).
+
+## Consolidated Summary Confirmation
+
+- Looks correct
+- Request changes
+
+[Answer]: Looks correct

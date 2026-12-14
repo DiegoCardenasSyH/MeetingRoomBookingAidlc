@@ -1,0 +1,74 @@
+{
+  "stage": "nfr-design",
+  "unit": "u3-scheduling",
+  "upstream_ids": [
+    "NFR2.6",
+    "NFR2.1",
+    "NFR2.3",
+    "NFR2.4",
+    "NFR2.5",
+    "NFR2.7",
+    "NFR2.0",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR2.2",
+    "NFR1.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR2.6",
+      "status": "N/A",
+      "target": "NFR2.6.1: SchedulingKernel performs no database queries and contains no SQL/ORM/persistence code; the requirement applies to U4's persistence layer only (security-requirements.md)"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "security-design.md SD6: no authentication/authorization logic in the kernel; inputs treated as caller-validated per the pure-function contract (NFR2.1.1, Contract 3)"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "N/A",
+      "target": "Rate limiting is endpoint-level (U4's API surface); U3 has no runtime invocation path of its own (security-requirements.md: Position on Inherited NFRs)"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "security-design.md SD7: metadata-minimal conflict payloads (Conflict fields per Contract 3) plus NFR2.4.1 structured metadata sufficient for U4's audit record; U3 performs no logging itself (SD6)"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "security-design.md SD2: closed KernelError reason-code set (MALFORMED_INPUT, INVALID_RANGE, OUTSIDE_HOURS, PAST_START, DURATION_OUT_OF_BOUNDS); no stack traces, paths, or environment detail in any payload (NFR2.5.1)"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "OK",
+      "target": "security-design.md SD1: boundary validation as every exported function's first act — null/malformed inputs and non-Date values return Result.err deterministically, never thrown exceptions (NFR2.7.1)"
+    },
+    {
+      "id": "NFR2.0",
+      "status": "OK",
+      "target": "security-design.md SD3: injection-free computation — inputs only compared as UTC instants or matched by identifier equality; no SQL/shell/HTML construction exists in the kernel (NFR2.0.1)"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "security-design.md SD6 + tech-stack TS6: no module-level mutable state, no wall-clock or iteration-order dependence — deterministic pure functions (NFR3.1.1)"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "security-design.md Compliance Controls: checkOverlap as application-level first line of defense against double-booking; U4's PostgreSQL exclusion constraint is the backstop; U3 neither relies on nor emulates it (NFR3.2.1, BR3.5)"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "N/A",
+      "target": "Authorization (owner or admin may cancel) is U4's responsibility; U3 receives no user identity at all (security-requirements.md: Position on Inherited NFRs)"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "Answered Q4: < 5 ms budget for checkOverlap pinned at n = 1,000 caller-filtered bookings (~10x pilot scale), O(n) linear comparison per tech-stack TS7; verified by unit-test timing assertions written test-first"
+    }
+  ]
+}

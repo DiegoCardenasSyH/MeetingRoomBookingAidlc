@@ -1,0 +1,30 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-room",
+  "version": 1,
+  "writes": [
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/domain/entities/Room.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/domain/contracts/RoomServiceV1.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/domain/repositories/RoomRepository.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/domain/errors/RoomErrors.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/domain/services/RoomService.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/adapters/db/repositories/PgRoomRepository.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/adapters/http/schemas/rooms.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/adapters/http/routes/rooms.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/migrations/004_create_rooms.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/migrations/index.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/app.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/main.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/adapters/http/routes/index.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/adapters/http/errorHandler.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/adapters/observability/metricsHooks.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/tests/fixtures/rooms.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/tests/unit/helpers/fakeRoomRepository.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/tests/unit/domain/roomService.test.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/tests/unit/api/roomsApi.test.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/tests/unit/api/authApi.test.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/tests/integration/helpers/db.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/tests/integration/roomsDataModel.test.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/tests/integration/roomsRepository.test.ts" }
+  ]
+}

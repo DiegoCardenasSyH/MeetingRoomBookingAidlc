@@ -6,6 +6,9 @@
 
 ## Deviations
 <!-- example: 2026-05-29T10:14:32Z — skipped the optional caching layer the stage prose suggested; the dataset is small enough that it adds risk -->
+- 2026-12-14T20:14:34Z — shared per-request metrics middleware did not exist after u1-auth; the room route-label pipeline was implemented inside metricsHooks.ts as the shared surface (plan directed the edit there)
+- 2026-12-14T20:14:34Z — errorHandler.ts extended beyond the plan's listed touches to map room domain errors (400 with errors, 409 with duplicate/blockingBookings, 404) and list Zod validation issues (AC2.3.2)
+- 2026-12-14T20:14:34Z — bookings table not built yet (u4-booking owns it): repository read paths written per Q6 shared-table shape; integration tests create a test-only bookings table
 
 ## Tradeoffs
 <!-- example: 2026-05-29T10:14:32Z — picked TDD over BDD this run; the team is unit-first and the domain is well-understood -->

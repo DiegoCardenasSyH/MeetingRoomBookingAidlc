@@ -80,3 +80,10 @@ Options:
 [Answer]: No
 
 ---
+
+## Consolidated Summary Confirmation
+
+- Looks correct
+- Request changes
+
+[Answer]: Looks correct

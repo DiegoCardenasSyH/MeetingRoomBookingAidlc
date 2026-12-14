@@ -1,0 +1,11 @@
+{
+  "uuid": "01a27604-2025-732e-9094-77403a0a0c47",
+  "slug": "u5-audit",
+  "dirName": "261214-u5-audit",
+  "scope": "workshop",
+  "repos": [
+    "meeting-room-booking-app"
+  ],
+  "repos_named": true,
+  "status": "in-flight"
+}

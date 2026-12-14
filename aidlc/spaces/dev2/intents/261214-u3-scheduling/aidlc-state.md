@@ -9,7 +9,7 @@
 - **Plan**: tailored plan
 - **Start Date**: 2026-12-14T03:57:54Z
 - **State Version**: 9
-- **Active Agent**: aidlc-architect-agent
+- **Active Agent**: aidlc-aws-platform-agent
 - **Worktree Path**:
 - **Bolt Refs**:
 - **Practices Affirmed Timestamp**:
@@ -35,8 +35,8 @@
 
 ## Execution Plan Summary
 - **Total Stages**: 8
-- **Completed**: 13
-- **In Progress**: nfr-design
+- **Completed**: 14
+- **In Progress**: infrastructure-design
 
 ## Runtime State
 - **Revision Count**: 0
@@ -101,8 +101,8 @@
 ### CONSTRUCTION PHASE
 - [x] functional-design — EXECUTE
 - [x] nfr-requirements — EXECUTE
-- [-] nfr-design — EXECUTE
-- [ ] infrastructure-design — EXECUTE
+- [x] nfr-design — EXECUTE
+- [-] infrastructure-design — EXECUTE
 - [ ] code-generation — EXECUTE
 - [ ] build-and-test — SKIP
 - [ ] ci-pipeline — SKIP
@@ -118,12 +118,12 @@
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: nfr-design
-- **Next Stage**: infrastructure-design
+- **Current Stage**: infrastructure-design
+- **Next Stage**: code-generation
 - **Status**: Running
-- **Last Updated**: 2026-12-14T16:43:52Z
+- **Last Updated**: 2026-12-14T17:02:38Z
 
 ## Session Resume Point
-- **Last Completed Stage**: nfr-requirements
-- **Next Action**: Execute NFR Design
+- **Last Completed Stage**: nfr-design
+- **Next Action**: Execute Infrastructure Design
 - **Pending Artifacts**: none

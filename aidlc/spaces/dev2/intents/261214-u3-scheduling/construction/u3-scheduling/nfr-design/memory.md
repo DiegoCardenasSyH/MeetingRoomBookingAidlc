@@ -3,6 +3,7 @@
 
 ## Interpretations
 <!-- example: 2026-05-29T10:14:32Z — chose REST over GraphQL; the consuming team only needs CRUD, revisit if subscriptions land -->
+- 2026-12-14T16:58:26Z — person answered all 6 design questions by editing the file (self-guided mode), then signalled done; answers recorded as-is: single module, generic Result envelope, UTC-instant business-hours checks, 5 ms @ n=1000, exported filter helper, interval-arithmetic alternatives.
 
 ## Deviations
 <!-- example: 2026-05-29T10:14:32Z — skipped the optional caching layer the stage prose suggested; the dataset is small enough that it adds risk -->

@@ -1462,3 +1462,91 @@
 **Question Shows**: sha256:edcc34e09f6f813a8702339b6c666dcd639d0d9a5048ad24bda93d494b23c894
 
 ---
+
+## Error Logged
+**Timestamp**: 2026-12-14T19:50:06Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-state
+**Command**: aidlc-state engine state approve nfr-requirements --user-input Approve --project-dir <project-dir>
+**Error**: Cannot approve "nfr-requirements" because no new human reply has been received for this approval question. Wait for the human to type their choice, then retry the approval. The person has not answered yet: end your turn; their next reply answers it.
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-14T19:50:18Z
+**Event**: HUMAN_TURN
+**Session**: ses_d89ea463dffeYiSGPeoLzh69JH
+**Origin**: person
+**Source**: typed
+**Message Id**: 244758a7
+**Open Questions**: 6d1e9226
+**Questions Digest**: {"file":"aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/nfr-requirements/nfr-requirements-questions.md","entries":{"Q1":"eeb36a79a91f46d4","Q2":"e732375feff50c0d","Q3":"16fc5d488a37dd89","Q4":"c7751b7d86f7d70f","Q5":"399dc1508afc1b9e","Consolidated Summary Confirmation":"27083e0822ed678b"}}
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-14T19:50:21Z
+**Event**: GATE_APPROVED
+**Stage**: nfr-requirements
+**User Input**: Approve
+**Person Reply**: ok
+**Message Id**: 244758a7
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/nfr-requirements/security-requirements.md","id":"R-01","fingerprint":"sha256:eadcf4e8648976ba6d0612a61fb183f543332ebcd17cec6857a810d2eacf754f","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u2-room/39a7e0f93c171cfc/1.json","digest":"sha256:df8fd39587e876c26bf9246491f5931da33e5d4ec955a2404220dd8e98d1c333"}},{"artifact":"aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/nfr-requirements/security-requirements.md","id":"R-02","fingerprint":"sha256:f6b46535d0054efcfd1c8901415d97426827e0085ea393478d64acdd87b00953","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u2-room/39a7e0f93c171cfc/1.json","digest":"sha256:df8fd39587e876c26bf9246491f5931da33e5d4ec955a2404220dd8e98d1c333"}},{"artifact":"aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/nfr-requirements/security-requirements.md","id":"R-03","fingerprint":"sha256:d847aa0bc47a5b3ee2270ff85e58402c538d7c31a724fb207c6e939df9a5f155","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u2-room/39a7e0f93c171cfc/1.json","digest":"sha256:df8fd39587e876c26bf9246491f5931da33e5d4ec955a2404220dd8e98d1c333"}},{"artifact":"aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/nfr-requirements/security-requirements.md","id":"R-04","fingerprint":"sha256:24de0bd619ae796c288af4c108e580abd8ed69b5dbd234f6e402c126d222b9e4","status":"Accepted risk","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/nfr-requirements/units/u2-room/39a7e0f93c171cfc/1.json","digest":"sha256:df8fd39587e876c26bf9246491f5931da33e5d4ec955a2404220dd8e98d1c333"}}]}
+**Brief Digest**: sha256:7381539dcec2fd83807a71b7097e8a69578d7382ee721512af5a5c547efd1afb
+**Git Name**: Diego dev 1
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-12-14T19:50:21Z
+**Event**: STAGE_COMPLETED
+**Stage**: nfr-requirements
+**Validation Basis**: {"graphContract":"sha256:42740ba129331fd7be59c025acef08cda33aa1e1b365637b9662dd2b529d969c","inputs":[{"artifact":"contract-summary","contentHash":"sha256:b19a89e8b2c001f57e5f8cdea503ba4648ae216b4b3567564e03c43f0920d77b","instanceCount":1,"presentCount":1,"producer":"contract-design","required":false,"structureHash":"sha256:294bf7bf1906f18cb11fbb695666c3063160f840d0a3cb0d6e0f92fb66dd2e80"},{"artifact":"functional-spec","contentHash":"sha256:7a73b4667f81d95c6a7299465067110fb54590a9b5ac5f8523964b4f374a17f2","instanceCount":1,"presentCount":1,"producer":"functional-design","required":true,"structureHash":"sha256:a8aa093f5a822405b7adac4f7a6dae50745f4b23b2dad34cfe4d64adb736faa6"},{"artifact":"requirements","contentHash":"sha256:7f5b211055d4ced56df27080da8ad5930a9f3a23635b44dd61e29e5a1827eafc","instanceCount":1,"presentCount":1,"producer":"requirements-analysis","required":true,"structureHash":"sha256:d1e6e4aef073d8a02406f7559fcb4f4bfbf97c87d231b21d43af1c25cb78fba0"},{"artifact":"rules","contentHash":"sha256:e9ca49d98f23709587ddbd059c53af7333cbcb1abac616bc5962364bc6638e09","instanceCount":1,"presentCount":1,"producer":"functional-design","required":true,"structureHash":"sha256:8a057b4c2db4c5d9fa7f3b8675350bd97cd494d2e3cb432965d716e730794255"}],"outputs":[{"artifact":"observability-requirements","contentHash":"sha256:b158c0a42a4eb13e2f3a407c23a45239151f81969a97d79305b271bf8b8d8729","instanceCount":1,"presentCount":1,"producer":"nfr-requirements","required":true,"structureHash":"sha256:689ecde1409a843cdf518526a1c1c58d60eb38595f34048a8ff6e8b80b1c1fa7"},{"artifact":"performance-requirements","contentHash":"sha256:be6ba49ee1c8dbfc4ce686ba88ba1349dbaea2d40714bf329edf0156af2779fe","instanceCount":1,"presentCount":1,"producer":"nfr-requirements","required":true,"structureHash":"sha256:b0d9d79e728783530f65521c16ce065491d2f9db07fe41738d7c0cb7999939e0"},{"artifact":"reliability-requirements","contentHash":"sha256:e081ed4678432f95fc54ba7e48858467f9d7e970c5cf5043cc462feda1c762f6","instanceCount":1,"presentCount":1,"producer":"nfr-requirements","required":true,"structureHash":"sha256:249974d4d89846ca98e0323d52d09911829d051257b6b8c75b6ac6cda6538f4d"},{"artifact":"scalability-requirements","contentHash":"sha256:ecb99189b31c7373ba8866866ef8271a93d2d10b0d3b34144faefbaff28400f5","instanceCount":1,"presentCount":1,"producer":"nfr-requirements","required":true,"structureHash":"sha256:a69552f13a3fb685c24caa7c53be9ebd2f1b2fbe774f403a4fbc3447aae805d4"},{"artifact":"security-requirements","contentHash":"sha256:e8f6ce3c10dd3a001cb22613954eb01e5cd3b46947858f21e619584afc00710f","instanceCount":1,"presentCount":1,"producer":"nfr-requirements","required":true,"structureHash":"sha256:f04d489ceaa1b6910bc3c285abb1d4b5548191db8ae928024af50be14afbdb3a"},{"artifact":"tech-stack-decisions","contentHash":"sha256:ace515ac978d9f8cc0a832abdad3d9e98c870739ac895ddc64661210efe4eb10","instanceCount":1,"presentCount":1,"producer":"nfr-requirements","required":true,"structureHash":"sha256:32917d4ea937ac7089b7d6d391dedd9ea1b49dba67b9ed1d780d7fa6cc180ad5"},{"artifact":"traceability","contentHash":"sha256:f207b0e26717472eaf576fb16fedf6b5578bbd3dd992e8360b1ab430fbcb54c7","instanceCount":1,"presentCount":1,"producer":"nfr-requirements","required":true,"structureHash":"sha256:29d583225ff17e7d1db3c8567d0f0247808677a6f99b6ad54592d48ef58a6835"}],"projectType":"greenfield","schema":3}
+**Details**: Stage NFR Requirements approved by gate
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-14T19:50:21Z
+**Event**: STAGE_STARTED
+**Stage**: nfr-design
+**Agent**: aidlc-architect-agent
+**Answer Mode**: file (reused from functional-design)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-14T19:50:39Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/nfr-design/nfr-design-questions.md
+**Context**: construction > u2-room > nfr-design > nfr-design-questions.md
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-14T19:52:20Z
+**Event**: HUMAN_TURN
+**Session**: ses_d89ea463dffeYiSGPeoLzh69JH
+**Origin**: person
+**Source**: typed
+**Message Id**: 05837262
+**Questions Digest**: {"file":"aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/nfr-design/nfr-design-questions.md","entries":{"Q1":"041766ef24d1447b","Q2":"a9eda3d881ec4e18","Q3":"cf686a9c7896a688","Consolidated Summary Confirmation":"27083e0822ed678b"}}
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-14T19:52:28Z
+**Event**: DECISION_RECORDED
+**Stage**: nfr-design
+**Decision**: Does this all look correct before I generate the artifact?
+**Options**: Looks correct,Request changes
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/nfr-design/nfr-design-questions.md
+**Unit**: u2-room
+**Question Id**: c9f6a1ef
+**Question Type**: summary-confirmation
+**Question Chat**: ses_d89ea463dffeYiSGPeoLzh69JH
+**Question Shows**: sha256:1af3253e9dbc67379599fab6c72665a7132d1311aa24606f1e7e17c6bf7cc43c
+
+---

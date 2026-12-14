@@ -25,7 +25,7 @@
 
 **Q5.** When concurrent booking requests target the same room/time, should `checkOverlap` detect and report the conflict at the application level, or rely solely on the database exclusion constraint as the single source of truth?
 
-[Answer]: Application-level overlap check via SchedulingKernel (with DB constraint as backstop)
+[Answer]: Application-level overlap check via SchedulingKernel (DB constraint as backstop)
 
 ## Availability Computation
 
@@ -41,7 +41,7 @@
 
 **Q8.** When a time range is invalid (e.g., end time before start time), should `validateBusinessHours` return a specific `INVALID_RANGE` error, or should invalid ranges be treated as outside business hours?
 
-[Answer]: Return `INVALID_RANGE` as a distinct validation error
+[Answer]: Return INVALID_RANGE as a distinct validation error
 
 **Q9.** For timezone handling, should all times be normalized to UTC before overlap/business-hours checks (per FR3.3), or should the kernel accept timezone-aware inputs and convert internally?
 
@@ -58,3 +58,10 @@
 **Q11.** For the happy-path booking scenario (auth → availability → book → cancel), are there any scheduling-specific edge cases the kernel should explicitly handle beyond overlap and business hours (e.g., very long bookings, same-day bookings, back-to-back bookings)?
 
 [Answer]: Yes — edge cases: (a) bookings spanning midnight or covering multiple days (reject or define policy), (b) maximum/minimum booking duration, (c) bookings in the past (reject), (d) zero-duration ranges (start == end → INVALID_RANGE), (e) back-to-back bookings at business hours boundary (17:59–18:00 valid, 18:00–18:01 invalid)
+
+## Consolidated Summary Confirmation
+
+- Looks correct
+- Request changes
+
+[Answer]:

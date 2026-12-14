@@ -93,11 +93,11 @@
 - [x] delivery-planning — EXECUTE
 
 ### CONSTRUCTION PHASE
-- [ ] functional-design — EXECUTE
-- [ ] nfr-requirements — EXECUTE
-- [ ] nfr-design — EXECUTE
-- [ ] infrastructure-design — EXECUTE
-- [ ] code-generation — EXECUTE
+- [-] functional-design — EXECUTE
+- [-] nfr-requirements — EXECUTE
+- [-] nfr-design — EXECUTE
+- [-] infrastructure-design — EXECUTE
+- [-] code-generation — EXECUTE
 - [ ] build-and-test — EXECUTE
 - [ ] ci-pipeline — EXECUTE
 
@@ -112,13 +112,13 @@
 
 ## Unit Progress
 <!-- Derived, engine-owned projection; routing ignores hand edits. -->
-| unit | owner | functional-design | nfr-requirements | nfr-design | infrastructure-design | code-generation | gate |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| u1-auth | dev1 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| u3-scheduling | dev2 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| u2-room | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| u5-audit | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| u4-booking | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| unit | owner | functional-design | nfr-requirements | nfr-design | infrastructure-design | code-generation | gate | merged |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| u1-auth | dev1 | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| u3-scheduling | dev2 | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| u2-room | dev1 | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| u5-audit | dev2 | [x] | [x] | [x] | [x] | [x] | [x] | [x] |
+| u4-booking | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION

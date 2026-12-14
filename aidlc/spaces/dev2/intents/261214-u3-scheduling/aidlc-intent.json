@@ -1,0 +1,11 @@
+{
+  "uuid": "01a272b3-2a02-7903-b113-e20519b1bf0f",
+  "slug": "u3-scheduling",
+  "dirName": "261214-u3-scheduling",
+  "scope": "workshop",
+  "repos": [
+    "meeting-room-booking-app"
+  ],
+  "repos_named": true,
+  "status": "in-flight"
+}

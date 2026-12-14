@@ -23,7 +23,7 @@
 
 - Teams Across Repos: the AI-DLC workspace and the source code repository are independent Git repos; use the Teams Across Repos flow (learned 2026-12-14) <!-- cid:261211-workshop-facilitar-la-re:delivery-planning:6f3ab06a1afd694ca95148634007466be3a03df8eccb542cd1bf904acb889f94 -->
 
-- **Integration branch**: main
+- **Integration branch**: mani
 
 ## Walking Skeleton
 

@@ -115,7 +115,7 @@
 | unit | owner | functional-design | nfr-requirements | nfr-design | infrastructure-design | code-generation | gate |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | u1-auth | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| u3-scheduling | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u3-scheduling | dev2 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | u2-room | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | u5-audit | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | u4-booking | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |

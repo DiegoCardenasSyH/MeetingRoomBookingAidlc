@@ -1,0 +1,11 @@
+{
+  "uuid": "01a272b9-ba6a-71fc-aa22-eb1bae9d0334",
+  "slug": "u1-auth",
+  "dirName": "261214-u1-auth",
+  "scope": "workshop",
+  "repos": [
+    "meeting-room-booking-app"
+  ],
+  "repos_named": true,
+  "status": "in-flight"
+}

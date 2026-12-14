@@ -1,0 +1,11 @@
+{
+  "uuid": "01a27603-0dec-74c3-bb5c-5d2edd1ebe22",
+  "slug": "u2-room",
+  "dirName": "261214-u2-room",
+  "scope": "workshop",
+  "repos": [
+    "meeting-room-booking-app"
+  ],
+  "repos_named": true,
+  "status": "in-flight"
+}

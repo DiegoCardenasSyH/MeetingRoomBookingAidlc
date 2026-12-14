@@ -1,0 +1,22 @@
+{
+  "stage": "code-generation",
+  "unit": "u5-audit",
+  "version": 1,
+  "writes": [
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/audit/audit.service.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/audit/audit.repository.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/audit/audit.routes.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/audit/audit.mapper.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/migrations/005_create_audit_log.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/migrations/index.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/db/roles/005-audit-role.sql" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/config/schema.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/src/app.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/vitest.projects.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/tests/unit/api/authApi.test.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/test/audit/helpers.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/test/audit/audit.repository.test.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/test/audit/audit.service.test.ts" },
+    { "repo": "meeting-room-booking-app", "path": "apps/api/test/audit/audit.routes.test.ts" }
+  ]
+}

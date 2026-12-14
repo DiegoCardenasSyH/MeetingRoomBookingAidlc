@@ -1,0 +1,16 @@
+manifest	d6aa3dd41bff3cb47642ba58e16449259c83d2ce985758d7bb34868f343e4ddb	-
+meeting-room-booking-app	apps/api/migrations/005_create_audit_log.ts	100644	f82c5ebef7d62323c8318b28b3e5c86d30c57248979683c69b96cfd0283ee213
+meeting-room-booking-app	apps/api/migrations/index.ts	100644	d07dbb931dc98d744c836fcb59dceb40f1c74a122c5b2ab69c923a548b4f44a2
+meeting-room-booking-app	apps/api/src/app.ts	100644	1d88742141afa39701bce00f0e9285283a9f71c83d2a5bcc99cd45a1a6e040ba
+meeting-room-booking-app	apps/api/src/audit/audit.mapper.ts	100644	504ff475c95e1a1239c216aa83633528ae5498a11cdc76b57d9ac947c19e57ef
+meeting-room-booking-app	apps/api/src/audit/audit.repository.ts	100644	afc6ebdb1a01dafba9a002555dec44e692e2ac5d80ffc8dab7fa3854e64b47cb
+meeting-room-booking-app	apps/api/src/audit/audit.routes.ts	100644	3913cab7cf65ef5b7420778f46e9eac82089597ab50236e31f655d90d567d0d4
+meeting-room-booking-app	apps/api/src/audit/audit.service.ts	100644	c48b84776fa2a664a2473d4eb910c2cd477fe74bfa8ca7b7edaff7269b78ab46
+meeting-room-booking-app	apps/api/src/config/schema.ts	100644	ac2c3cf554b276cfef7eb7ce829f25087b1090c6e5ae7043760089369897b8cf
+meeting-room-booking-app	apps/api/src/db/roles/005-audit-role.sql	100644	6963273cc576518b8f1d53e5a82d48e9e42d76950de66200d9f252e813e972ad
+meeting-room-booking-app	apps/api/test/audit/audit.repository.test.ts	100644	fbcf45911c12a550ce5ef75987a2546bc9ae8c330352718774688c8d4638010d
+meeting-room-booking-app	apps/api/test/audit/audit.routes.test.ts	100644	1f8e9fc9fac9f7b0c8c497b9f009880e1b7e7702a3df6fdd2f4f21d4c2c13cf5
+meeting-room-booking-app	apps/api/test/audit/audit.service.test.ts	100644	eeb06fb31906b4d54785af46cadf805b46b722b4fa43dd5b693b67dd99245d78
+meeting-room-booking-app	apps/api/test/audit/helpers.ts	100644	dd01a5041d0672e90642fd24c013a3f14c7df6c6dc3bf1e445ee7e180448780f
+meeting-room-booking-app	apps/api/tests/unit/api/authApi.test.ts	100644	88b5abb8d02ba2482284d97c78cbadd63abb577fe82a09b4b5fcd7eaac23314a
+meeting-room-booking-app	apps/api/vitest.projects.ts	100644	f81e1dace59f421215a6e969a3e2ac9320eefd83b9ddeb54881fe6da01128588

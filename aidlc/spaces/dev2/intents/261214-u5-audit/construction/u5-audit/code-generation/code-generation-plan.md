@@ -80,69 +80,69 @@
 ## Implementation Steps
 
 ### Step 1 — Project structure and production configuration skeleton
-- [ ] Create `src/audit/` module skeleton (`audit.service.ts`, `audit.repository.ts`, `audit.routes.ts`, `audit.mapper.ts`) — implementation envelope for U5 (unit-of-work.md U5 step order: entity+repo, logEvent, admin endpoint)
-- [ ] Add `AUDIT_LOG_TABLE=audit_log` module configuration to the monolith's config module; no audit-specific secret (Q5 infrastructure answers: env files only)
+- [x] Create `src/audit/` module skeleton (`audit.service.ts`, `audit.repository.ts`, `audit.routes.ts`, `audit.mapper.ts`) — implementation envelope for U5 (unit-of-work.md U5 step order: entity+repo, logEvent, admin endpoint)
+- [x] Add `AUDIT_LOG_TABLE=audit_log` module configuration to the monolith's config module; no audit-specific secret (Q5 infrastructure answers: env files only)
 - Traces: US5.3 / U5 definition; FR6.1
 - Stories: US5.3 (Cancellation Audit Logging), AC5.3.1–AC5.3.4
 
 ### Step 2 — Bootstrap the test runner and record the exact unit-scoped command
-- [ ] Verify the monolith's test runner configuration (Vitest) resolves `test/audit/**`; the exact command is recorded in `unit-test-instructions.md` and must run before the first test step
+- [x] Verify the monolith's test runner configuration (Vitest) resolves `test/audit/**`; the exact command is recorded in `unit-test-instructions.md` and must run before the first test step
 - Traces: test framework readiness for every later step
 - Stories: (testing infrastructure — serves all US5.3 criteria)
 
 ### Step 3 — Database schema: `audit_log` table, constraints, index, and role grants
-- [ ] Migration `src/db/migrations/005_audit_log.sql`: create `audit_log` with columns `audit_id` (UUID, PK, generated — entities.md `AuditLog.audit_id`), `user_id` (UUID, NOT NULL — AuditLog.user_id), `action` (enum BookingCreated|BookingCancelled — AuditLog.action), `room_id` (UUID, NOT NULL — AuditLog.room_id), `start_time`/`end_time` (UTC timestamps, NOT NULL — AuditLog.start_time/end_time), `idempotency_key` (UUID, nullable, UNIQUE — AuditLog.idempotency_key, BR1.1 correlation), `cancelled_by` (UUID, nullable — AuditLog.cancelled_by, BR1.7), `reason` (text, nullable — AuditLog.reason, FR5.4/AC5.2.3), `timestamp` (UTC, generated — AuditLog.timestamp, BR2.1 ordering)
-- [ ] Table constraints encoding entities.md `entity_constraints`: a CHECK enforcing "BookingCreated requires idempotency_key, forbids cancelled_by/reason; BookingCancelled forbids idempotency_key, requires cancelled_by" (BR1.7, FR6.1), and `start_time < end_time` (FR3.6 semantics on copied window)
-- [ ] Index: single-column index on `timestamp DESC` — `(timestamp DESC)` ordering for BR2.1 newest-first pagination (Q2=A of nfr-design)
-- [ ] Role grants: DB init script `src/db/roles/005-audit-role.sql` — create the audit-scoped role owning the table (indexes, constraints), grant the application role INSERT + SELECT on `audit_log` only; no UPDATE, no DELETE (BR1.4)
+- [x] Migration `src/db/migrations/005_audit_log.sql`: create `audit_log` with columns `audit_id` (UUID, PK, generated — entities.md `AuditLog.audit_id`), `user_id` (UUID, NOT NULL — AuditLog.user_id), `action` (enum BookingCreated|BookingCancelled — AuditLog.action), `room_id` (UUID, NOT NULL — AuditLog.room_id), `start_time`/`end_time` (UTC timestamps, NOT NULL — AuditLog.start_time/end_time), `idempotency_key` (UUID, nullable, UNIQUE — AuditLog.idempotency_key, BR1.1 correlation), `cancelled_by` (UUID, nullable — AuditLog.cancelled_by, BR1.7), `reason` (text, nullable — AuditLog.reason, FR5.4/AC5.2.3), `timestamp` (UTC, generated — AuditLog.timestamp, BR2.1 ordering)
+- [x] Table constraints encoding entities.md `entity_constraints`: a CHECK enforcing "BookingCreated requires idempotency_key, forbids cancelled_by/reason; BookingCancelled forbids idempotency_key, requires cancelled_by" (BR1.7, FR6.1), and `start_time < end_time` (FR3.6 semantics on copied window)
+- [x] Index: single-column index on `timestamp DESC` — `(timestamp DESC)` ordering for BR2.1 newest-first pagination (Q2=A of nfr-design)
+- [x] Role grants: DB init script `src/db/roles/005-audit-role.sql` — create the audit-scoped role owning the table (indexes, constraints), grant the application role INSERT + SELECT on `audit_log` only; no UPDATE, no DELETE (BR1.4)
 - Traces: FR6.1, FR6.2, BR1.4, BR1.7, BR2.1; NFR2.4 (security-design), NFR3.3 (reliability-design); NFR2.6-inception (parameterized)
 - Stories: AC5.3.1, AC5.3.2, AC5.3.4, AC5.2.3
 
 ### Step 4 — Write and run the schema/repo-layer tests
-- [ ] `test/audit/audit.repository.test.ts`: run the unit-scoped command — covers INSERT of a valid BookingCreated row (BR1.1 shape), INSERT of a valid BookingCancelled row with cancelled_by and optional reason (BR1.2/BR1.7), CHECK-constraint rejection of an invalid shape (BookingCreated with reason; BookingCancelled without cancelled_by), and SELECT with filters + pagination (BR2.1/BR2.2). Test-after: Step 3 is complete first
+- [x] `test/audit/audit.repository.test.ts`: run the unit-scoped command — covers INSERT of a valid BookingCreated row (BR1.1 shape), INSERT of a valid BookingCancelled row with cancelled_by and optional reason (BR1.2/BR1.7), CHECK-constraint rejection of an invalid shape (BookingCreated with reason; BookingCancelled without cancelled_by), and SELECT with filters + pagination (BR2.1/BR2.2). Test-after: Step 3 is complete first
 - Traces: FR6.1, FR6.2, BR1.1, BR1.2, BR1.4, BR1.7, BR2.1, BR2.2
 - Stories: AC5.3.1, AC5.3.2, AC5.3.4
 
 ### Step 5 — Repository layer: parameterized INSERT and SELECT
-- [ ] `src/audit/audit.repository.ts`: `insertAuditRow(conn, row)` — single parameterized INSERT executed on the caller's transaction connection (Contract 4 same-transaction; NFR3.1); no UPDATE/DELETE code path exists anywhere in the module (BR1.4)
-- [ ] `selectAuditRows(conn, filters, page)` — parameterized SELECT with AND-combined optional filters (action, userId, roomId, startDate, endDate — BR2.2), ORDER BY `timestamp DESC`, OFFSET/LIMIT per pagination (BR2.1), plus a parameterized COUNT for `total`
+- [x] `src/audit/audit.repository.ts`: `insertAuditRow(conn, row)` — single parameterized INSERT executed on the caller's transaction connection (Contract 4 same-transaction; NFR3.1); no UPDATE/DELETE code path exists anywhere in the module (BR1.4)
+- [x] `selectAuditRows(conn, filters, page)` — parameterized SELECT with AND-combined optional filters (action, userId, roomId, startDate, endDate — BR2.2), ORDER BY `timestamp DESC`, OFFSET/LIMIT per pagination (BR2.1), plus a parameterized COUNT for `total`
 - Traces: FR6.2, FR6.3, BR1.4, BR2.1, BR2.2; NFR2.7 (security-design parameterized-only)
 - Stories: AC5.3.4, FR6.2
 
 ### Step 6 — Write and run the repository-layer tests
-- [ ] Extend `test/audit/audit.repository.test.ts`: filter combinations (action+room, date range bounds inclusive per BR2.2 "AND-combined"), empty result set returns empty array (WF3 step 7), newest-first ordering (BR2.1), pagination slicing with default pageSize 50 (BR2.1). Test-after: Step 5 complete first
+- [x] Extend `test/audit/audit.repository.test.ts`: filter combinations (action+room, date range bounds inclusive per BR2.2 "AND-combined"), empty result set returns empty array (WF3 step 7), newest-first ordering (BR2.1), pagination slicing with default pageSize 50 (BR2.1). Test-after: Step 5 complete first
 - Traces: FR6.2, BR2.1, BR2.2
 - Stories: AC5.3.4
 
 ### Step 7 — Business logic: `AuditServiceV1.logEvent` and the write-outcome log line
-- [ ] `src/audit/audit.service.ts`: implement `AuditServiceV1` interface from Contract 4 — maps each `AuditEvent` variant to the AuditLog row shape (BookingCreated: idempotency_key set, cancelled_by/reason null; BookingCancelled: cancelled_by required, reason optional — BR1.7), executes one INSERT via the repository on the caller's connection, one attempt, throws on any failure (Q1=A fail-fast; BR1.3)
-- [ ] Emit the `audit_write` structured JSON log line per observability-design.md (`signal`, `event_type`, `booking_id`, `outcome: inserted|insert_failed`, `error_code`, `duration_ms`, `request_id`) via the monolith's log helper; reason text is never echoed (BR1.7 discipline)
+- [x] `src/audit/audit.service.ts`: implement `AuditServiceV1` interface from Contract 4 — maps each `AuditEvent` variant to the AuditLog row shape (BookingCreated: idempotency_key set, cancelled_by/reason null; BookingCancelled: cancelled_by required, reason optional — BR1.7), executes one INSERT via the repository on the caller's connection, one attempt, throws on any failure (Q1=A fail-fast; BR1.3)
+- [x] Emit the `audit_write` structured JSON log line per observability-design.md (`signal`, `event_type`, `booking_id`, `outcome: inserted|insert_failed`, `error_code`, `duration_ms`, `request_id`) via the monolith's log helper; reason text is never echoed (BR1.7 discipline)
 - Traces: FR6.1, FR6.2, BR1.1, BR1.2, BR1.3, BR1.7; NFR2.1 (performance-design single-statement insert), NFR3.4/3.5, NFR4.1 (observability-design write line)
 - Stories: AC5.3.1, AC5.3.2, AC5.2.3
 
 ### Step 8 — Write and run the service-layer tests
-- [ ] `test/audit/audit.service.test.ts`: happy-path BookingCreated event → correct row + `inserted` log outcome (AC5.3.1); BookingCancelled with admin reason → cancelled_by admin id, reason stored, log line without reason text (AC5.2.3, BR1.7); insert failure → throws, `insert_failed` line emitted, exactly one attempt (no retry — Q1=A, BR1.3). Test-after: Step 7 complete first
+- [x] `test/audit/audit.service.test.ts`: happy-path BookingCreated event → correct row + `inserted` log outcome (AC5.3.1); BookingCancelled with admin reason → cancelled_by admin id, reason stored, log line without reason text (AC5.2.3, BR1.7); insert failure → throws, `insert_failed` line emitted, exactly one attempt (no retry — Q1=A, BR1.3). Test-after: Step 7 complete first
 - Traces: FR6.1, BR1.2, BR1.3, BR1.7; NFR3.4, NFR4.1
 - Stories: AC5.3.1, AC5.3.2, AC5.2.3
 
 ### Step 9 — API/endpoint layer: `GET /audit`
-- [ ] `src/audit/audit.routes.ts`: register the admin-only route on the monolith — `AuthServiceV1.validateToken` (Contract 6) → role check: employee → 403 problem detail (BR1.5, NFR2.2), invalid token → 401 (NFR2.1); parameter validation: `action` enum check, numeric positive `page`/`pageSize` (default 1/50), ISO date bounds → else 400 (BR2.1, NFR2.7); map repository rows to `AuditLogEntry` per Contract 7 (auditId, userId, action, roomId, startTime, endTime, timestamp, cancelledBy/reason when present, idempotencyKey on creations) with `Pagination` object; empty result = 200 with empty array (WF3 step 7); RFC 7807 errors with generic detail (NFR2.8)
-- [ ] Register the route in `src/app.ts` (route registration only — the only shared file this plan touches)
+- [x] `src/audit/audit.routes.ts`: register the admin-only route on the monolith — `AuthServiceV1.validateToken` (Contract 6) → role check: employee → 403 problem detail (BR1.5, NFR2.2), invalid token → 401 (NFR2.1); parameter validation: `action` enum check, numeric positive `page`/`pageSize` (default 1/50), ISO date bounds → else 400 (BR2.1, NFR2.7); map repository rows to `AuditLogEntry` per Contract 7 (auditId, userId, action, roomId, startTime, endTime, timestamp, cancelledBy/reason when present, idempotencyKey on creations) with `Pagination` object; empty result = 200 with empty array (WF3 step 7); RFC 7807 errors with generic detail (NFR2.8)
+- [x] Register the route in `src/app.ts` (route registration only — the only shared file this plan touches)
 - Traces: FR6.3, BR1.5, BR2.1, BR2.2; NFR2.1, NFR2.2, NFR2.7, NFR2.8 (security-design)
 - Stories: AC5.3.3 (admin-only), AC5.3.4
 
 ### Step 10 — Write and run the endpoint-layer tests
-- [ ] `test/audit/audit.routes.test.ts`: admin query returns newest-first paginated entries (AC5.3.4); employee token → 403 (AC5.3.3); invalid action value → 400 (BR2.2); invalid paging → 400 (BR2.1); empty result → 200 empty array (WF3 step 7). Auth dependency mocked per unit-test-instructions.md. Test-after: Step 9 complete first
+- [x] `test/audit/audit.routes.test.ts`: admin query returns newest-first paginated entries (AC5.3.4); employee token → 403 (AC5.3.3); invalid action value → 400 (BR2.2); invalid paging → 400 (BR2.1); empty result → 200 empty array (WF3 step 7). Auth dependency mocked per unit-test-instructions.md. Test-after: Step 9 complete first
 - Traces: FR6.3, BR1.5, BR2.1, BR2.2
 - Stories: AC5.3.3, AC5.3.4
 
 ### Step 11 — Environment/build configuration
-- [ ] No new build configuration: the audit module is a path of the monolith already covered by tsconfig/ESLint; add `test/audit/` to the Vitest include patterns if the monolith's config scopes includes explicitly
+- [x] No new build configuration: the audit module is a path of the monolith already covered by tsconfig/ESLint; add `test/audit/` to the Vitest include patterns if the monolith's config scopes includes explicitly
 - Traces: infrastructure-specification.md (IaC approach — compose/deploy files are monolith-level, already built; this unit adds no deployment artifact)
 
 ### Step 12 — Documentation and traceability
-- [ ] Inline JSDoc on `AuditServiceV1` implementation documenting the same-transaction contract (Contract 4), the fail-fast one-attempt behaviour (BR1.3), and the immutability guarantee (BR1.4)
-- [ ] `code-summary.md` and traceability coverage rows recorded from the finished files
+- [x] Inline JSDoc on `AuditServiceV1` implementation documenting the same-transaction contract (Contract 4), the fail-fast one-attempt behaviour (BR1.3), and the immutability guarantee (BR1.4)
+- [x] `code-summary.md` and traceability coverage rows recorded from the finished files
 
 ## Assumptions
 

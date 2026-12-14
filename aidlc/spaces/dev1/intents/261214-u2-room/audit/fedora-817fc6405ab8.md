@@ -235,3 +235,378 @@
 **Questions Digest**: {"file":"aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-design-questions.md","entries":{"Q1":"a8eb69f35f69b4f0","Q2":"3ce4253f98c96919","Q3":"ce99982a9d729fbb","Q4":"f8bbc253772ac05b","Q5":"f49dbd56b2f8ab19","Q6":"a1d6b5a662223a51","Q7":"300a4a60c762fd6d","Consolidated Summary Confirmation":"27083e0822ed678b"}}
 
 ---
+
+## Question Answered
+**Timestamp**: 2026-12-14T19:31:28Z
+**Event**: QUESTION_ANSWERED
+**Stage**: functional-design
+**Details**: Q1: A. Active rooms only; Q2: A. Deactivated rooms fully hidden and re-activable; Q3: A. Any booking not ended yet; Q4: B. Paginated like bookings; Q5: A. Minimal validation from contract; Q6: A. Shared-database read, confirmed only; Q7: C. No seed in this unit
+**Unit**: u2-room
+**Person Reply**: done
+**Message Id**: c1028608
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-14T19:31:35Z
+**Event**: DECISION_RECORDED
+**Stage**: functional-design
+**Decision**: Does this all look correct before I generate the artifact?
+**Options**: Looks correct,Request changes
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-design-questions.md
+**Unit**: u2-room
+**Question Id**: 7b16749c
+**Question Type**: summary-confirmation
+**Question Chat**: ses_d89fd51f7ffe2qEqBa3kTNViHa
+**Question Shows**: sha256:1af3253e9dbc67379599fab6c72665a7132d1311aa24606f1e7e17c6bf7cc43c
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-14T19:31:38Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-design-questions.md
+**Context**: construction > u2-room > functional-design > functional-design-questions.md
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-14T19:31:50Z
+**Event**: HUMAN_TURN
+**Session**: ses_d89fd51f7ffe2qEqBa3kTNViHa
+**Origin**: person
+**Source**: typed
+**Message Id**: 61f51e65
+**Open Questions**: bf1a42c5, 7b16749c
+**Questions Digest**: {"file":"aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-design-questions.md","entries":{"Q1":"a8eb69f35f69b4f0","Q2":"3ce4253f98c96919","Q3":"ce99982a9d729fbb","Q4":"f8bbc253772ac05b","Q5":"f49dbd56b2f8ab19","Q6":"a1d6b5a662223a51","Q7":"300a4a60c762fd6d","Consolidated Summary Confirmation":"27083e0822ed678b"}}
+
+---
+
+## Error Logged
+**Timestamp**: 2026-12-14T19:31:53Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-log
+**Command**: aidlc-log engine log answer --stage functional-design --unit u2-room --checkpoint summary-confirmation --questions-file aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-design-questions.md --details Looks correct
+**Error**: Summary confirmation section in aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-design-questions.md must contain exactly one `[Answer]:` line with Looks correct before this command runs.
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-14T19:31:56Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-design-questions.md
+**Context**: construction > u2-room > functional-design > functional-design-questions.md
+
+---
+
+## Summary Confirmation Recorded
+**Timestamp**: 2026-12-14T19:32:00Z
+**Event**: SUMMARY_CONFIRMATION_RECORDED
+**Stage**: functional-design
+**Details**: Looks correct
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-design-questions.md
+**Questions SHA-256**: 5fd7dcf22c7ff7885107f59af98ba1d96567fda26a9c7d43856c41c6b4be81f5
+**Hash Scope**: confirmed-content-v2
+**Unit**: u2-room
+**Message Id**: 61f51e65
+**Person Reply**: 1.
+**Summary Authorization Id**: 63f3e7c8aea52ef2282796306c924989d13139fe963fa90130f812a9dfe22821
+**Git Name**: Diego dev 1
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-14T19:32:14Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/entities.md
+**Context**: construction > u2-room > functional-design > entities.md
+**Summary Authorization Id**: 63f3e7c8aea52ef2282796306c924989d13139fe963fa90130f812a9dfe22821
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-14T19:32:28Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/rules.md
+**Context**: construction > u2-room > functional-design > rules.md
+**Summary Authorization Id**: 63f3e7c8aea52ef2282796306c924989d13139fe963fa90130f812a9dfe22821
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-14T19:32:44Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-spec.md
+**Context**: construction > u2-room > functional-design > functional-spec.md
+**Summary Authorization Id**: 63f3e7c8aea52ef2282796306c924989d13139fe963fa90130f812a9dfe22821
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-14T19:32:55Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/traceability.json
+**Context**: construction > u2-room > functional-design > traceability.json
+**Summary Authorization Id**: 63f3e7c8aea52ef2282796306c924989d13139fe963fa90130f812a9dfe22821
+
+---
+
+## Error Logged
+**Timestamp**: 2026-12-14T19:32:58Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-state
+**Command**: aidlc-state engine state unit complete --stage functional-design --unit u2-room
+**Error**: Refusing to complete unit "u2-room" for "functional-design": it is not the active unit (no unit is active; start it first with `aidlc engine state unit start --stage functional-design --unit u2-room`).
+
+---
+
+## Error Logged
+**Timestamp**: 2026-12-14T19:33:09Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-state
+**Command**: aidlc-state engine state unit complete --wave --stage functional-design --unit u2-room
+**Error**: Refusing wave completion for unit "u2-room" of "functional-design": the engine does not currently expose that entry as build-complete, review-settled, and awaiting its completion receipt.
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T19:33:34Z
+**Event**: SENSOR_FIRED
+**Fire id**: 47bfbd20
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-room
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T19:33:34Z
+**Event**: SENSOR_PASSED
+**Fire id**: 47bfbd20
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-room
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/entities.md
+**Duration ms**: 193
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T19:33:35Z
+**Event**: SENSOR_FIRED
+**Fire id**: 62ded61a
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-room
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T19:33:35Z
+**Event**: SENSOR_PASSED
+**Fire id**: 62ded61a
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-room
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/rules.md
+**Duration ms**: 199
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T19:33:35Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6144db18
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-room
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-spec.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T19:33:35Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6144db18
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-room
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/functional-spec.md
+**Duration ms**: 211
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T19:33:36Z
+**Event**: SENSOR_FIRED
+**Fire id**: cadd8d3a
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-room
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T19:33:36Z
+**Event**: SENSOR_PASSED
+**Fire id**: cadd8d3a
+**Sensor ID**: required-sections
+**Stage slug**: functional-design
+**Unit**: u2-room
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/traceability.json
+**Duration ms**: 223
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T19:33:36Z
+**Event**: SENSOR_FIRED
+**Fire id**: 1f60c4c8
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Unit**: u2-room
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/entities.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-14T19:33:36Z
+**Event**: SENSOR_PASSED
+**Fire id**: 1f60c4c8
+**Sensor ID**: upstream-coverage
+**Stage slug**: functional-design
+**Unit**: u2-room
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/entities.md
+**Duration ms**: 257
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-14T19:33:36Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0fb799d5
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Unit**: u2-room
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/traceability.json
+
+---
+
+## Sensor Failed
+**Timestamp**: 2026-12-14T19:33:37Z
+**Event**: SENSOR_FAILED
+**Fire id**: 0fb799d5
+**Sensor ID**: traceability
+**Stage slug**: functional-design
+**Unit**: u2-room
+**Output path**: aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/traceability.json
+**Detail path**: aidlc/spaces/dev1/intents/261214-u2-room/.aidlc-engine/sensors/functional-design/traceability-0fb799d5.md
+**Findings count**: 1
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-14T19:33:44Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/traceability.json
+**Context**: construction > u2-room > functional-design > traceability.json
+**Summary Authorization Id**: 63f3e7c8aea52ef2282796306c924989d13139fe963fa90130f812a9dfe22821
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-14T19:33:48Z
+**Event**: REVIEW_REQUESTED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u2-room
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:0d877aedc7cb8fe6224b19f152fa2d310a525a3bc26b290cc169fb355ad9419c
+**Request Id**: review:057bad709a8765a911776ea72347a813
+**Review File**: .aidlc-engine/reviews/functional-design/units/u2-room/bb7b9c8b1cc2c278/1.057bad709a8765a911776ea72347a813.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-14T19:33:52Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev1/intents/261214-u2-room/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-14T19:34:01Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-14T19:34:16Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev1/intents/261214-u2-room/.aidlc-engine/reviews/functional-design/units/u2-room/bb7b9c8b1cc2c278/1.057bad709a8765a911776ea72347a813.review.md
+**Context**: .aidlc-engine > reviews > functional-design > units > u2-room > bb7b9c8b1cc2c278 > 1.057bad709a8765a911776ea72347a813.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-14T19:34:18Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: call_cefd54d667c147e5af1db04c
+**Review File Digest**: .aidlc-engine/reviews/functional-design/units/u2-room/bb7b9c8b1cc2c278/1.057bad709a8765a911776ea72347a813.review.md=ed5c34fac8a88cd5ab6c0bff724d8b7d942f7c61218b6228ede4641549cf359d
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-14T19:34:22Z
+**Event**: REVIEW_COMPLETED
+**Stage**: functional-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u2-room
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:0d877aedc7cb8fe6224b19f152fa2d310a525a3bc26b290cc169fb355ad9419c
+**Artifact Fingerprint**: sha256:0d877aedc7cb8fe6224b19f152fa2d310a525a3bc26b290cc169fb355ad9419c
+**Request Id**: review:057bad709a8765a911776ea72347a813
+**Review Record**: .aidlc-engine/reviews/functional-design/units/u2-room/bb7b9c8b1cc2c278/1.json
+**Review Record Digest**: sha256:4803477eacad0f8dc7ee75f6144200ec8e63ee73d0047b785f14318fa7f8bfec
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-12-14T19:34:26Z
+**Event**: UNIT_COMPLETED
+**Stage**: functional-design
+**Unit**: u2-room
+**Run floor**: STAGE_STARTED:2026-12-14T19:24:01Z#1
+**Mode**: wave
+**Artifact Fingerprint**: sha256:0d877aedc7cb8fe6224b19f152fa2d310a525a3bc26b290cc169fb355ad9419c
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-14T19:35:15Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/dev1/intents/261214-u2-room/construction/u2-room/functional-design/memory.md
+**Context**: construction > u2-room > functional-design > memory.md
+**Summary Authorization Id**: 63f3e7c8aea52ef2282796306c924989d13139fe963fa90130f812a9dfe22821
+
+---

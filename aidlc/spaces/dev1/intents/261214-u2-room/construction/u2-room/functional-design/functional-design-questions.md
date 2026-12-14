@@ -2,7 +2,7 @@
 
 > **Unit**: u2-room (RoomUnit, `service`) — Room catalog management
 > **Stories**: US2.1 View Room List, US2.2 View Room Details, US2.3 Admin Creates Room, US2.4 Admin Updates Room, US2.5 Admin Deactivates Room
-> **Answers**: none yet
+> **Answers**: all 7 answered by the person (self-guided file edit)
 
 The unit definition, stories, requirements, components and contracts already settle most of this unit's design. These questions cover only the genuine gaps the upstream artifacts leave open.
 
@@ -102,4 +102,4 @@ The unit plans a seed script of 5–10 rooms at deploy.
 - Looks correct
 - Request changes
 
-[Answer]:
+[Answer]: Looks correct

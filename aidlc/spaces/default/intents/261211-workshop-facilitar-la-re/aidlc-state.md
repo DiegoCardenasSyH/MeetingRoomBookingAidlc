@@ -52,11 +52,8 @@
 
 - **Unit Gate Rhythm**: per-stage
 
-- **Parked**: 2026-12-14T03:10:07Z
 
-- **Parked At Stage**: functional-design
 
-- **Parked By**: person
 
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
@@ -96,7 +93,7 @@
 - [x] delivery-planning — EXECUTE
 
 ### CONSTRUCTION PHASE
-- [-] functional-design — EXECUTE
+- [ ] functional-design — EXECUTE
 - [ ] nfr-requirements — EXECUTE
 - [ ] nfr-design — EXECUTE
 - [ ] infrastructure-design — EXECUTE
@@ -113,12 +110,22 @@
 - [ ] performance-validation — EXECUTE
 - [ ] feedback-optimization — EXECUTE
 
+## Unit Progress
+<!-- Derived, engine-owned projection; routing ignores hand edits. -->
+| unit | owner | functional-design | nfr-requirements | nfr-design | infrastructure-design | code-generation | gate |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| u1-auth | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u3-scheduling | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u2-room | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u5-audit | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u4-booking | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
 - **Current Stage**: functional-design
 - **Next Stage**: nfr-requirements
 - **Status**: Running
-- **Last Updated**: 2026-12-14T03:10:07Z
+- **Last Updated**: 2026-12-14T03:26:22Z
 
 ## Session Resume Point
 - **Last Completed Stage**: delivery-planning

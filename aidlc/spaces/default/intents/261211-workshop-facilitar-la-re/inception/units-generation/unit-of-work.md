@@ -101,6 +101,19 @@
 
 ---
 
+## Repository Layout (Monorepo — approved 2026-12-14)
+
+npm workspaces monorepo (integration plan approved by Diego after a root-config conflict between u1-auth and u3-scheduling, both generated independent root files):
+
+| Workspace Path | Units |
+|----------------|-------|
+| `apps/api/` | U1 AuthUnit, U2 RoomUnit, U4 BookingUnit, U5 AuditUnit (Fastify app; business modules per unit) |
+| `packages/scheduling/` | U3 SchedulingUnit — package `@mrbooking/scheduling` (pure library, build-time link) |
+
+Root holds shared `tsconfig.base.json`, ESLint and Vitest workspace config, one `package-lock.json`; `dist/`, `coverage/`, `node_modules/` are version-control-excluded. `apps/api` declares `"@mrbooking/scheduling": "0.1.0"` as its workspace dependency (realization of Contract 3's build-time link). Units in flight (u1-auth, u3-scheduling) are preserved verbatim — code moves by `git mv`, tests and implementations unchanged.
+
+---
+
 ## Deployment Model
 
 **Monolithic** — All 5 units compile into a single deployable artifact (e.g., single JAR, Docker image, or binary). Units are logical boundaries only; no network calls between units at runtime (in-process function calls).

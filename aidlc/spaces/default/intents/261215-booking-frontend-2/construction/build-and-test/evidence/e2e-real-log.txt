@@ -1,0 +1,15 @@
+login empleado OK → /availability (API real)
+captura: e2e-01-login-disponibilidad-real.png
+disponibilidad real devolvió resultados
+captura: e2e-02-disponibilidad-resultados-real.png
+confirmación de reserva abierta para sala 8d22c7eb-6eb5-4ae3-8715-7eea7ff4e405
+captura: e2e-03-confirmar-resumen-real.png
+reserva creada contra la API real (POST /api/bookings → 201)
+captura: e2e-04-reserva-confirmada-real.png
+captura: e2e-05-mis-reservas-real.png
+captura: e2e-06-cancelar-dialogo-real.png
+cancelación confirmada contra la API real (no-op repetido tolerado por contrato)
+captura: e2e-07-cancelada-toast-real.png
+login admin OK → /admin/rooms (acceso por rol, API real)
+captura: e2e-08-admin-salas-real.png
+FLUJO PRINCIPAL VALIDADO E2E CONTRA LA API REAL (Chromium real vía Playwright)

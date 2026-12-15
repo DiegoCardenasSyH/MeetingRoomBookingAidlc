@@ -5,6 +5,9 @@
     },
     {
       "path": "meeting-room-booking-app"
+    },
+    {
+      "path": "repos/meeting-room-booking-view"
     }
   ]
 }

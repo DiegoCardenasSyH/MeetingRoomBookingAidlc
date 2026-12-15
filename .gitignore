@@ -34,4 +34,5 @@ aidlc/diagnostics/
 /.aidlc-workspace-sync-recovery-*/
 /.aidlc-workspace-sync-txn-*/
 /meeting-room-booking-app/
+/repos/meeting-room-booking-view/
 # <<< aidlc workspace-sync managed <<<

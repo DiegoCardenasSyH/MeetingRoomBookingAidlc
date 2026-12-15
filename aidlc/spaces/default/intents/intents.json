@@ -17,5 +17,17 @@
     ],
     "repos_named": true,
     "status": "in-flight"
+  },
+  {
+    "uuid": "01a27976-7ce8-70ef-8e14-6d5cc44c1e06",
+    "slug": "booking-frontend",
+    "dirName": "261215-booking-frontend-2",
+    "scope": "express",
+    "repos": [
+      "meeting-room-booking-app",
+      "meeting-room-booking-view"
+    ],
+    "status": "in-flight",
+    "request": "80d0b331"
   }
 ]

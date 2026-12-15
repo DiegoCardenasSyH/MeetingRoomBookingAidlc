@@ -3,6 +3,11 @@
     {
       "name": "meeting-room-booking-app",
       "url": "github-work:DiegoCardenasSyH/MeetingRoomBookingAidlcApp.git"
+    },
+    {
+      "name": "meeting-room-booking-view",
+      "path": "repos/meeting-room-booking-view",
+      "url": "git@github-work:DiegoCardenasSyH/MeetingRoomBookingAidlcView.git"
     }
   ]
 }
